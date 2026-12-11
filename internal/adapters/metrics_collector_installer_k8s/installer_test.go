@@ -63,6 +63,23 @@ func TestRenderShared(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// TRA-605/AC-6: потребление подов собирается с kubelet; в общем кластере из
+// ответа ноды остаются только namespace организации, чей раздел у цели.
+func TestRenderPodConsumption(t *testing.T) {
+	own, err := render(collector)
+	require.NoError(t, err)
+	assert.Contains(t, own, "metrics_path: /metrics/cadvisor")
+	assert.Contains(t, own, "- role: node")
+	assert.NotContains(t, own, "keep_if_equal")
+
+	shared, err := render(entities.MetricsCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
+	assert.Contains(t, shared, "metrics_path: /metrics/cadvisor")
+	assert.NotContains(t, shared, "- role: node")
+	assert.Contains(t, shared, "action: keep_if_equal")
+	assert.Contains(t, shared, "target_label: stapel_organization_namespaces")
+}
+
 func TestDeploymentReady(t *testing.T) {
 	d := &appsv1.Deployment{}
 	assert.False(t, deploymentReady(d), "подов ещё нет")

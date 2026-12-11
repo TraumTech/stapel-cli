@@ -19,8 +19,12 @@ metadata:
   name: stapel-metrics-collector
 rules:
   - apiGroups: [""]
-    resources: ["pods"]
+    resources: ["pods", "nodes"]
     verbs: ["get", "list", "watch"]
+  # потребление подов отдаёт kubelet (cAdvisor)
+  - apiGroups: [""]
+    resources: ["nodes/metrics"]
+    verbs: ["get"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -86,6 +90,65 @@ data:
             target_label: pod
           - source_labels: [__meta_kubernetes_pod_container_name]
             target_label: container
+      # Потребление подов (процессор, память, перезапуски) — cAdvisor в kubelet.
+      - job_name: stapel-pods
+        scheme: https
+        metrics_path: /metrics/cadvisor
+        tls_config:
+          # сертификат kubelet самоподписан
+          insecure_skip_verify: true
+        bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+        kubernetes_sd_configs:
+{{- if .Shared }}
+          - role: pod
+        # cAdvisor ноды отдаёт поды всех организаций разом, а раздел у серии
+        # один. Поэтому нода опрашивается по разу на каждую организацию, чьи
+        # поды на ней работают (одинаковые цели схлопываются), и из ответа
+        # остаются только namespace этой организации: o<хвост id>-….
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_stapel_sh_telemetry_account, __meta_kubernetes_pod_label_stapel_sh_telemetry_project]
+            regex: \d+;\d+
+            action: keep
+          - source_labels: [__meta_kubernetes_namespace]
+            regex: (o[0-9a-f]{12})-.+
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_phase]
+            regex: Running
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_label_stapel_sh_telemetry_account]
+            target_label: vm_account_id
+          - source_labels: [__meta_kubernetes_pod_label_stapel_sh_telemetry_project]
+            target_label: vm_project_id
+          - source_labels: [__meta_kubernetes_namespace]
+            regex: (o[0-9a-f]{12})-.+
+            target_label: stapel_organization_namespaces
+          - source_labels: [__meta_kubernetes_pod_host_ip]
+            regex: (.+)
+            replacement: $1:10250
+            target_label: __address__
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            target_label: instance
+        metric_relabel_configs:
+          - source_labels: [namespace]
+            regex: (o[0-9a-f]{12})-.+
+            target_label: __series_organization_namespaces
+          - source_labels: [__series_organization_namespaces, stapel_organization_namespaces]
+            action: keep_if_equal
+          - regex: stapel_organization_namespaces|__series_organization_namespaces
+            action: labeldrop
+{{- else }}
+          - role: node
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_node_name]
+            target_label: instance
+        metric_relabel_configs:
+          - source_labels: [pod]
+            regex: .+
+            action: keep
+{{- end }}
+          - source_labels: [__name__]
+            regex: container_(cpu_usage_seconds_total|cpu_cfs_periods_total|cpu_cfs_throttled_periods_total|memory_working_set_bytes|memory_rss|spec_memory_limit_bytes|spec_cpu_quota|spec_cpu_period|start_time_seconds|oom_events_total|network_receive_bytes_total|network_transmit_bytes_total|fs_usage_bytes)
+            action: keep
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -116,6 +179,8 @@ spec:
             - -remoteWrite.bearerTokenFile=/etc/collector-key/key
             - -remoteWrite.tmpDataPath=/var/lib/collector
             - -httpListenAddr=:8429
+            # одна нода на организацию опрашивается один раз: совпавшие цели — норма
+            - -promscrape.suppressDuplicateScrapeTargetErrors
           env:
             - name: METRICS_URL
               value: {{ .PushURL }}
