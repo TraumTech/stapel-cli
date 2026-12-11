@@ -35,6 +35,7 @@ func TestRenderKeyAndRollout(t *testing.T) {
 	assert.Contains(t, first, "key: czNjcmV0")
 	assert.NotContains(t, first, "s3cret")
 	assert.Contains(t, first, `value: "https://metrics.stapel.sh/api/v1/write"`)
+	assert.Contains(t, first, `stapel.sh/system: "true"`)
 
 	again, err := render(collector)
 	require.NoError(t, err)
