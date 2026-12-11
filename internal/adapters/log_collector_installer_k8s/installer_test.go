@@ -34,7 +34,8 @@ func TestRenderKeyAndRollout(t *testing.T) {
 	require.NoError(t, err)
 	assert.Contains(t, first, "key: czNjcmV0")
 	assert.NotContains(t, first, "s3cret")
-	assert.Contains(t, first, `value: "https://logs.stapel.sh/loki/api/v1/push"`)
+	assert.Contains(t, first, `value: "https://logs.stapel.sh/insert/loki/api/v1/push?_stream_fields=namespace,app,container&disable_message_parsing=1"`)
+	assert.Contains(t, first, `bearer_token = sys.env("LOGS_KEY")`)
 
 	again, err := render(collector)
 	require.NoError(t, err)
@@ -43,6 +44,22 @@ func TestRenderKeyAndRollout(t *testing.T) {
 	rotated, err := render(entities.LogCollector{PushURL: collector.PushURL, Key: "other"})
 	require.NoError(t, err)
 	assert.NotEqual(t, first, rotated)
+}
+
+// TRA-604/AC-1: в общем кластере раздел организации берётся из меток пода, и
+// только из них; в кластере одной организации раздел ставит приёмный шлюз.
+func TestRenderShared(t *testing.T) {
+	own, err := render(collector)
+	require.NoError(t, err)
+	assert.NotContains(t, own, "stage.tenant")
+
+	shared, err := render(entities.LogCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
+	assert.Contains(t, shared, "stage.tenant")
+	assert.Contains(t, shared, `regex         = "\\d+:\\d+"`)
+	assert.NotEqual(t, own, shared)
+	_, err = New().Objects(entities.LogCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
 }
 
 func TestDaemonSetReady(t *testing.T) {

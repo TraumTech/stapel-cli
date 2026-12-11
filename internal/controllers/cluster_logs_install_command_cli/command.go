@@ -53,6 +53,10 @@ func (c *Command) CLICommand() *cli.Command {
 				Usage: "путь к kubeconfig; по умолчанию KUBECONFIG или ~/.kube/config",
 			},
 			&cli.BoolFlag{
+				Name:  "shared",
+				Usage: "кластер общий для нескольких организаций: вывод раскладывается по организациям по меткам подов",
+			},
+			&cli.BoolFlag{
 				Name:  "yes",
 				Usage: "не спрашивать подтверждение (для автоматизации)",
 			},
@@ -73,6 +77,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 		PushURL:    cmd.String("endpoint"),
 		Context:    cmd.String("context"),
 		Kubeconfig: cmd.String("kubeconfig"),
+		Shared:     cmd.Bool("shared"),
 	}, confirmer(cmd.Bool("yes"), out, cmd.Root().Reader))
 	if err != nil {
 		return err
@@ -104,7 +109,12 @@ func readKey(path string) (string, error) {
 func confirmer(skip bool, out io.Writer, in io.Reader) usecases.InstallLogCollectorConfirmFunc {
 	return func(plan usecases.InstallLogCollectorPlan) (bool, error) {
 		fmt.Fprintf(out, "Кластер: %s\n", plan.Endpoint)
-		fmt.Fprintf(out, "Вывод подов всех namespace будет уходить на %s\n", plan.PushURL)
+		if plan.Shared {
+			fmt.Fprintf(out, "Вывод сервисов, выкаченных платформой, будет уходить на %s\n", plan.PushURL)
+			fmt.Fprintln(out, "Кластер общий: вывод раскладывается по организациям по меткам подов")
+		} else {
+			fmt.Fprintf(out, "Вывод подов всех namespace будет уходить на %s\n", plan.PushURL)
+		}
 		fmt.Fprintf(out, "Будет применено объектов: %d\n", len(plan.Objects))
 		for _, obj := range plan.Objects {
 			if obj.Namespace == "" {
