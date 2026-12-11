@@ -2,6 +2,10 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: stapel-metrics
+  # В общем кластере вход в namespace организаций открыт только системным:
+  # без метки сборщик до порта metrics не достучится.
+  labels:
+    stapel.sh/system: "true"
 ---
 apiVersion: v1
 kind: ServiceAccount
