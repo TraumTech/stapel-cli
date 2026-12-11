@@ -25,6 +25,7 @@ import (
 	formreaderfile "github.com/TraumTech/paas-cli/internal/adapters/form_reader_file"
 	logcollectorinstallerk8s "github.com/TraumTech/paas-cli/internal/adapters/log_collector_installer_k8s"
 	manifestreaderfile "github.com/TraumTech/paas-cli/internal/adapters/manifest_reader_file"
+	metricscollectorinstallerk8s "github.com/TraumTech/paas-cli/internal/adapters/metrics_collector_installer_k8s"
 	oauthclienthydra "github.com/TraumTech/paas-cli/internal/adapters/oauth_client_hydra"
 	operatorinstallerk8s "github.com/TraumTech/paas-cli/internal/adapters/operator_installer_k8s"
 	organizationchoicefile "github.com/TraumTech/paas-cli/internal/adapters/organization_choice_file"
@@ -50,6 +51,7 @@ import (
 	checkcommandcli "github.com/TraumTech/paas-cli/internal/controllers/check_command_cli"
 	clusterconnectcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_connect_command_cli"
 	clusterlogsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_logs_install_command_cli"
+	clustermetricsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_metrics_install_command_cli"
 	databaseoperatorinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/database_operator_install_command_cli"
 	dependencyregistercommandcli "github.com/TraumTech/paas-cli/internal/controllers/dependency_register_command_cli"
 	initcommandcli "github.com/TraumTech/paas-cli/internal/controllers/init_command_cli"
@@ -226,6 +228,9 @@ func Run(ctx context.Context, args []string) error {
 	installLogCollector := clusterlogsinstallcommandcli.New(
 		usecases.NewInstallLogCollector(logcollectorinstallerk8s.New()),
 	)
+	installMetricsCollector := clustermetricsinstallcommandcli.New(
+		usecases.NewInstallMetricsCollector(metricscollectorinstallerk8s.New()),
+	)
 
 	operatorSource, err := databaseoperatorhttp.New(baseURL, client)
 	if err != nil {
@@ -303,6 +308,11 @@ func Run(ctx context.Context, args []string) error {
 						Name:     "logs",
 						Usage:    "вывод сервисов кластера на платформе",
 						Commands: []*cli.Command{installLogCollector.CLICommand()},
+					},
+					{
+						Name:     "metrics",
+						Usage:    "метрики сервисов кластера на платформе",
+						Commands: []*cli.Command{installMetricsCollector.CLICommand()},
 					},
 				},
 			},

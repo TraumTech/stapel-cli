@@ -1,0 +1,72 @@
+package metricscollectorinstallerk8s
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	appsv1 "k8s.io/api/apps/v1"
+
+	"github.com/TraumTech/paas-cli/internal/entities"
+)
+
+var collector = entities.MetricsCollector{PushURL: entities.DefaultMetricsPushURL, Key: "s3cret"}
+
+// TRA-605/AC-3: в кластер попадает сборщик со своим ключом — и ничего сверх.
+func TestObjects(t *testing.T) {
+	objects, err := New().Objects(collector)
+	require.NoError(t, err)
+	assert.Equal(t, []entities.ManifestObject{
+		{Kind: "Namespace", Name: "stapel-metrics"},
+		{Kind: "ServiceAccount", Namespace: "stapel-metrics", Name: "collector"},
+		{Kind: "ClusterRole", Name: "stapel-metrics-collector"},
+		{Kind: "ClusterRoleBinding", Name: "stapel-metrics-collector"},
+		{Kind: "Secret", Namespace: "stapel-metrics", Name: "collector"},
+		{Kind: "ConfigMap", Namespace: "stapel-metrics", Name: "collector"},
+		{Kind: "Deployment", Namespace: "stapel-metrics", Name: "collector"},
+	}, objects)
+}
+
+// Ключ лежит только в секрете; его смена меняет шаблон пода — сборщик
+// перекатится и подхватит новый.
+func TestRenderKeyAndRollout(t *testing.T) {
+	first, err := render(collector)
+	require.NoError(t, err)
+	assert.Contains(t, first, "key: czNjcmV0")
+	assert.NotContains(t, first, "s3cret")
+	assert.Contains(t, first, `value: "https://metrics.stapel.sh/api/v1/write"`)
+
+	again, err := render(collector)
+	require.NoError(t, err)
+	assert.Equal(t, first, again)
+
+	rotated, err := render(entities.MetricsCollector{PushURL: collector.PushURL, Key: "other"})
+	require.NoError(t, err)
+	assert.NotEqual(t, first, rotated)
+}
+
+// В общем кластере раздел организации берётся из меток пода, и только из них:
+// под без меток не опрашивается. В кластере одной организации раздел выбирает
+// платформа по ключу, меток раздела у серий нет.
+func TestRenderShared(t *testing.T) {
+	own, err := render(collector)
+	require.NoError(t, err)
+	assert.NotContains(t, own, "vm_account_id")
+
+	shared, err := render(entities.MetricsCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
+	assert.Contains(t, shared, "target_label: vm_account_id")
+	assert.Contains(t, shared, "target_label: vm_project_id")
+	assert.Contains(t, shared, `regex: \d+;\d+`)
+	_, err = New().Objects(entities.MetricsCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
+}
+
+func TestDeploymentReady(t *testing.T) {
+	d := &appsv1.Deployment{}
+	assert.False(t, deploymentReady(d), "подов ещё нет")
+	d.Status = appsv1.DeploymentStatus{Replicas: 1, UpdatedReplicas: 1}
+	assert.False(t, deploymentReady(d))
+	d.Status.AvailableReplicas = 1
+	assert.True(t, deploymentReady(d))
+}
