@@ -89,17 +89,22 @@ func (i *Installer) Install(ctx context.Context, kubeconfigPath, contextName str
 }
 
 func render(collector entities.MetricsCollector) (string, error) {
-	// Под перечитывает ключ и адрес только при старте: их смена должна
-	// перекатить сборщик, поэтому отпечаток настроек лежит в шаблоне пода.
-	sum := sha256.Sum256([]byte(collector.PushURL + "\n" + collector.Key + "\n" + strconv.FormatBool(collector.Shared)))
-	var out bytes.Buffer
-	err := manifestTemplate.Execute(&out, map[string]any{
+	// Под читает ключ, адрес и задачи опроса только при старте: их смена должна
+	// перекатить сборщик, поэтому отпечаток всего манифеста лежит в шаблоне пода.
+	values := map[string]any{
 		"PushURL":   strconv.Quote(collector.PushURL),
 		"KeyBase64": base64.StdEncoding.EncodeToString([]byte(collector.Key)),
-		"Checksum":  hex.EncodeToString(sum[:8]),
+		"Checksum":  "",
 		"Shared":    collector.Shared,
-	})
-	if err != nil {
+	}
+	var unsigned bytes.Buffer
+	if err := manifestTemplate.Execute(&unsigned, values); err != nil {
+		return "", fmt.Errorf("собрать манифест сборщика: %w", err)
+	}
+	sum := sha256.Sum256(unsigned.Bytes())
+	values["Checksum"] = hex.EncodeToString(sum[:8])
+	var out bytes.Buffer
+	if err := manifestTemplate.Execute(&out, values); err != nil {
 		return "", fmt.Errorf("собрать манифест сборщика: %w", err)
 	}
 	return out.String(), nil
