@@ -1,6 +1,7 @@
 package metricscollectorinstallerk8s
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -87,4 +88,22 @@ func TestDeploymentReady(t *testing.T) {
 	assert.False(t, deploymentReady(d))
 	d.Status.AvailableReplicas = 1
 	assert.True(t, deploymentReady(d))
+}
+
+// TRA-612/AC-1: поды СУБД платформы опрашиваются на порту metrics; в общем
+// кластере — только с метками раздела, и занятое место на их томах остаётся
+// из ответа kubelet лишь по namespace организации.
+func TestRenderPostgres(t *testing.T) {
+	own, err := render(collector)
+	require.NoError(t, err)
+	assert.Contains(t, own, "job_name: stapel-postgres")
+	assert.Contains(t, own, "source_labels: [__meta_kubernetes_pod_label_cnpg_io_cluster]")
+	assert.Contains(t, own, "job_name: stapel-volumes")
+	assert.Contains(t, own, "regex: kubelet_volume_stats_(used|capacity|available)_bytes")
+
+	shared, err := render(entities.MetricsCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
+	assert.Equal(t, 3, strings.Count(shared, "target_label: vm_account_id\n")-strings.Count(shared, "stapel-services"))
+	assert.Equal(t, 2, strings.Count(shared, "action: keep_if_equal"))
+	assert.Contains(t, shared, `regex: '[od]([0-9a-f]{12})-.+'`)
 }
