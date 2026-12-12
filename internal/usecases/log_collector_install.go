@@ -16,12 +16,15 @@ type InstallLogCollectorInput struct {
 	Context string
 	// Kubeconfig — путь к файлу; пусто означает обычное разрешение.
 	Kubeconfig string
+	// Shared — кластер общий для нескольких организаций.
+	Shared bool
 }
 
 // InstallLogCollectorPlan — что команда собирается сделать в кластере.
 type InstallLogCollectorPlan struct {
 	Endpoint string
 	PushURL  string
+	Shared   bool
 	Objects  []entities.ManifestObject
 }
 
@@ -51,6 +54,7 @@ func (uc *InstallLogCollectorUseCase) Execute(
 	collector := entities.LogCollector{
 		Key:     strings.TrimSpace(input.Key),
 		PushURL: strings.TrimSpace(input.PushURL),
+		Shared:  input.Shared,
 	}
 	if collector.Key == "" {
 		return nil, entities.ErrEmptyLogKey
@@ -68,7 +72,7 @@ func (uc *InstallLogCollectorUseCase) Execute(
 		return nil, err
 	}
 
-	agreed, err := confirm(InstallLogCollectorPlan{Endpoint: target.Endpoint, PushURL: collector.PushURL, Objects: objects})
+	agreed, err := confirm(InstallLogCollectorPlan{Endpoint: target.Endpoint, PushURL: collector.PushURL, Shared: collector.Shared, Objects: objects})
 	if err != nil {
 		return nil, err
 	}

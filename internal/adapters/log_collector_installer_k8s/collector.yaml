@@ -74,6 +74,21 @@ data:
         source_labels = ["__meta_kubernetes_pod_name"]
         target_label  = "pod"
       }
+{{- if .Shared }}
+      // Раздел организации называет только сборщик, по меткам пода от
+      // платформы; вывод подов без этих меток не собирается.
+      rule {
+        source_labels = ["__meta_kubernetes_pod_label_stapel_sh_telemetry_account", "__meta_kubernetes_pod_label_stapel_sh_telemetry_project"]
+        separator     = ":"
+        regex         = "\\d+:\\d+"
+        action        = "keep"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_label_stapel_sh_telemetry_account", "__meta_kubernetes_pod_label_stapel_sh_telemetry_project"]
+        separator     = ":"
+        target_label  = "stapel_tenant"
+      }
+{{- end }}
       rule {
         source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
         separator     = "/"
@@ -94,6 +109,15 @@ data:
 
     loki.process "pod_logs" {
       stage.cri {}
+{{- if .Shared }}
+
+      stage.tenant {
+        label = "stapel_tenant"
+      }
+      stage.label_drop {
+        values = ["stapel_tenant"]
+      }
+{{- end }}
 
       // Имя пода меняется с каждой выкаткой: не меткой, а метаданными строки.
       stage.structured_metadata {
@@ -107,10 +131,8 @@ data:
 
     loki.write "platform" {
       endpoint {
-        url     = sys.env("LOGS_URL")
-        headers = {
-          "X-Stapel-Logs-Key" = sys.env("LOGS_KEY"),
-        }
+        url          = sys.env("LOGS_URL")
+        bearer_token = sys.env("LOGS_KEY")
       }
     }
 ---
