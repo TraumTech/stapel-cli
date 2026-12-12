@@ -1,6 +1,7 @@
 package metricscollectorinstallerk8s
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 
@@ -106,4 +107,17 @@ func TestRenderPostgres(t *testing.T) {
 	assert.Equal(t, 3, strings.Count(shared, "target_label: vm_account_id\n")-strings.Count(shared, "stapel-services"))
 	assert.Equal(t, 2, strings.Count(shared, "action: keep_if_equal"))
 	assert.Contains(t, shared, `regex: '[od]([0-9a-f]{12})-.+'`)
+}
+
+// Сборщик читает задачи опроса при старте: новая версия манифеста меняет
+// шаблон пода, и повтор установки перекатывает сборщик.
+func TestRenderRolloutOnManifestChange(t *testing.T) {
+	checksum := regexp.MustCompile(`stapel.sh/settings: (\S+)`)
+	own, err := render(collector)
+	require.NoError(t, err)
+	shared, err := render(entities.MetricsCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
+	require.NoError(t, err)
+	require.Len(t, checksum.FindStringSubmatch(own), 2)
+	assert.Len(t, checksum.FindStringSubmatch(own)[1], 16)
+	assert.NotEqual(t, checksum.FindStringSubmatch(own)[1], checksum.FindStringSubmatch(shared)[1])
 }
