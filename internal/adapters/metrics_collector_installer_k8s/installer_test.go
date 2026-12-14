@@ -104,9 +104,19 @@ func TestRenderPostgres(t *testing.T) {
 
 	shared, err := render(entities.MetricsCollector{PushURL: collector.PushURL, Key: collector.Key, Shared: true})
 	require.NoError(t, err)
-	assert.Equal(t, 3, strings.Count(shared, "target_label: vm_account_id\n")-strings.Count(shared, "stapel-services"))
+	assert.Equal(t, 4, strings.Count(shared, "target_label: vm_account_id\n")-strings.Count(shared, "stapel-services"))
 	assert.Equal(t, 2, strings.Count(shared, "action: keep_if_equal"))
 	assert.Contains(t, shared, `regex: '[od]([0-9a-f]{12})-.+'`)
+}
+
+// Сервис без SDK: по каждому работающему поду сервиса сборщик отдаёт серию up
+// с сервисом и окружением из меток пода.
+func TestRenderWorkloads(t *testing.T) {
+	own, err := render(collector)
+	require.NoError(t, err)
+	assert.Contains(t, own, "job_name: stapel-workloads")
+	assert.Contains(t, own, "source_labels: [__meta_kubernetes_pod_label_stapel_sh_environment]\n            target_label: environment")
+	assert.Contains(t, own, "replacement: 127.0.0.1:8429")
 }
 
 // Сборщик читает задачи опроса при старте: новая версия манифеста меняет
