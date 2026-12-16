@@ -65,7 +65,8 @@ type BucketOverride struct {
 type Database struct {
 	Name   string `toml:"name"`
 	Engine string `toml:"engine"`
-	// server — имя подключённой СУБД организации, где заводить базу.
+	// server — прежний способ назвать подключённую СУБД организации; пусто —
+	// своя СУБД сервиса, её заводит платформа.
 	Server string `toml:"server"`
 	// variable — переменная с доступом; пусто — умолчание платформы из имени.
 	Variable string `toml:"variable"`

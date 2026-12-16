@@ -28,11 +28,12 @@ func TestBuildFormToAPI_Databases(t *testing.T) {
 	}
 
 	body := buildFormToAPI(form)
+	pg := "paas-postgres"
 
 	require.NotNil(t, body.Databases)
 	databases := *body.Databases
 	require.Len(t, databases, 2)
-	assert.Equal(t, platformapi.DatabaseFormBody{Name: "main", Engine: platformapi.DatabaseFormBodyEnginePostgres, Server: "paas-postgres"}, databases[0])
+	assert.Equal(t, platformapi.DatabaseFormBody{Name: "main", Engine: platformapi.DatabaseFormBodyEnginePostgres, Server: &pg}, databases[0])
 	require.NotNil(t, databases[1].Variable)
 	assert.Equal(t, "REPORTS_DSN", *databases[1].Variable)
 
@@ -43,6 +44,18 @@ func TestBuildFormToAPI_Databases(t *testing.T) {
 		{Name: "main", Server: "dev-pg"},
 		{Name: "reports", Server: "dev-pg"},
 	}, *dev.Databases)
+}
+
+// База без server — своя СУБД сервиса: поле не уходит вовсе.
+func TestBuildFormToAPI_DatabaseWithoutServer(t *testing.T) {
+	form := &entities.FormDeclaration{
+		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Databases: []entities.DatabaseForm{{Name: "main", Engine: "postgres"}},
+	}
+
+	body := buildFormToAPI(form)
+
+	assert.Nil(t, (*body.Databases)[0].Server)
 }
 
 // Объявление бакетов (OBJ-06): безымянный бакет остаётся с пустым именем,

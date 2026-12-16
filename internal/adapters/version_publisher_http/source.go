@@ -271,7 +271,10 @@ func buildFormToAPI(form *entities.FormDeclaration) *platformapi.BuildFormBody {
 			database := platformapi.DatabaseFormBody{
 				Name:   d.Name,
 				Engine: platformapi.DatabaseFormBodyEngine(d.Engine),
-				Server: d.Server,
+			}
+			if d.Server != "" {
+				server := d.Server
+				database.Server = &server
 			}
 			if d.Variable != "" {
 				variable := d.Variable
