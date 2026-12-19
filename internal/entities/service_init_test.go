@@ -52,31 +52,24 @@ func TestHostedRepositoryIs(t *testing.T) {
 // TRA-586/AC-6: чего именно не хватает, видно по подключениям.
 func TestRepositoryNotVisible(t *testing.T) {
 	github := RepositoryRemote{Host: "github.com", FullName: "acme/shop"}
-	gitlab := RepositoryRemote{Host: "gitlab.example.com", FullName: "team/sub/api"}
+	elsewhere := RepositoryRemote{Host: "gitlab.example.com", FullName: "team/sub/api"}
 
 	assert.False(t, NewRepositoryNotVisibleError(github, nil).AccountConnected)
-	assert.False(t, NewRepositoryNotVisibleError(github, []HostingConnection{{Provider: "gitlab", AccountLogin: "acme"}}).AccountConnected)
+	assert.False(t, NewRepositoryNotVisibleError(github, []HostingConnection{{Provider: "github", AccountLogin: "other"}}).AccountConnected)
 	assert.True(t, NewRepositoryNotVisibleError(github, []HostingConnection{{Provider: "github", AccountLogin: "Acme"}}).AccountConnected)
-	assert.True(t, NewRepositoryNotVisibleError(gitlab, []HostingConnection{{Provider: "gitlab", AccountLogin: "team", InstanceURL: "https://gitlab.example.com"}}).AccountConnected)
-	assert.False(t, NewRepositoryNotVisibleError(gitlab, []HostingConnection{{Provider: "gitlab", AccountLogin: "team"}}).AccountConnected)
+	assert.False(t, NewRepositoryNotVisibleError(elsewhere, []HostingConnection{{Provider: "github", AccountLogin: "team/sub"}}).AccountConnected)
 
 	for _, err := range []error{
 		NewRepositoryNotVisibleError(github, nil),
-		NewRepositoryNotVisibleError(gitlab, nil),
 		&RepositoryNotVisibleError{Remote: github, AccountConnected: true},
-		&RepositoryNotVisibleError{Remote: gitlab, AccountConnected: true},
 	} {
 		assert.Contains(t, err.Error(), "https://stapel.sh/connections")
 	}
+	assert.Contains(t, NewRepositoryNotVisibleError(elsewhere, nil).Error(), "GitHub")
 }
 
 func TestPipelineFile(t *testing.T) {
-	github := NewPipelineFile(RepositoryRemote{Host: "github.com", FullName: "acme/shop"}, "https://api.stapel.sh")
-	assert.Equal(t, ".github/workflows/stapel.yml", github.Path)
-	assert.Contains(t, github.Content, "TraumTech/setup-stapel@v1")
-
-	gitlab := NewPipelineFile(RepositoryRemote{Host: "gitlab.com", FullName: "team/api"}, "https://api.stapel.sh")
-	assert.Equal(t, ".gitlab-ci.yml", gitlab.Path)
-	assert.Contains(t, gitlab.Content, "STAPEL_API_URL: https://api.stapel.sh")
-	assert.NotContains(t, gitlab.Content, "__")
+	pipeline := NewPipelineFile()
+	assert.Equal(t, ".github/workflows/stapel.yml", pipeline.Path)
+	assert.Contains(t, pipeline.Content, "TraumTech/setup-stapel@v1")
 }

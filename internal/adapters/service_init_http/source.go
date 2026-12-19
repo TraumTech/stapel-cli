@@ -55,11 +55,7 @@ func (s *Source) Connections(ctx context.Context) ([]entities.HostingConnection,
 	}
 	connections := make([]entities.HostingConnection, 0, len(resp.JSON200.Connections))
 	for _, c := range resp.JSON200.Connections {
-		connection := entities.HostingConnection{Provider: c.Provider, AccountLogin: c.AccountLogin}
-		if c.InstanceUrl != nil {
-			connection.InstanceURL = *c.InstanceUrl
-		}
-		connections = append(connections, connection)
+		connections = append(connections, entities.HostingConnection{Provider: c.Provider, AccountLogin: c.AccountLogin})
 	}
 	return connections, nil
 }

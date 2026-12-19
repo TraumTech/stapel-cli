@@ -37,4 +37,6 @@ waived = [
     "GET /services/{id}#response.200.product",
     "POST /services#request.product_id",
     "POST /services#response.201.product",
+    # GitLab убран (TRA-623).
+    "GET /organizations/current/scm-connections#response.200.connections.instance_url",
 ]
