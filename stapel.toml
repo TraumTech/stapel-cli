@@ -31,3 +31,10 @@ methods = [
     "GET /tokens", # personal_token_http: под кем вошли по личному токену (AUTH-22)
     "DELETE /tokens/{tokenID}", # personal_token_http: выход отзывает выданный браузером токен (AUTH-22)
 ]
+# Слой «Продукт» убран: отказ объявляется раньше, чем бэкенд уберёт поля из контракта.
+waived = [
+    "GET /services#response.200.product",
+    "GET /services/{id}#response.200.product",
+    "POST /services#request.product_id",
+    "POST /services#response.201.product",
+]
