@@ -194,7 +194,7 @@ func Run(ctx context.Context, args []string) error {
 		return err
 	}
 	initService := initcommandcli.New(usecases.NewInitService(
-		workingcopygit.New(), manifests, serviceInit, serviceInit, baseURL, envToken != "" || credential != nil))
+		workingcopygit.New(), manifests, serviceInit, serviceInit, envToken != "" || credential != nil))
 
 	publishSource, err := protocolpublishhttp.New(baseURL, client)
 	if err != nil {

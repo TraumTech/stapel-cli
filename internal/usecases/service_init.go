@@ -16,14 +16,12 @@ type InitServiceUseCase struct {
 	manifests   ManifestReader
 	hosting     RepositoryHosting
 	registrar   ServiceRegistrar
-	// apiURL — адрес платформы для конвейера GitLab.
-	apiURL string
 	// signedIn — выполнен ли вход: без него команда на платформу не ходит.
 	signedIn bool
 }
 
-func NewInitService(w WorkingCopy, m ManifestReader, h RepositoryHosting, r ServiceRegistrar, apiURL string, signedIn bool) *InitServiceUseCase {
-	return &InitServiceUseCase{workingCopy: w, manifests: m, hosting: h, registrar: r, apiURL: apiURL, signedIn: signedIn}
+func NewInitService(w WorkingCopy, m ManifestReader, h RepositoryHosting, r ServiceRegistrar, signedIn bool) *InitServiceUseCase {
+	return &InitServiceUseCase{workingCopy: w, manifests: m, hosting: h, registrar: r, signedIn: signedIn}
 }
 
 type InitServiceInput struct {
@@ -174,7 +172,7 @@ func (uc *InitServiceUseCase) plan(ctx context.Context, root string, remote enti
 		plan.Files = append(plan.Files, entities.NewServiceFile(plan.Service, plan.ListenPort))
 	}
 
-	pipeline := entities.NewPipelineFile(remote, uc.apiURL)
+	pipeline := entities.NewPipelineFile()
 	_, hasPipeline, err := uc.workingCopy.ReadFile(ctx, root, pipeline.Path)
 	if err != nil {
 		return nil, err
