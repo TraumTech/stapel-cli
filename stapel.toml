@@ -39,4 +39,6 @@ waived = [
     "POST /services#response.201.product",
     # GitLab убран (TRA-623).
     "GET /organizations/current/scm-connections#response.200.connections.instance_url",
+    # Подключение внешней СУБД убрано (TRA-634): ответ сервера больше не тело целиком.
+    "GET /organizations/current/database-servers#response.200.servers.$schema",
 ]
