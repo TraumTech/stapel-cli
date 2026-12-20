@@ -18,7 +18,7 @@ func TestWithOrganization(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	t.Run("выбранная организация уходит заголовком", func(t *testing.T) {
+	t.Run("the chosen organization is sent as a header", func(t *testing.T) {
 		client := withOrganization(&http.Client{Transport: http.DefaultTransport}, "org-2")
 		resp, err := client.Get(srv.URL)
 		require.NoError(t, err)
@@ -26,7 +26,7 @@ func TestWithOrganization(t *testing.T) {
 		assert.Equal(t, "org-2", got)
 	})
 
-	t.Run("без выбора заголовка нет — платформа берёт личную", func(t *testing.T) {
+	t.Run("no header without a choice — the platform uses the personal one", func(t *testing.T) {
 		client := withOrganization(&http.Client{Transport: http.DefaultTransport}, "")
 		resp, err := client.Get(srv.URL)
 		require.NoError(t, err)
@@ -34,7 +34,7 @@ func TestWithOrganization(t *testing.T) {
 		assert.Empty(t, got)
 	})
 
-	t.Run("исходный клиент остаётся без заголовка", func(t *testing.T) {
+	t.Run("the original client stays without the header", func(t *testing.T) {
 		plain := &http.Client{Transport: http.DefaultTransport}
 		withOrganization(plain, "org-2")
 		got = ""
@@ -48,19 +48,19 @@ func TestWithOrganization(t *testing.T) {
 func TestResolveOrganization(t *testing.T) {
 	saved := &entities.OrganizationChoice{ID: "org-saved", Name: "NomadVisa"}
 
-	t.Run("переменная важнее сохранённого выбора", func(t *testing.T) {
+	t.Run("the variable wins over the saved choice", func(t *testing.T) {
 		assert.Equal(t, entities.OrganizationScope{ID: "org-env", Source: entities.OrganizationFromEnv},
 			resolveOrganization("org-env", true, saved))
 	})
-	t.Run("вход пользователя берёт сохранённый выбор", func(t *testing.T) {
+	t.Run("a user sign-in takes the saved choice", func(t *testing.T) {
 		assert.Equal(t, entities.OrganizationScope{ID: "org-saved", Source: entities.OrganizationSaved},
 			resolveOrganization("", true, saved))
 	})
-	t.Run("токену сервиса и CI сохранённый выбор не достаётся", func(t *testing.T) {
+	t.Run("service and CI tokens do not get the saved choice", func(t *testing.T) {
 		assert.Equal(t, entities.OrganizationScope{Source: entities.OrganizationDefault},
 			resolveOrganization("", false, saved))
 	})
-	t.Run("без выбора — личная", func(t *testing.T) {
+	t.Run("no choice — personal", func(t *testing.T) {
 		assert.Equal(t, entities.OrganizationScope{Source: entities.OrganizationDefault},
 			resolveOrganization("", true, nil))
 	})

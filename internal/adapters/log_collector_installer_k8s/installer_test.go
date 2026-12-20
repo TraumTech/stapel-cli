@@ -64,7 +64,7 @@ func TestRenderShared(t *testing.T) {
 
 func TestDaemonSetReady(t *testing.T) {
 	ds := &appsv1.DaemonSet{}
-	assert.False(t, daemonSetReady(ds), "нод ещё нет")
+	assert.False(t, daemonSetReady(ds), "no nodes yet")
 	ds.Status = appsv1.DaemonSetStatus{DesiredNumberScheduled: 2, UpdatedNumberScheduled: 2, NumberAvailable: 1}
 	assert.False(t, daemonSetReady(ds))
 	ds.Status.NumberAvailable = 2

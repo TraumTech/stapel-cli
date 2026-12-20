@@ -14,10 +14,10 @@ func TestCandidateContractValidate(t *testing.T) {
 		document string
 		wantErr  error
 	}{
-		{name: "валидный OpenAPI", document: `{"openapi":"3.1.0","paths":{"/x":{}}}`, wantErr: nil},
-		{name: "пустой документ", document: "", wantErr: entities.ErrEmptyProtocol},
-		{name: "не JSON", document: "<html>", wantErr: entities.ErrInvalidProtocol},
-		{name: "нет paths", document: `{"openapi":"3.1.0"}`, wantErr: entities.ErrInvalidProtocol},
+		{name: "valid OpenAPI", document: `{"openapi":"3.1.0","paths":{"/x":{}}}`, wantErr: nil},
+		{name: "empty document", document: "", wantErr: entities.ErrEmptyProtocol},
+		{name: "not JSON", document: "<html>", wantErr: entities.ErrInvalidProtocol},
+		{name: "no paths", document: `{"openapi":"3.1.0"}`, wantErr: entities.ErrInvalidProtocol},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -35,8 +35,8 @@ func TestCandidateContractValidate_GRPC(t *testing.T) {
 		document string
 		wantErr  error
 	}{
-		{name: "непустой .proto", document: "syntax = \"proto3\";", wantErr: nil},
-		{name: "пустой документ", document: " \n\t", wantErr: entities.ErrEmptyProtocol},
+		{name: "non-empty .proto", document: "syntax = \"proto3\";", wantErr: nil},
+		{name: "empty document", document: " \n\t", wantErr: entities.ErrEmptyProtocol},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

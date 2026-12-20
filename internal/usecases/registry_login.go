@@ -32,7 +32,7 @@ func (uc *RegistryLoginUseCase) Execute(ctx context.Context) (*entities.Registry
 		return nil, err
 	}
 	if err := uc.docker.DockerLogin(ctx, login.Server, login.Username, login.Password); err != nil {
-		return nil, fmt.Errorf("войти в реестр: %w", err)
+		return nil, fmt.Errorf("sign in to the registry: %w", err)
 	}
 	return login, nil
 }

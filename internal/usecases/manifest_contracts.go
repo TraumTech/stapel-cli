@@ -53,7 +53,7 @@ func protocolError(name string, err error) error {
 	if name == "" {
 		return err
 	}
-	return fmt.Errorf("протокол %q: %w", name, err)
+	return fmt.Errorf("protocol %q: %w", name, err)
 }
 
 // checkOrphanedProtocols — гейт исчезнувшего протокола (CLI-23): протокол,

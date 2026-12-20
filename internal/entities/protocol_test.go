@@ -14,12 +14,12 @@ func TestProtocolValidate(t *testing.T) {
 		document string
 		wantErr  error
 	}{
-		{name: "валидный OpenAPI", document: `{"openapi":"3.1.0","paths":{"/x":{}}}`, wantErr: nil},
-		{name: "пустой документ", document: "", wantErr: entities.ErrEmptyProtocol},
-		{name: "пробелы", document: "   \n", wantErr: entities.ErrEmptyProtocol},
-		{name: "не JSON", document: "<html>", wantErr: entities.ErrInvalidProtocol},
-		{name: "нет openapi", document: `{"paths":{"/x":{}}}`, wantErr: entities.ErrInvalidProtocol},
-		{name: "нет paths", document: `{"openapi":"3.1.0"}`, wantErr: entities.ErrInvalidProtocol},
+		{name: "valid OpenAPI", document: `{"openapi":"3.1.0","paths":{"/x":{}}}`, wantErr: nil},
+		{name: "empty document", document: "", wantErr: entities.ErrEmptyProtocol},
+		{name: "spaces", document: "   \n", wantErr: entities.ErrEmptyProtocol},
+		{name: "not JSON", document: "<html>", wantErr: entities.ErrInvalidProtocol},
+		{name: "no openapi", document: `{"paths":{"/x":{}}}`, wantErr: entities.ErrInvalidProtocol},
+		{name: "no paths", document: `{"openapi":"3.1.0"}`, wantErr: entities.ErrInvalidProtocol},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -35,7 +35,7 @@ func TestParseProtocolFormat(t *testing.T) {
 		in   string
 		want entities.ProtocolFormat
 	}{
-		{name: "пусто — OpenAPI по умолчанию", in: "", want: entities.ProtocolFormatOpenAPI},
+		{name: "empty — OpenAPI by default", in: "", want: entities.ProtocolFormatOpenAPI},
 		{name: "openapi", in: "openapi", want: entities.ProtocolFormatOpenAPI},
 		{name: "grpc", in: "grpc", want: entities.ProtocolFormatGRPC},
 	}

@@ -43,7 +43,7 @@ func New(getenv func(string) string, audience string, client *http.Client) (*Sou
 func (s *Source) Token(ctx context.Context) (*entities.Credential, error) {
 	u, err := url.Parse(s.requestURL)
 	if err != nil {
-		return nil, fmt.Errorf("адрес запроса токена GitHub Actions: %w", err)
+		return nil, fmt.Errorf("GitHub Actions token request URL: %w", err)
 	}
 	q := u.Query()
 	q.Set("audience", s.audience)
@@ -51,26 +51,26 @@ func (s *Source) Token(ctx context.Context) (*entities.Credential, error) {
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
-		return nil, fmt.Errorf("создание запроса токена GitHub Actions: %w", err)
+		return nil, fmt.Errorf("creating the GitHub Actions token request: %w", err)
 	}
 	req.Header.Set("Authorization", "Bearer "+s.requestToken)
 	req.Header.Set("Accept", "application/json")
 	resp, err := s.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("запрос токена GitHub Actions: %w", err)
+		return nil, fmt.Errorf("GitHub Actions token request: %w", err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("запрос токена GitHub Actions: неожиданный ответ (HTTP %d)", resp.StatusCode)
+		return nil, fmt.Errorf("GitHub Actions token request: unexpected response (HTTP %d)", resp.StatusCode)
 	}
 	var body struct {
 		Value string `json:"value"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
-		return nil, fmt.Errorf("разбор токена GitHub Actions: %w", err)
+		return nil, fmt.Errorf("parsing the GitHub Actions token: %w", err)
 	}
 	if body.Value == "" {
-		return nil, fmt.Errorf("разбор токена GitHub Actions: пустой токен")
+		return nil, fmt.Errorf("parsing the GitHub Actions token: empty token")
 	}
 	return &entities.Credential{Kind: entities.CredentialCI, Token: body.Value, ExpiresAt: expiresAt(body.Value)}, nil
 }

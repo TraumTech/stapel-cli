@@ -18,5 +18,5 @@ func RequestError(err error) error {
 	if errors.As(err, &domainErr) {
 		return domainErr
 	}
-	return fmt.Errorf("платформа недоступна: %w", err)
+	return fmt.Errorf("the platform is unavailable: %w", err)
 }

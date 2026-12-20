@@ -35,31 +35,31 @@ func (s *Store) Save(_ context.Context, credential entities.Credential) error {
 	}
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return fmt.Errorf("создание каталога %s: %w", dir, err)
+		return fmt.Errorf("creating directory %s: %w", dir, err)
 	}
 
 	payload, err := json.Marshal(credential)
 	if err != nil {
-		return fmt.Errorf("подготовка сохраняемого входа: %w", err)
+		return fmt.Errorf("preparing the sign-in to save: %w", err)
 	}
 
 	// os.CreateTemp создаёт файл с правами 0600 — токен читается только владельцем.
 	tmp, err := os.CreateTemp(dir, ".session-*.tmp")
 	if err != nil {
-		return fmt.Errorf("создание временного файла: %w", err)
+		return fmt.Errorf("creating a temporary file: %w", err)
 	}
 	tmpName := tmp.Name()
 	defer os.Remove(tmpName)
 
 	if _, err := tmp.Write(append(payload, '\n')); err != nil {
 		tmp.Close()
-		return fmt.Errorf("запись входа: %w", err)
+		return fmt.Errorf("writing the sign-in: %w", err)
 	}
 	if err := tmp.Close(); err != nil {
-		return fmt.Errorf("закрытие временного файла: %w", err)
+		return fmt.Errorf("closing the temporary file: %w", err)
 	}
 	if err := os.Rename(tmpName, path); err != nil {
-		return fmt.Errorf("сохранение входа в %s: %w", path, err)
+		return fmt.Errorf("saving the sign-in to %s: %w", path, err)
 	}
 	return nil
 }
@@ -74,7 +74,7 @@ func (s *Store) Load(_ context.Context) (*entities.Credential, error) {
 		return nil, entities.ErrNoSession
 	}
 	if err != nil {
-		return nil, fmt.Errorf("чтение входа из %s: %w", path, err)
+		return nil, fmt.Errorf("reading the sign-in from %s: %w", path, err)
 	}
 	raw := strings.TrimSpace(string(data))
 	if raw == "" {
@@ -97,7 +97,7 @@ func (s *Store) Delete(_ context.Context) error {
 		return err
 	}
 	if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return fmt.Errorf("удаление входа %s: %w", path, err)
+		return fmt.Errorf("removing the sign-in %s: %w", path, err)
 	}
 	return nil
 }
@@ -105,7 +105,7 @@ func (s *Store) Delete(_ context.Context) error {
 func sessionPath() (string, error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {
-		return "", fmt.Errorf("конфиг-директория пользователя недоступна: %w", err)
+		return "", fmt.Errorf("the user config directory is unavailable: %w", err)
 	}
 	return filepath.Join(dir, "paas-cli", "session"), nil
 }

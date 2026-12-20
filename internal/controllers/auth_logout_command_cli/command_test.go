@@ -35,7 +35,7 @@ func TestCommandRun_LoggedOut(t *testing.T) {
 	err := root.Run(context.Background(), []string{"paas-cli", "auth", "logout"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "Выход выполнен")
+	assert.Contains(t, out.String(), "Signed out")
 }
 
 func TestCommandRun_WasNotLoggedIn(t *testing.T) {
@@ -48,7 +48,7 @@ func TestCommandRun_WasNotLoggedIn(t *testing.T) {
 	err := root.Run(context.Background(), []string{"paas-cli", "auth", "logout"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "не был выполнен")
+	assert.Contains(t, out.String(), "were not signed in")
 }
 
 func TestCommandRun_PropagatesUseCaseError(t *testing.T) {

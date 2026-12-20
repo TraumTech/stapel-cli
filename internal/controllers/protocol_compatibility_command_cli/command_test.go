@@ -38,14 +38,14 @@ func TestCommandRun_Compatible(t *testing.T) {
 		Execute(gomock.Any(), usecases.CheckCompatibilityInput{ServiceID: "svc", Format: entities.ProtocolFormatOpenAPI, CandidatePath: "openapi.json"}).
 		Return(&entities.CompatibilityReport{Breaking: false, Consumers: []entities.ConsumerCompatibility{
 			{ServiceName: "frontend", VersionNumber: 5, Comparable: true, Changes: []entities.CompatibilityChange{
-				{Kind: "operation-added", Operation: "GET /y", Description: "новый эндпоинт"},
+				{Kind: "operation-added", Operation: "GET /y", Description: "new endpoint"},
 			}},
 		}}, nil)
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, checker, &out))
-	assert.Contains(t, out.String(), "frontend v5: совместимо")
-	assert.Contains(t, out.String(), "[compatible] operation-added GET /y — новый эндпоинт")
+	assert.Contains(t, out.String(), "frontend v5: compatible")
+	assert.Contains(t, out.String(), "[compatible] operation-added GET /y — new endpoint")
 }
 
 // PRT-27: изменение отпущенного атрибута видно в отчёте, но помечено отказом и
@@ -56,15 +56,15 @@ func TestCommandRun_WaivedAttribute(t *testing.T) {
 	checker.EXPECT().Execute(gomock.Any(), gomock.Any()).
 		Return(&entities.CompatibilityReport{Breaking: false, Consumers: []entities.ConsumerCompatibility{
 			{ServiceName: "frontend", VersionNumber: 5, Comparable: true, Changes: []entities.CompatibilityChange{
-				{Kind: "removed", Operation: "shop.v1.Svc/Get", Description: "поле shop.v1.Order.note (№5) удалено",
+				{Kind: "removed", Operation: "shop.v1.Svc/Get", Description: "field shop.v1.Order.note (#5) removed",
 					Attribute: "shop.v1.Order.note", Waived: true},
 			}},
 		}}, nil)
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, checker, &out))
-	assert.Contains(t, out.String(), "frontend v5: совместимо")
-	assert.Contains(t, out.String(), "[отказ] removed shop.v1.Svc/Get — поле shop.v1.Order.note (№5) удалено")
+	assert.Contains(t, out.String(), "frontend v5: compatible")
+	assert.Contains(t, out.String(), "[refused] removed shop.v1.Svc/Get — field shop.v1.Order.note (#5) removed")
 }
 
 func TestCommandRun_NoConsumers(t *testing.T) {
@@ -75,7 +75,7 @@ func TestCommandRun_NoConsumers(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, checker, &out))
-	assert.Contains(t, out.String(), "никого не затрагивает")
+	assert.Contains(t, out.String(), "affects nobody")
 }
 
 func TestCommandRun_BreakingReturnsError(t *testing.T) {
@@ -84,15 +84,15 @@ func TestCommandRun_BreakingReturnsError(t *testing.T) {
 	checker.EXPECT().Execute(gomock.Any(), gomock.Any()).
 		Return(&entities.CompatibilityReport{Breaking: true, Consumers: []entities.ConsumerCompatibility{
 			{ServiceName: "frontend", VersionNumber: 5, Comparable: true, Breaking: true, Changes: []entities.CompatibilityChange{
-				{Breaking: true, Kind: "operation-removed", Operation: "GET /x", Description: "удалён эндпоинт"},
+				{Breaking: true, Kind: "operation-removed", Operation: "GET /x", Description: "endpoint removed"},
 			}},
 		}}, nil)
 
 	var out bytes.Buffer
 	err := run(t, checker, &out)
 	require.Error(t, err)
-	assert.Contains(t, out.String(), "frontend v5: ЛОМАЕТ")
-	assert.Contains(t, out.String(), "[BREAKING] operation-removed GET /x — удалён эндпоинт")
+	assert.Contains(t, out.String(), "frontend v5: BREAKS")
+	assert.Contains(t, out.String(), "[BREAKING] operation-removed GET /x — endpoint removed")
 }
 
 func TestCommandRun_Incomparable(t *testing.T) {
@@ -105,7 +105,7 @@ func TestCommandRun_Incomparable(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, checker, &out))
-	assert.Contains(t, out.String(), "не сверялось (снимок несравним с контрактом)")
+	assert.Contains(t, out.String(), "not compared (the snapshot is not comparable with the contract)")
 }
 
 func TestCommandRun_RequiresTwoArgs(t *testing.T) {
@@ -181,10 +181,10 @@ func TestCommandRun_ManifestMode(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, runManifest(t, manifest, &out))
-	assert.Contains(t, out.String(), `Протокол "http":`)
-	assert.Contains(t, out.String(), "frontend v5: совместимо, без изменений")
-	assert.Contains(t, out.String(), `Протокол "internal-grpc":`)
-	assert.Contains(t, out.String(), "никого не затрагивает")
+	assert.Contains(t, out.String(), `Protocol "http":`)
+	assert.Contains(t, out.String(), "frontend v5: compatible, no changes")
+	assert.Contains(t, out.String(), `Protocol "internal-grpc":`)
+	assert.Contains(t, out.String(), "affects nobody")
 }
 
 // Ломающий кандидат любого протокола — ненулевой код выхода; сводки по
@@ -203,8 +203,8 @@ func TestCommandRun_ManifestModeBreaking(t *testing.T) {
 	var out bytes.Buffer
 	err := runManifest(t, manifest, &out)
 	require.Error(t, err)
-	assert.Contains(t, out.String(), "frontend v5: ЛОМАЕТ")
-	assert.Contains(t, out.String(), `Протокол "internal-grpc":`)
+	assert.Contains(t, out.String(), "frontend v5: BREAKS")
+	assert.Contains(t, out.String(), `Protocol "internal-grpc":`)
 }
 
 // Осиротевший протокол без потребителей проверку не держит, но о нём
@@ -220,7 +220,7 @@ func TestCommandRun_ManifestModeOrphanedWarning(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, runManifest(t, manifest, &out))
-	assert.Contains(t, out.String(), `протокол "admin" остался в реестре, но исчез из манифеста`)
+	assert.Contains(t, out.String(), `protocol "admin" is still in the registry but is gone from the manifest`)
 }
 
 // gRPC-кандидат: формат из флага доходит до use case.

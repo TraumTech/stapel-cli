@@ -127,15 +127,15 @@ func (uc *PublishBuildUseCase) dependencies(ctx context.Context, manifest *entit
 	for _, dep := range manifest.Dependencies {
 		producerID, ok := ids[dep.Name]
 		if !ok {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, entities.ErrServiceNotFound)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, entities.ErrServiceNotFound)
 		}
 		document, format, err := readDependencySnapshot(ctx, uc.snapshots, dest, dep.Name)
 		if err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		contract := &entities.CandidateContract{Format: format, Document: document}
 		if err := contract.Validate(); err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		out = append(out, entities.BuildDependency{
 			ProducerServiceID: producerID,

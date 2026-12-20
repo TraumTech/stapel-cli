@@ -206,7 +206,7 @@ func TestRead_HalfMigratedIsExplicitError(t *testing.T) {
 
 	_, err := manifestreaderfile.New().Read(context.Background(), "")
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "перенесите")
+	assert.Contains(t, err.Error(), "move them")
 }
 
 // TRA-555/AC-1: stapel.toml читается как манифест.
@@ -241,5 +241,5 @@ func TestRead_UnknownKey(t *testing.T) {
 	_, err := manifestreaderfile.New().Read(context.Background(), path)
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "строка 6: dependencies.method — возможно, вы имели в виду methods")
+	assert.Contains(t, err.Error(), "line 6: dependencies.method — did you mean methods")
 }

@@ -33,7 +33,7 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, attributes []string) (*entities.Protocol, bool, bool, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, false, false, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, false, false, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 
 	svc, err := s.client.GetServiceWithResponse(ctx, id)
@@ -45,10 +45,10 @@ func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, a
 	case http.StatusNotFound:
 		return nil, false, false, entities.ErrServiceNotFound
 	default:
-		return nil, false, false, fmt.Errorf("платформа ответила %s", svc.Status())
+		return nil, false, false, fmt.Errorf("the platform responded %s", svc.Status())
 	}
 	if svc.JSON200 == nil || svc.JSON200.Name == "" {
-		return nil, false, false, fmt.Errorf("платформа не вернула имя сервиса")
+		return nil, false, false, fmt.Errorf("the platform did not return the service name")
 	}
 
 	params := &platformapi.GetProtocolParams{}
@@ -68,13 +68,13 @@ func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, a
 		// Платформа отклонила сужение (метод или атрибут не найден в контракте) —
 		// доносим её сообщение, а не молча неполный срез.
 		if p := proto.ApplicationproblemJSONDefault; p != nil && p.Detail != nil && *p.Detail != "" {
-			return nil, false, false, fmt.Errorf("платформа отклонила запрос контракта: %s", *p.Detail)
+			return nil, false, false, fmt.Errorf("the platform rejected the contract request: %s", *p.Detail)
 		}
-		return nil, false, false, fmt.Errorf("платформа ответила %s", proto.Status())
+		return nil, false, false, fmt.Errorf("the platform responded %s", proto.Status())
 	case http.StatusNotFound:
 		return nil, false, false, entities.ErrServiceNotFound
 	default:
-		return nil, false, false, fmt.Errorf("платформа ответила %s", proto.Status())
+		return nil, false, false, fmt.Errorf("the platform responded %s", proto.Status())
 	}
 	view := proto.JSON200
 	if view == nil || !view.Published {
@@ -101,7 +101,7 @@ func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, a
 		}
 	} else {
 		if document, err = json.Marshal(view.Document); err != nil {
-			return nil, false, false, fmt.Errorf("сериализация контракта: %w", err)
+			return nil, false, false, fmt.Errorf("serializing the contract: %w", err)
 		}
 	}
 

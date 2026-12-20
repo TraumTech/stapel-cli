@@ -57,7 +57,7 @@ func TestWhoAmIExecute_OIDC(t *testing.T) {
 
 func userOrganizations() []entities.Organization {
 	return []entities.Organization{
-		{ID: "id-personal", Name: "Личная организация", Personal: true},
+		{ID: "id-personal", Name: "Personal organization", Personal: true},
 		{ID: "id-nomad", Name: "NomadVisa"},
 	}
 }

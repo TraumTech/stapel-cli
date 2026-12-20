@@ -18,10 +18,10 @@ func TestListOrganizationsExecute(t *testing.T) {
 		scope    entities.OrganizationScope
 		selected string
 	}{
-		"без выбора отмечена личная": {entities.OrganizationScope{}, "id-personal"},
-		"сохранённый выбор":          {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationSaved}, "id-nomad"},
-		"переменная окружения":       {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationFromEnv}, "id-nomad"},
-		"выбранной среди своих нет":  {entities.OrganizationScope{ID: "id-gone", Source: entities.OrganizationSaved}, ""},
+		"the personal one is marked without a choice": {entities.OrganizationScope{}, "id-personal"},
+		"saved choice":                      {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationSaved}, "id-nomad"},
+		"environment variable":              {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationFromEnv}, "id-nomad"},
+		"the chosen one is not among yours": {entities.OrganizationScope{ID: "id-gone", Source: entities.OrganizationSaved}, ""},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -67,11 +67,11 @@ func TestUseOrganizationExecute_NotMine_ChoiceUntouched(t *testing.T) {
 	directory.EXPECT().Organizations(gomock.Any()).Return(userOrganizations(), nil)
 
 	_, err := NewUseOrganization(directory, choices, entities.OrganizationScope{}).
-		Execute(context.Background(), UseOrganizationInput{Name: "Чужая"})
+		Execute(context.Background(), UseOrganizationInput{Name: "Other"})
 
 	var notFound *entities.OrganizationNotFoundError
 	require.ErrorAs(t, err, &notFound)
-	assert.Equal(t, "Чужая", notFound.Name)
+	assert.Equal(t, "Other", notFound.Name)
 }
 
 func TestUseOrganizationExecute_DirectoryError_ChoiceUntouched(t *testing.T) {
@@ -89,8 +89,8 @@ func TestUseOrganizationExecute_DirectoryError_ChoiceUntouched(t *testing.T) {
 // Личная — умолчание платформы: выбор стирается, по имени или флагом.
 func TestUseOrganizationExecute_PersonalClearsChoice(t *testing.T) {
 	for name, input := range map[string]UseOrganizationInput{
-		"флагом":   {Personal: true},
-		"по имени": {Name: "Личная организация"},
+		"by flag": {Personal: true},
+		"by name": {Name: "Personal organization"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			ctrl := gomock.NewController(t)

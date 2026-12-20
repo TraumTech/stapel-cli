@@ -32,7 +32,7 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 func (s *Source) CheckCompatibility(ctx context.Context, serviceID, name string, format entities.ProtocolFormat, document []byte) (*entities.CompatibilityReport, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 
 	// Кандидат уходит в родном для формата виде: OpenAPI — JSON-объект как есть,
@@ -48,7 +48,7 @@ func (s *Source) CheckCompatibility(ctx context.Context, serviceID, name string,
 		f := platformapi.CheckProtocolCompatibilityParamsFormat(format)
 		params.Format = &f
 		if payload, err = json.Marshal(string(document)); err != nil {
-			return nil, fmt.Errorf("кодирование .proto-кандидата: %w", err)
+			return nil, fmt.Errorf("encoding the .proto candidate: %w", err)
 		}
 	}
 	resp, err := s.client.CheckProtocolCompatibilityWithBodyWithResponse(ctx, id, params, "application/json", bytes.NewReader(payload))
@@ -62,10 +62,10 @@ func (s *Source) CheckCompatibility(ctx context.Context, serviceID, name string,
 	case http.StatusBadRequest, http.StatusUnprocessableEntity:
 		return nil, entities.ErrInvalidProtocol
 	default:
-		return nil, fmt.Errorf("платформа ответила %s", resp.Status())
+		return nil, fmt.Errorf("the platform responded %s", resp.Status())
 	}
 	if resp.JSON200 == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	return mapReport(resp.JSON200), nil
 }

@@ -11,9 +11,9 @@ import (
 // хватает», а не просто «400».
 func StatusError(statusCode int, status string, body []byte) error {
 	if detail := errorDetail(body); detail != "" {
-		return fmt.Errorf("платформа отклонила запрос: %s", detail)
+		return fmt.Errorf("the platform rejected the request: %s", detail)
 	}
-	return fmt.Errorf("платформа ответила %s", status)
+	return fmt.Errorf("the platform responded %s", status)
 }
 
 // errorDetail достаёт человеческую часть из ошибки платформы (RFC 7807).

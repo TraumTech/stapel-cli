@@ -144,7 +144,7 @@ func TestBuildFormToAPI_Aliases(t *testing.T) {
 	require.Len(t, aliases, 2)
 	assert.Equal(t, "new", aliases[0].Zone)
 	assert.Equal(t, "api", *aliases[0].Prefix)
-	assert.Nil(t, aliases[1].Prefix, "пустой префикс не отправляется")
+	assert.Nil(t, aliases[1].Prefix, "an empty prefix is not sent")
 	routeAliases := *(*body.Processes[0].Routes)[0].Aliases
 	require.Len(t, routeAliases, 1)
 	assert.Equal(t, "mcp", *routeAliases[0].Prefix)
@@ -168,7 +168,7 @@ func TestBuildFormToAPI_Access(t *testing.T) {
 	assert.Equal(t, []string{"GET"}, *rule.Methods)
 	assert.Equal(t, []string{"paas"}, *rule.Sources)
 	assert.Nil(t, rule.Anonymous)
-	assert.Nil(t, rule.Passthrough, "не объявлен — поле не отправляется")
+	assert.Nil(t, rule.Passthrough, "not declared — the field is not sent")
 
 	passed := (*body.Processes[0].Access)[1]
 	assert.True(t, *passed.Passthrough)
@@ -178,5 +178,5 @@ func TestBuildFormToAPI_Access(t *testing.T) {
 	routeRule := (*(*body.Processes[0].Routes)[0].Access)[0]
 	assert.Nil(t, routeRule.Sources)
 	assert.True(t, *routeRule.Anonymous)
-	assert.Nil(t, body.Processes[1].Access, "правил нет — поле не отправляется")
+	assert.Nil(t, body.Processes[1].Access, "no rules — the field is not sent")
 }

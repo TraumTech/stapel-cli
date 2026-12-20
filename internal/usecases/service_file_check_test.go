@@ -116,11 +116,11 @@ func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 		lines = append(lines, m.String())
 	}
 	assert.Equal(t, []string{
-		"сервис svc (name в [service]) — в организации такого нет; сервисы заводятся на https://stapel.sh",
-		"окружение staging (секция [env.staging]) — в организации такого нет; окружения заводятся на https://stapel.sh/clusters",
-		`доменная зона inner (zone входа на порт "admin" процесса "svc") — в организации такого нет; зоны заводятся на https://stapel.sh/domains`,
-		`СУБД или хранилище s3 (server бакета "files") — в организации такого нет; СУБД и хранилища подключаются на https://stapel.sh/databases`,
-		"СУБД или хранилище pg-staging (server в [env.staging.databases.main]) — в организации такого нет; СУБД и хранилища подключаются на https://stapel.sh/databases",
+		"service svc (name in [service]) — not found in the organization; services are created at https://stapel.sh",
+		"environment staging (section [env.staging]) — not found in the organization; environments are created at https://stapel.sh/clusters",
+		`domain zone inner (zone of port entry "admin" of process "svc") — not found in the organization; zones are created at https://stapel.sh/domains`,
+		`database server or storage s3 (server of bucket "files") — not found in the organization; database servers and storages are connected at https://stapel.sh/databases`,
+		"database server or storage pg-staging (server in [env.staging.databases.main]) — not found in the organization; database servers and storages are connected at https://stapel.sh/databases",
 	}, lines)
 }
 

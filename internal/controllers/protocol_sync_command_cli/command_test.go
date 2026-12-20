@@ -46,7 +46,7 @@ func TestCommandRun_Success(t *testing.T) {
 	root := rootWith(syncer, &out)
 	require.NoError(t, root.Run(context.Background(), []string{"paas-cli", "protocols", "sync"}))
 	assert.Contains(t, out.String(), "paas-backend")
-	assert.Contains(t, out.String(), "получено контрактов — 1")
+	assert.Contains(t, out.String(), "contracts fetched — 1")
 }
 
 func TestCommandRun_CustomManifest(t *testing.T) {

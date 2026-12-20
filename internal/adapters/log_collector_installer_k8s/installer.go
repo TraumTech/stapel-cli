@@ -80,7 +80,7 @@ func (i *Installer) Install(ctx context.Context, kubeconfigPath, contextName str
 	}
 	client, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 	if err := waitReady(ctx, client); err != nil {
 		return nil, err
@@ -100,7 +100,7 @@ func render(collector entities.LogCollector) (string, error) {
 		"Shared":    collector.Shared,
 	})
 	if err != nil {
-		return "", fmt.Errorf("собрать манифест сборщика: %w", err)
+		return "", fmt.Errorf("build the collector manifest: %w", err)
 	}
 	return out.String(), nil
 }
@@ -110,7 +110,7 @@ func waitReady(ctx context.Context, client kubernetes.Interface) error {
 	for {
 		ds, err := client.AppsV1().DaemonSets(namespace).Get(ctx, daemonSet, metav1.GetOptions{})
 		if err != nil {
-			return fmt.Errorf("прочитать состояние сборщика: %w", err)
+			return fmt.Errorf("read the collector status: %w", err)
 		}
 		if daemonSetReady(ds) {
 			return nil

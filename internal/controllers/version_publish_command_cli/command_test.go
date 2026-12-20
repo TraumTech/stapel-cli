@@ -41,9 +41,9 @@ func TestCommandRun_PrintsBareIDToStdout(t *testing.T) {
 	require.NoError(t, err)
 	// stdout — только id, без украшений: его подхватывает автоматика.
 	assert.Equal(t, "ver-1", strings.TrimSpace(out.String()))
-	assert.NotContains(t, out.String(), "Версия")
+	assert.NotContains(t, out.String(), "Version")
 	// человекочитаемое подтверждение — на stderr.
-	assert.Contains(t, errOut.String(), "Версия 7 (prod) зафиксирована для ревизии abc123")
+	assert.Contains(t, errOut.String(), "Version 7 (prod) recorded for revision abc123")
 }
 
 func TestCommandRun_RequiresOneArg(t *testing.T) {
@@ -85,5 +85,5 @@ func TestCommandRun_ForwardsEnvironment(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Equal(t, "ver-2", strings.TrimSpace(out.String()))
-	assert.Contains(t, errOut.String(), "Версия 1 (dev)")
+	assert.Contains(t, errOut.String(), "Version 1 (dev)")
 }

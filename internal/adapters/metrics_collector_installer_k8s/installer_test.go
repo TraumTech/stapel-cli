@@ -84,7 +84,7 @@ func TestRenderPodConsumption(t *testing.T) {
 
 func TestDeploymentReady(t *testing.T) {
 	d := &appsv1.Deployment{}
-	assert.False(t, deploymentReady(d), "подов ещё нет")
+	assert.False(t, deploymentReady(d), "no pods yet")
 	d.Status = appsv1.DeploymentStatus{Replicas: 1, UpdatedReplicas: 1}
 	assert.False(t, deploymentReady(d))
 	d.Status.AvailableReplicas = 1

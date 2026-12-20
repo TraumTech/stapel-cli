@@ -50,7 +50,7 @@ func (uc *SyncProtocolsUseCase) Execute(ctx context.Context, in SyncProtocolsInp
 		// — чтобы было видно, на какой зависимости упало.
 		serviceID, ok := ids[dep.Name]
 		if !ok {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, entities.ErrServiceNotFound)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, entities.ErrServiceNotFound)
 		}
 		// Сужение до методов и срез до атрибутов выполняет платформа (CLI-09,
 		// PRT-29). Если движка для формата нет, платформа приносит контракт без
@@ -58,14 +58,14 @@ func (uc *SyncProtocolsUseCase) Execute(ctx context.Context, in SyncProtocolsInp
 		// не молчим.
 		protocol, narrowingSkipped, attributeNarrowingSkipped, err := uc.source.FetchProtocol(ctx, serviceID, dep.Methods, dep.Attributes)
 		if err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		if err := protocol.Validate(); err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		path, err := uc.store.Save(ctx, protocol, dest)
 		if err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		results = append(results, FetchProtocolResult{
 			ServiceName:               protocol.ServiceName,

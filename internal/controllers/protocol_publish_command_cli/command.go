@@ -32,14 +32,14 @@ func New(publisher ProtocolPublisher) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "publish",
-		Usage:     "опубликовать протокол сервиса под версией (сервис и контракт — из манифеста)",
+		Usage:     "publish a service protocol under a version (service and contract come from the manifest)",
 		ArgsUsage: "<version-id>",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    manifestFlag,
 				Aliases: []string{"f"},
 				Value:   defaultManifestPath,
-				Usage:   "путь к манифесту (по умолчанию stapel.toml, при его отсутствии paas.toml, затем protocols.toml)",
+				Usage:   "path to the manifest (default stapel.toml, then paas.toml, then protocols.toml)",
 			},
 		},
 		Action: c.run,
@@ -48,7 +48,7 @@ func (c *Command) CLICommand() *cli.Command {
 
 func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	if cmd.Args().Len() != 1 {
-		return fmt.Errorf("нужно указать <version-id> (имя сервиса и контракт берутся из манифеста)")
+		return fmt.Errorf("<version-id> is required (the service name and contract come from the manifest)")
 	}
 
 	report, err := c.publisher.Execute(ctx, usecases.PublishProtocolInput{
@@ -63,7 +63,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 		render(cmd.Root().Writer, &report.Publications[i])
 	}
 	for _, name := range report.Orphaned {
-		fmt.Fprintf(cmd.Root().Writer, "Внимание: протокол %q остался в реестре, но исчез из манифеста — эта публикация его не обновляла.\n", name)
+		fmt.Fprintf(cmd.Root().Writer, "Warning: protocol %q is still in the registry but is gone from the manifest — this publication did not update it.\n", name)
 	}
 	return nil
 }
@@ -73,17 +73,17 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 // ломающих изменений живёт в отдельной проверке совместимости до деплоя.
 func render(w io.Writer, p *entities.ProtocolPublication) {
 	if p.Name != "" {
-		fmt.Fprintf(w, "Протокол %q опубликован под версией v%d.\n", p.Name, p.VersionNumber)
+		fmt.Fprintf(w, "Protocol %q published under version v%d.\n", p.Name, p.VersionNumber)
 	} else {
-		fmt.Fprintf(w, "Протокол опубликован под версией v%d.\n", p.VersionNumber)
+		fmt.Fprintf(w, "Protocol published under version v%d.\n", p.VersionNumber)
 	}
 
 	if len(p.Consumers) == 0 {
-		fmt.Fprintln(w, "Потребителей нет — публикация никого не затрагивает.")
+		fmt.Fprintln(w, "No consumers — the publication affects nobody.")
 		return
 	}
 
-	fmt.Fprintf(w, "Совместимость с потребителями (%d):\n", len(p.Consumers))
+	fmt.Fprintf(w, "Compatibility with consumers (%d):\n", len(p.Consumers))
 	for _, consumer := range p.Consumers {
 		fmt.Fprintf(w, "• %s v%d: %s\n", consumer.ServiceName, consumer.VersionNumber, consumerStatus(consumer))
 		for _, change := range consumer.Changes {
@@ -94,7 +94,7 @@ func render(w io.Writer, p *entities.ProtocolPublication) {
 			case change.Waived:
 				// Изменение осталось видно, но потребитель от этого атрибута
 				// отказался (PRT-27) — его оно уже не ломает.
-				label = "отказ"
+				label = "refused"
 			}
 			operation := change.Operation
 			if operation != "" {
@@ -105,19 +105,19 @@ func render(w io.Writer, p *entities.ProtocolPublication) {
 	}
 
 	if p.Breaking {
-		fmt.Fprintln(w, "Внимание: новый контракт ломает часть потребителей — см. список выше.")
+		fmt.Fprintln(w, "Warning: the new contract breaks some consumers — see the list above.")
 	}
 }
 
 func consumerStatus(c entities.ConsumerCompatibility) string {
 	switch {
 	case !c.Comparable:
-		return "не сверялось (снимок несравним с контрактом)"
+		return "not compared (the snapshot is not comparable with the contract)"
 	case c.Breaking:
-		return "ЛОМАЕТ"
+		return "BREAKS"
 	case len(c.Changes) == 0:
-		return "совместимо, без изменений"
+		return "compatible, no changes"
 	default:
-		return "совместимо"
+		return "compatible"
 	}
 }

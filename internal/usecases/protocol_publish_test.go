@@ -175,7 +175,7 @@ func TestPublishProtocolExecute_InvalidSecondContract_NothingPublished(t *testin
 		PublishProtocolInput{VersionID: "ver", ManifestPath: "paas.toml"})
 
 	assert.ErrorIs(t, err, entities.ErrInvalidProtocol)
-	assert.ErrorContains(t, err, `протокол "admin"`)
+	assert.ErrorContains(t, err, `protocol "admin"`)
 }
 
 // Контракт ищется рядом с манифестом, а не относительно текущего каталога.
@@ -300,7 +300,7 @@ func TestPublishProtocolExecute_InvalidContract_NoPublish(t *testing.T) {
 func TestPublishProtocolExecute_PublisherError(t *testing.T) {
 	m := newPublishMocks(t)
 
-	publishErr := errors.New("платформа отклонила публикацию: version not found")
+	publishErr := errors.New("the platform rejected the publication: version not found")
 	m.manifests.EXPECT().Read(gomock.Any(), "protocols.toml").Return(serviceManifest("openapi.json"), nil)
 	m.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"paas-backend"}).Return(map[string]string{"paas-backend": "svc"}, nil)
 	m.reader.EXPECT().Read(gomock.Any(), "openapi.json").Return([]byte(validDoc), nil)

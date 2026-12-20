@@ -17,7 +17,7 @@ type File struct {
 	// Buckets — потребности в бакетах (OBJ-06): [[buckets]].
 	Buckets []Bucket `toml:"buckets"`
 	// Env — секции [env.default] и [env.<окружение>] (DEP-14/15).
-	Env map[string]Environment `toml:"env" key:"окружение"`
+	Env map[string]Environment `toml:"env" key:"environment"`
 }
 
 type Service struct {
