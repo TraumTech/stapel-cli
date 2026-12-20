@@ -50,7 +50,7 @@
             "type": "string"
           },
           "variable_prefix": {
-            "description": "Префикс переменных доступа, вычисляет платформа: S3_<ИМЯ>, у безымянного — S3; процесс получает <префикс>_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY, _REGION",
+            "description": "Префикс переменных доступа, вычисляет платформа: S3_\u003cИМЯ\u003e, у безымянного — S3; процесс получает \u003cпрефикс\u003e_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY, _REGION",
             "type": "string"
           }
         },
@@ -452,17 +452,18 @@
             "type": "string"
           },
           "server": {
-            "description": "Устарело: имя подключённой СУБД организации, где заводить базу; пусто — своя СУБД сервиса, её заводит платформа",
+            "description": "Имя подключённой СУБД организации, где заводить базу",
             "type": "string"
           },
           "variable": {
-            "description": "Переменная с доступом; пусто в объявлении — умолчание по шаблону POSTGRES_<ИМЯ>_URL, у безымянной базы — POSTGRES_URL (DB-07)",
+            "description": "Переменная с доступом; пусто в объявлении — умолчание по шаблону POSTGRES_\u003cИМЯ\u003e_URL, у безымянной базы — POSTGRES_URL (DB-07)",
             "type": "string"
           }
         },
         "required": [
           "name",
-          "engine"
+          "engine",
+          "server"
         ],
         "type": "object"
       },
@@ -614,14 +615,14 @@
         "additionalProperties": false,
         "properties": {
           "buckets": {
-            "description": "Переопределения хранилища и размера по имени бакета ([env.<окружение>.buckets.<имя>])",
+            "description": "Переопределения хранилища и размера по имени бакета ([env.\u003cокружение\u003e.buckets.\u003cимя\u003e])",
             "items": {
               "$ref": "#/components/schemas/BucketOverrideBody"
             },
             "type": "array"
           },
           "databases": {
-            "description": "Переопределения СУБД по имени базы ([env.<окружение>.databases.<имя>])",
+            "description": "Переопределения СУБД по имени базы ([env.\u003cокружение\u003e.databases.\u003cимя\u003e])",
             "items": {
               "$ref": "#/components/schemas/DatabaseOverrideBody"
             },

@@ -509,8 +509,8 @@ type DatabaseFormBody struct {
 	// Name Имя базы внутри сервиса (kebab-case); пустая строка — единственная безымянная база, канонизируется платформой в default (DB-07)
 	Name string `json:"name"`
 
-	// Server Устарело: имя подключённой СУБД организации, где заводить базу; пусто — своя СУБД сервиса, её заводит платформа
-	Server *string `json:"server,omitempty"`
+	// Server Имя подключённой СУБД организации, где заводить базу
+	Server string `json:"server"`
 
 	// Variable Переменная с доступом; пусто в объявлении — умолчание по шаблону POSTGRES_<ИМЯ>_URL, у безымянной базы — POSTGRES_URL (DB-07)
 	Variable *string `json:"variable,omitempty"`
