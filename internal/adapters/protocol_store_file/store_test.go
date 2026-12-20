@@ -24,7 +24,7 @@ func TestStoreSave_WritesToServiceDir(t *testing.T) {
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"openapi":"3.1.0","paths":{}}`, string(data))
-	assert.Contains(t, string(data), "\n  ", "документ должен быть с отступами")
+	assert.Contains(t, string(data), "\n  ", "the document must be indented")
 }
 
 func TestStoreSave_DoesNotClobberOnInvalidJSON(t *testing.T) {
@@ -42,11 +42,11 @@ func TestStoreSave_DoesNotClobberOnInvalidJSON(t *testing.T) {
 
 	data, err := os.ReadFile(dest)
 	require.NoError(t, err)
-	assert.Equal(t, previous, data, "рабочий контракт не затёрт")
+	assert.Equal(t, previous, data, "the working contract is not overwritten")
 
 	entries, err := os.ReadDir(svcDir)
 	require.NoError(t, err)
-	assert.Len(t, entries, 1, "временный файл подчищён")
+	assert.Len(t, entries, 1, "the temporary file is cleaned up")
 }
 
 // gRPC-контракт кладётся в родном виде: contract.proto, текст как есть.
@@ -65,7 +65,7 @@ func TestStoreSave_GRPCWritesProtoAsIs(t *testing.T) {
 
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
-	assert.Equal(t, proto+"\n", string(data), ".proto пишется как есть, с переводом строки в конце")
+	assert.Equal(t, proto+"\n", string(data), ".proto is written as is, with a trailing newline")
 }
 
 // Повторная запись того же .proto воспроизводима байт в байт.

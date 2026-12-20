@@ -81,7 +81,7 @@ func TestPublishVersion_UnexpectedStatus(t *testing.T) {
 
 func TestPublishVersion_InvalidID(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Errorf("платформа не должна вызываться при неверном id")
+		t.Errorf("the platform must not be called with an invalid id")
 	})
 
 	_, err := src.PublishVersion(context.Background(), "not-a-uuid", "prod", "abc123", "", "", nil)

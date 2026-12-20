@@ -23,9 +23,9 @@ func TestDecodeUnknownKeyNamesLineAndSuggestion(t *testing.T) {
 	_, err := Decode("stapel.toml", []byte(source))
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "строка 5: env.prod.replica — возможно, вы имели в виду replicas")
+	assert.Contains(t, err.Error(), "line 5: env.prod.replica — did you mean replicas")
 	assert.Equal(t, []UnknownKey{
-		{Line: 5, Key: "env.prod.replica", Hint: "возможно, вы имели в виду replicas"},
+		{Line: 5, Key: "env.prod.replica", Hint: "did you mean replicas"},
 	}, unknownKeys(t, source))
 }
 
@@ -36,7 +36,7 @@ func TestDecodeUnknownSection(t *testing.T) {
 	_, err := Decode("stapel.toml", []byte(source))
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "строка 1: секция [env.prod.variable] — возможно, вы имели в виду variables")
+	assert.Contains(t, err.Error(), "line 1: section [env.prod.variable] — did you mean variables")
 	assert.Len(t, unknownKeys(t, source), 1)
 }
 
@@ -57,12 +57,12 @@ enabled = true
 `)
 
 	assert.Equal(t, []UnknownKey{
-		{Line: 1, Key: "servise", Hint: "возможно, вы имели в виду service"},
-		{Line: 4, Key: "processes.lisen", Hint: "возможно, вы имели в виду listen"},
-		{Line: 5, Key: "processes.replicas", Hint: "ключ replicas задаётся в [env.<окружение>]"},
-		{Line: 6, Key: "processes.bogus", Hint: "допустимые ключи здесь: name, listen, command, cpu, memory, zone, prefix, ports, streaming, routes, access, cors, aliases"},
-		{Line: 9, Key: "processes.routes.prot", Hint: "возможно, вы имели в виду port"},
-		{Line: 11, Key: "metrics", Section: true, Hint: "допустимые ключи здесь: service, protocols, destination, dependencies, processes, databases, buckets, env"},
+		{Line: 1, Key: "servise", Hint: "did you mean service"},
+		{Line: 4, Key: "processes.lisen", Hint: "did you mean listen"},
+		{Line: 5, Key: "processes.replicas", Hint: "key replicas is set in [env.<environment>]"},
+		{Line: 6, Key: "processes.bogus", Hint: "allowed keys here: name, listen, command, cpu, memory, zone, prefix, ports, streaming, routes, access, cors, aliases"},
+		{Line: 9, Key: "processes.routes.prot", Hint: "did you mean port"},
+		{Line: 11, Key: "metrics", Section: true, Hint: "allowed keys here: service, protocols, destination, dependencies, processes, databases, buckets, env"},
 	}, keys)
 }
 
@@ -94,10 +94,10 @@ server = "main"
 
 func TestDecodeWrongValueType(t *testing.T) {
 	for source, want := range map[string]string{
-		"[[processes]]\nlisten = \"8080\"\n":   "stapel.toml: строка 2: processes.listen — ожидается целое число",
-		"[[processes]]\ncommand = \"./app\"\n": "stapel.toml: строка 2: processes.command — ожидается список строк",
-		"[env.prod.variables]\nA = 1\n":        "stapel.toml: строка 2: env.prod.variables.A — ожидается строка в кавычках",
-		"processes = 1\n":                      "stapel.toml: строка 1: processes — ожидается список секций [[...]]",
+		"[[processes]]\nlisten = \"8080\"\n":   "stapel.toml: line 2: processes.listen — expected an integer",
+		"[[processes]]\ncommand = \"./app\"\n": "stapel.toml: line 2: processes.command — expected a list of strings",
+		"[env.prod.variables]\nA = 1\n":        "stapel.toml: line 2: env.prod.variables.A — expected a quoted string",
+		"processes = 1\n":                      "stapel.toml: line 1: processes — expected a list of sections [[...]]",
 	} {
 		_, err := Decode("stapel.toml", []byte(source))
 		assert.EqualError(t, err, want)
@@ -108,7 +108,7 @@ func TestDecodeBrokenSyntaxNamesLine(t *testing.T) {
 	_, err := Decode("stapel.toml", []byte("[service]\nname = \"a\"\n[[processes\n"))
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "stapel.toml не разобран как TOML: строка 3")
+	assert.Contains(t, err.Error(), "stapel.toml is not valid TOML: line 3")
 }
 
 // Файл самого репозитория — действующий пример формата.

@@ -34,7 +34,7 @@ func Resolve(dir string) (string, bool) {
 	}
 	if exists(former) {
 		warnOnce.Do(func() {
-			fmt.Fprintf(Warnings, "предупреждение: найдены %s и %s — читается %s, %s не используется, удалите его\n",
+			fmt.Fprintf(Warnings, "warning: found %s and %s — %s is read, %s is not used, delete it\n",
 				Name, FormerName, Name, FormerName)
 		})
 	}

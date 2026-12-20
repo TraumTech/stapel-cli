@@ -259,7 +259,7 @@ func TestSyncProtocolsExecute_GRPCMethodsBringFullContract(t *testing.T) {
 
 	require.NoError(t, err)
 	require.Len(t, got.Protocols, 1)
-	assert.True(t, got.Protocols[0].NarrowingSkipped, "в отчёте видно, что сужение не выполнено")
+	assert.True(t, got.Protocols[0].NarrowingSkipped, "the report shows that narrowing was not done")
 }
 
 // Пустой gRPC-ответ платформы не доходит до раскладки — валидация отсекает до Save.

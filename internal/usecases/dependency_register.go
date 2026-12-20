@@ -44,7 +44,7 @@ func (uc *RegisterDependencyUseCase) Execute(ctx context.Context, in RegisterDep
 	}
 	consumerID, ok := ids[consumerName]
 	if !ok {
-		return nil, fmt.Errorf("сервис %q: %w", consumerName, entities.ErrServiceNotFound)
+		return nil, fmt.Errorf("service %q: %w", consumerName, entities.ErrServiceNotFound)
 	}
 
 	dest := manifest.EffectiveDestination()
@@ -54,15 +54,15 @@ func (uc *RegisterDependencyUseCase) Execute(ctx context.Context, in RegisterDep
 		// или никак, а не частично и молча. Имя зависимости — в ошибке.
 		producerID, ok := ids[dep.Name]
 		if !ok {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, entities.ErrServiceNotFound)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, entities.ErrServiceNotFound)
 		}
 		document, format, err := readDependencySnapshot(ctx, uc.reader, dest, dep.Name)
 		if err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		contract := &entities.CandidateContract{Format: format, Document: document}
 		if err := contract.Validate(); err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		if _, err := uc.registrar.RegisterDependency(ctx, DependencyRegistration{
 			ServiceID:         consumerID,
@@ -74,7 +74,7 @@ func (uc *RegisterDependencyUseCase) Execute(ctx context.Context, in RegisterDep
 			Waived:            dep.Waived,
 			SupersedePrevious: in.SupersedePrevious,
 		}); err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		registered = append(registered, RegisteredDependency{ProducerName: dep.Name, ProducerServiceID: producerID})
 	}
@@ -91,7 +91,7 @@ func readDependencySnapshot(ctx context.Context, reader CandidateReader, dest, n
 	grpcDoc, grpcErr := reader.Read(ctx, entities.ContractSnapshotPath(dest, name, entities.ProtocolFormatGRPC))
 	switch {
 	case openapiErr == nil && grpcErr == nil:
-		return nil, "", fmt.Errorf("в раскладке два снимка (%s и %s) — оставьте один и повторите",
+		return nil, "", fmt.Errorf("the layout has two snapshots (%s and %s) — keep one and try again",
 			entities.ProtocolFileName, entities.GRPCProtocolFileName)
 	case openapiErr == nil:
 		return openapiDoc, entities.ProtocolFormatOpenAPI, nil
@@ -100,6 +100,6 @@ func readDependencySnapshot(ctx context.Context, reader CandidateReader, dest, n
 	default:
 		// Ни одного снимка: показываем ошибку по прежнему формату (привычный путь
 		// в тексте), полная диагностика — выполнить protocols sync.
-		return nil, "", fmt.Errorf("read snapshot: %w (нет и %s; выполните protocols sync)", openapiErr, entities.GRPCProtocolFileName)
+		return nil, "", fmt.Errorf("read snapshot: %w (%s is missing too; run protocols sync)", openapiErr, entities.GRPCProtocolFileName)
 	}
 }

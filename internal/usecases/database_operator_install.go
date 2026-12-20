@@ -66,7 +66,7 @@ func (uc *InstallOperatorUseCase) Execute(
 
 	op, err := uc.operators.Operator(ctx, input.Engine)
 	if err != nil {
-		return nil, fmt.Errorf("получить оператор от платформы: %w", err)
+		return nil, fmt.Errorf("get the operator from the platform: %w", err)
 	}
 
 	target, err := uc.installer.Target(input.Kubeconfig, input.Context)
@@ -111,7 +111,7 @@ func (uc *InstallOperatorUseCase) Execute(
 func (uc *InstallOperatorUseCase) connectedCluster(ctx context.Context, endpoint, name string) (*entities.ConnectedCluster, error) {
 	clusters, err := uc.clusters.ListClusters(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("получить перечень кластеров: %w", err)
+		return nil, fmt.Errorf("get the list of clusters: %w", err)
 	}
 	name = strings.TrimSpace(name)
 	for _, cluster := range clusters {

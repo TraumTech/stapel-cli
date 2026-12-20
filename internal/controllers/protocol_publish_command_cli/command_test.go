@@ -38,15 +38,15 @@ func TestCommandRun_PublishesAndShowsCompatibility(t *testing.T) {
 		Execute(gomock.Any(), usecases.PublishProtocolInput{VersionID: "ver", ManifestPath: ""}).
 		Return(&entities.ProtocolPublishReport{Publications: []entities.ProtocolPublication{{VersionNumber: 7, Breaking: false, Consumers: []entities.ConsumerCompatibility{
 			{ServiceName: "frontend", VersionNumber: 5, Comparable: true, Changes: []entities.CompatibilityChange{
-				{Kind: "operation-added", Operation: "GET /y", Description: "новый эндпоинт"},
+				{Kind: "operation-added", Operation: "GET /y", Description: "new endpoint"},
 			}},
 		}}}}, nil)
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, publisher, &out))
-	assert.Contains(t, out.String(), "опубликован под версией v7")
-	assert.Contains(t, out.String(), "frontend v5: совместимо")
-	assert.Contains(t, out.String(), "[compatible] operation-added GET /y — новый эндпоинт")
+	assert.Contains(t, out.String(), "published under version v7")
+	assert.Contains(t, out.String(), "frontend v5: compatible")
+	assert.Contains(t, out.String(), "[compatible] operation-added GET /y — new endpoint")
 }
 
 // Записи [[protocols]] публикуются все, сводка по каждой подписана именем (CLI-23).
@@ -61,8 +61,8 @@ func TestCommandRun_NamedProtocols(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, publisher, &out))
-	assert.Contains(t, out.String(), `Протокол "http" опубликован под версией v3`)
-	assert.Contains(t, out.String(), `Протокол "internal-grpc" опубликован под версией v3`)
+	assert.Contains(t, out.String(), `Protocol "http" published under version v3`)
+	assert.Contains(t, out.String(), `Protocol "internal-grpc" published under version v3`)
 }
 
 // Осиротевший протокол без потребителей публикацию не держит, но о нём
@@ -78,7 +78,7 @@ func TestCommandRun_OrphanedWarning(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, publisher, &out))
-	assert.Contains(t, out.String(), `протокол "admin" остался в реестре, но исчез из манифеста`)
+	assert.Contains(t, out.String(), `protocol "admin" is still in the registry but is gone from the manifest`)
 }
 
 func TestCommandRun_NoConsumers(t *testing.T) {
@@ -89,7 +89,7 @@ func TestCommandRun_NoConsumers(t *testing.T) {
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, publisher, &out))
-	assert.Contains(t, out.String(), "никого не затрагивает")
+	assert.Contains(t, out.String(), "affects nobody")
 }
 
 // Ломающее изменение только информирует: команда успешна (код 0), сводка
@@ -100,15 +100,15 @@ func TestCommandRun_BreakingStillSucceeds(t *testing.T) {
 	publisher.EXPECT().Execute(gomock.Any(), gomock.Any()).
 		Return(&entities.ProtocolPublishReport{Publications: []entities.ProtocolPublication{{VersionNumber: 8, Breaking: true, Consumers: []entities.ConsumerCompatibility{
 			{ServiceName: "frontend", VersionNumber: 5, Comparable: true, Breaking: true, Changes: []entities.CompatibilityChange{
-				{Breaking: true, Kind: "operation-removed", Operation: "GET /x", Description: "удалён эндпоинт"},
+				{Breaking: true, Kind: "operation-removed", Operation: "GET /x", Description: "endpoint removed"},
 			}},
 		}}}}, nil)
 
 	var out bytes.Buffer
 	require.NoError(t, run(t, publisher, &out))
-	assert.Contains(t, out.String(), "frontend v5: ЛОМАЕТ")
-	assert.Contains(t, out.String(), "[BREAKING] operation-removed GET /x — удалён эндпоинт")
-	assert.Contains(t, out.String(), "ломает часть потребителей")
+	assert.Contains(t, out.String(), "frontend v5: BREAKS")
+	assert.Contains(t, out.String(), "[BREAKING] operation-removed GET /x — endpoint removed")
+	assert.Contains(t, out.String(), "breaks some consumers")
 }
 
 func TestCommandRun_RequiresOneArg(t *testing.T) {

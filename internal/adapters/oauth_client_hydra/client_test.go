@@ -91,7 +91,7 @@ func TestRefresh_RotatesPair(t *testing.T) {
 	assert.Equal(t, "refresh-1", got.Get("refresh_token"))
 	assert.Equal(t, "access-2", credential.Token)
 	assert.Equal(t, "refresh-2", credential.RefreshToken)
-	assert.Empty(t, credential.Email, "без id_token e-mail неизвестен")
+	assert.Empty(t, credential.Email, "the email is unknown without an id_token")
 }
 
 // invalid_grant — продлевать нечем: refresh истёк, отозван или уже использован.

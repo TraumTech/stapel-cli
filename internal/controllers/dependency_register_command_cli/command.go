@@ -32,18 +32,18 @@ func New(registrar DependencyRegistrar) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "register",
-		Usage:     "зарегистрировать зависимости версии от контрактов продьюсеров, объявленных в манифесте",
+		Usage:     "register dependencies of a version on the producer contracts declared in the manifest",
 		ArgsUsage: "<version-id>",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    manifestFlag,
 				Aliases: []string{"f"},
 				Value:   defaultManifestPath,
-				Usage:   "путь к манифесту (по умолчанию stapel.toml, при его отсутствии paas.toml, затем protocols.toml)",
+				Usage:   "path to the manifest (default stapel.toml, then paas.toml, then protocols.toml)",
 			},
 			&cli.BoolFlag{
 				Name:  pruneFlag,
-				Usage: "заместить зарегистрированными зависимости прошлых версий этого потребителя (оставить только эту версию)",
+				Usage: "replace dependencies of previous versions of this consumer with the registered ones (keep only this version)",
 			},
 		},
 		Action: c.run,
@@ -52,7 +52,7 @@ func (c *Command) CLICommand() *cli.Command {
 
 func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	if cmd.Args().Len() != 1 {
-		return fmt.Errorf("нужно указать <version-id> (состав зависимостей берётся из манифеста)")
+		return fmt.Errorf("<version-id> is required (the dependencies come from the manifest)")
 	}
 
 	result, err := c.registrar.Execute(ctx, usecases.RegisterDependencyInput{
@@ -65,9 +65,9 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	for _, dep := range result.Registered {
-		fmt.Fprintf(cmd.Root().Writer, "✓ Зависимость от %s (%s) зарегистрирована.\n",
+		fmt.Fprintf(cmd.Root().Writer, "✓ Dependency on %s (%s) registered.\n",
 			dep.ProducerName, dep.ProducerServiceID)
 	}
-	fmt.Fprintf(cmd.Root().Writer, "Готово: зарегистрировано зависимостей — %d.\n", len(result.Registered))
+	fmt.Fprintf(cmd.Root().Writer, "Done: dependencies registered — %d.\n", len(result.Registered))
 	return nil
 }

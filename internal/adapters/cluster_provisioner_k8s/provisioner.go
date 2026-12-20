@@ -56,13 +56,13 @@ func (p *Provisioner) Target(kubeconfigPath, contextName string) (*usecases.Clus
 	}
 	client, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 	// Первое и единственное обращение до подтверждения — чтение: зоны нод
 	// нужны, чтобы предложить топологию (CLS-03).
 	nodes, err := client.CoreV1().Nodes().List(context.Background(), metav1.ListOptions{})
 	if err != nil {
-		return nil, wrapAccess(err, "прочитать ноды кластера")
+		return nil, wrapAccess(err, "read cluster nodes")
 	}
 	return &usecases.ClusterTarget{
 		Endpoint:      config.Host,
@@ -95,7 +95,7 @@ func (p *Provisioner) Provision(
 	}
 	client, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 
 	if err := p.applyServiceAccount(ctx, client); err != nil {
@@ -131,7 +131,7 @@ func (p *Provisioner) applyServiceAccount(ctx context.Context, client kubernetes
 	if apierrors.IsAlreadyExists(err) {
 		return nil
 	}
-	return wrapAccess(err, "завести учётную запись")
+	return wrapAccess(err, "create the service account")
 }
 
 func (p *Provisioner) applyClusterRole(ctx context.Context, client kubernetes.Interface, rules []entities.AccessRule) error {
@@ -145,7 +145,7 @@ func (p *Provisioner) applyClusterRole(ctx context.Context, client kubernetes.In
 		// приводим к тому, что платформа просит сейчас.
 		_, err = client.RbacV1().ClusterRoles().Update(ctx, role, metav1.UpdateOptions{})
 	}
-	return wrapAccess(err, "выдать права платформе")
+	return wrapAccess(err, "grant permissions to the platform")
 }
 
 func (p *Provisioner) applyBinding(ctx context.Context, client kubernetes.Interface) error {
@@ -166,7 +166,7 @@ func (p *Provisioner) applyBinding(ctx context.Context, client kubernetes.Interf
 	if apierrors.IsAlreadyExists(err) {
 		return nil
 	}
-	return wrapAccess(err, "привязать права к учётной записи")
+	return wrapAccess(err, "bind permissions to the service account")
 }
 
 // ensureToken заводит секрет с долгоживущим токеном: сам по себе у учётной
@@ -182,20 +182,20 @@ func (p *Provisioner) ensureToken(ctx context.Context, client kubernetes.Interfa
 	}
 	_, err := client.CoreV1().Secrets(Namespace).Create(ctx, secret, metav1.CreateOptions{})
 	if err != nil && !apierrors.IsAlreadyExists(err) {
-		return "", wrapAccess(err, "завести секрет с токеном")
+		return "", wrapAccess(err, "create the token secret")
 	}
 
 	deadline := time.Now().Add(tokenWaitTimeout)
 	for {
 		stored, err := client.CoreV1().Secrets(Namespace).Get(ctx, tokenSecretName, metav1.GetOptions{})
 		if err != nil {
-			return "", wrapAccess(err, "прочитать токен учётной записи")
+			return "", wrapAccess(err, "read the service account token")
 		}
 		if token := stored.Data[corev1.ServiceAccountTokenKey]; len(token) > 0 {
 			return string(token), nil
 		}
 		if time.Now().After(deadline) {
-			return "", fmt.Errorf("токен учётной записи не появился за %s", tokenWaitTimeout)
+			return "", fmt.Errorf("the service account token did not appear within %s", tokenWaitTimeout)
 		}
 		select {
 		case <-ctx.Done():

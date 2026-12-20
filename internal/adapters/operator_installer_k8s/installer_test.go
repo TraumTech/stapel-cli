@@ -56,10 +56,10 @@ func TestSplitPutsCRDsFirst(t *testing.T) {
 
 func TestParseRejectsBrokenManifest(t *testing.T) {
 	for name, input := range map[string]string{
-		"пусто":     "",
-		"без kind":  "metadata:\n  name: x\n",
-		"не YAML":   "{{{",
-		"без имени": "kind: Namespace\n",
+		"empty":     "",
+		"no kind":  "metadata:\n  name: x\n",
+		"not YAML":   "{{{",
+		"no name": "kind: Namespace\n",
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := parse(input)
@@ -71,12 +71,12 @@ func TestParseRejectsBrokenManifest(t *testing.T) {
 // Отказ по правам называет действие и ответ кластера: иначе не понять, какого
 // права не хватило.
 func TestWrapAccessKeepsReason(t *testing.T) {
-	forbidden := apierrors.NewForbidden(schema.GroupResource{Group: "apps", Resource: "daemonsets"}, "collector", errors.New("нет права patch"))
+	forbidden := apierrors.NewForbidden(schema.GroupResource{Group: "apps", Resource: "daemonsets"}, "collector", errors.New("no patch permission"))
 
-	err := wrapAccess(forbidden, "применить DaemonSet collector")
+	err := wrapAccess(forbidden, "apply DaemonSet collector")
 
 	require.ErrorIs(t, err, entities.ErrOperatorInstallDenied)
-	assert.Contains(t, err.Error(), "применить DaemonSet collector")
-	assert.Contains(t, err.Error(), "нет права patch")
+	assert.Contains(t, err.Error(), "apply DaemonSet collector")
+	assert.Contains(t, err.Error(), "no patch permission")
 	assert.NoError(t, wrapAccess(nil, "x"))
 }

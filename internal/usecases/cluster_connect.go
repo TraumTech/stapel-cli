@@ -85,7 +85,7 @@ func (uc *ConnectClusterUseCase) Execute(
 
 	rules, err := uc.access.RequiredAccess(ctx)
 	if err != nil {
-		return nil, nil, fmt.Errorf("получить требуемые права: %w", err)
+		return nil, nil, fmt.Errorf("get the required permissions: %w", err)
 	}
 
 	target, err := uc.provisioner.Target(input.Kubeconfig, input.Context)
@@ -116,7 +116,7 @@ func (uc *ConnectClusterUseCase) Execute(
 	// Владелец обещает две зоны, а ноды сейчас в одной — не спорим, но говорим.
 	if plan.Topology == entities.ClusterTopologyRegional && len(target.Zones) < 2 {
 		plan.Warnings = append(plan.Warnings,
-			"объявлен региональный кластер, но ноды сейчас в одной зоне — платформа поверит заявлению")
+			"a regional cluster is declared, but the nodes are in one zone now — the platform will trust the declaration")
 	}
 	agreed, err := confirm(plan)
 	if err != nil {
@@ -133,7 +133,7 @@ func (uc *ConnectClusterUseCase) Execute(
 
 	cluster, err := uc.registrar.Register(ctx, input.Name, *credential, plan.Topology)
 	if err != nil {
-		return nil, nil, fmt.Errorf("зарегистрировать кластер на платформе: %w", err)
+		return nil, nil, fmt.Errorf("register the cluster on the platform: %w", err)
 	}
 	return cluster, nil, nil
 }
@@ -141,7 +141,7 @@ func (uc *ConnectClusterUseCase) Execute(
 func (uc *ConnectClusterUseCase) findConnected(ctx context.Context, name string) (*entities.ConnectedCluster, error) {
 	clusters, err := uc.directory.ListClusters(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("получить перечень кластеров: %w", err)
+		return nil, fmt.Errorf("get the list of clusters: %w", err)
 	}
 	for _, c := range clusters {
 		if c.Name == name {

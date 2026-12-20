@@ -37,27 +37,27 @@ func New(publisher BuildPublisher) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "publish",
-		Usage:     "опубликовать сборку ветки (сервис и контракт — из манифеста)",
+		Usage:     "publish a branch build (service and contract come from the manifest)",
 		ArgsUsage: "<commit-revision>",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    manifestFlag,
 				Aliases: []string{"f"},
 				Value:   defaultManifestPath,
-				Usage:   "путь к манифесту (по умолчанию stapel.toml, при его отсутствии paas.toml, затем protocols.toml)",
+				Usage:   "path to the manifest (default stapel.toml, then paas.toml, then protocols.toml)",
 			},
 			&cli.StringFlag{
 				Name:  formFlag,
 				Value: defaultFormPath,
-				Usage: "путь к форме сервиса (по умолчанию stapel.toml, при его отсутствии paas.toml); файла нет — сборка публикуется без формы",
+				Usage: "path to the service spec (default stapel.toml, then paas.toml); without the file the build is published without a spec",
 			},
 			&cli.StringFlag{
 				Name:  imageFlag,
-				Usage: "адрес образа этой сборки; обязателен вместе с формой",
+				Usage: "image address of this build; required together with the spec",
 			},
 			&cli.StringFlag{
 				Name:  branchFlag,
-				Usage: "ветка, из которой собран артефакт (в CI — ref сборки)",
+				Usage: "branch the artifact was built from (in CI — the build ref)",
 			},
 		},
 		Action: c.run,
@@ -66,7 +66,7 @@ func (c *Command) CLICommand() *cli.Command {
 
 func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	if cmd.Args().Len() != 1 {
-		return fmt.Errorf("нужно указать <commit-revision> (имя сервиса берётся из манифеста)")
+		return fmt.Errorf("<commit-revision> is required (the service name comes from the manifest)")
 	}
 
 	build, err := c.publisher.Execute(ctx, usecases.PublishBuildInput{
@@ -83,7 +83,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	// Идентификатор сборки — на stdout отдельной строкой: его подхватывает
 	// следующий шаг (выкатка), как раньше подхватывал id версии.
 	fmt.Fprintln(cmd.Root().Writer, build.ID)
-	fmt.Fprintf(cmd.Root().ErrWriter, "✓ Сборка ревизии %s (%s) зафиксирована\n",
+	fmt.Fprintf(cmd.Root().ErrWriter, "✓ Build of revision %s (%s) recorded\n",
 		build.CommitRevision, branchLabel(build.Branch))
 	return nil
 }
@@ -91,7 +91,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 // branchLabel — ветка для человека; пустая означает, что её не сообщили.
 func branchLabel(branch string) string {
 	if branch == "" {
-		return "ветка не указана"
+		return "branch not specified"
 	}
-	return "ветка " + branch
+	return "branch " + branch
 }

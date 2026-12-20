@@ -179,7 +179,7 @@ type ManifestDuplicateError struct {
 }
 
 func (e *ManifestDuplicateError) Error() string {
-	return fmt.Sprintf("сервис %q объявлен в манифесте повторно", e.Name)
+	return fmt.Sprintf("service %q is declared in the manifest more than once", e.Name)
 }
 
 // ManifestAttributesWithoutMethodsError — у зависимости объявлены attributes без
@@ -189,5 +189,5 @@ type ManifestAttributesWithoutMethodsError struct {
 }
 
 func (e *ManifestAttributesWithoutMethodsError) Error() string {
-	return fmt.Sprintf("у зависимости %q объявлены attributes без methods: атрибуты объявляются внутри объявленных методов", e.Name)
+	return fmt.Sprintf("dependency %q declares attributes without methods: attributes are declared inside declared methods", e.Name)
 }

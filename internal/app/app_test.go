@@ -61,7 +61,7 @@ func TestRun_FetchWritesContract(t *testing.T) {
 func TestRun_CompatibilityBreaking(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, "/services/"+svcID+"/protocol/compatibility", r.URL.Path)
-		writeJSON(w, `{"breaking":true,"consumers":[{"consumer_service_id":"`+svcID+`","consumer_service_name":"frontend","consumer_version_id":"`+svcID+`","consumer_version_number":5,"comparable":true,"breaking":true,"changes":[{"breaking":true,"kind":"operation-removed","operation":"GET /x","description":"удалён"}]}]}`)
+		writeJSON(w, `{"breaking":true,"consumers":[{"consumer_service_id":"`+svcID+`","consumer_service_name":"frontend","consumer_version_id":"`+svcID+`","consumer_version_number":5,"comparable":true,"breaking":true,"changes":[{"breaking":true,"kind":"operation-removed","operation":"GET /x","description":"removed"}]}]}`)
 	}))
 	defer srv.Close()
 

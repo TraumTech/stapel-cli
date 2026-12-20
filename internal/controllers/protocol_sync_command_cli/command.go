@@ -33,13 +33,13 @@ func New(syncer ProtocolSyncer) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:  "sync",
-		Usage: "получить все контракты, объявленные в манифесте зависимостей",
+		Usage: "fetch all contracts declared in the dependency manifest",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    manifestFlag,
 				Aliases: []string{"f"},
 				Value:   defaultManifestPath,
-				Usage:   "путь к манифесту (по умолчанию stapel.toml, при его отсутствии paas.toml, затем protocols.toml)",
+				Usage:   "path to the manifest (default stapel.toml, then paas.toml, then protocols.toml)",
 			},
 		},
 		Action: c.run,
@@ -63,14 +63,14 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	for _, p := range result.Protocols {
 		note := ""
 		if p.NarrowingSkipped {
-			note = " — целиком: сужение по методам для этого формата не поддерживается, methods учитываются при регистрации зависимостей"
+			note = " — in full: narrowing by methods is not supported for this format, methods are taken into account when registering dependencies"
 		} else if p.AttributeNarrowingSkipped {
-			note = " — по методам целиком: срез до атрибутов для этого формата не поддерживается, attributes на снимок не влияют"
+			note = " — whole methods: slicing down to attributes is not supported for this format, attributes do not affect the snapshot"
 		}
-		fmt.Fprintf(cmd.Root().Writer, "✓ Контракт сервиса %s (версия %d%s) записан в %s%s\n",
+		fmt.Fprintf(cmd.Root().Writer, "✓ Contract of service %s (version %d%s) written to %s%s\n",
 			p.ServiceName, p.VersionNumber, formatLabel(p.Format), p.Path, note)
 	}
-	fmt.Fprintf(cmd.Root().Writer, "Готово: получено контрактов — %d (директория %s)\n",
+	fmt.Fprintf(cmd.Root().Writer, "Done: contracts fetched — %d (directory %s)\n",
 		len(result.Protocols), result.Destination)
 	return nil
 }

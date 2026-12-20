@@ -28,8 +28,8 @@ func TestBrowserLoginExecute_SameUserKeepsOrganizationChoice(t *testing.T) {
 
 func TestBrowserLoginExecute_OtherUserClearsOrganizationChoice(t *testing.T) {
 	for name, previous := range map[string]*entities.Credential{
-		"входа не было":  nil,
-		"другой человек": {Kind: entities.CredentialOIDC, Token: "t", Email: "other@example.com"},
+		"was not signed in":  nil,
+		"another person": {Kind: entities.CredentialOIDC, Token: "t", Email: "other@example.com"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			ctrl := gomock.NewController(t)

@@ -80,7 +80,7 @@ func (i *Installer) Install(ctx context.Context, kubeconfigPath, contextName str
 	}
 	client, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 	if err := waitReady(ctx, client); err != nil {
 		return nil, err
@@ -99,13 +99,13 @@ func render(collector entities.MetricsCollector) (string, error) {
 	}
 	var unsigned bytes.Buffer
 	if err := manifestTemplate.Execute(&unsigned, values); err != nil {
-		return "", fmt.Errorf("собрать манифест сборщика: %w", err)
+		return "", fmt.Errorf("build the collector manifest: %w", err)
 	}
 	sum := sha256.Sum256(unsigned.Bytes())
 	values["Checksum"] = hex.EncodeToString(sum[:8])
 	var out bytes.Buffer
 	if err := manifestTemplate.Execute(&out, values); err != nil {
-		return "", fmt.Errorf("собрать манифест сборщика: %w", err)
+		return "", fmt.Errorf("build the collector manifest: %w", err)
 	}
 	return out.String(), nil
 }
@@ -115,7 +115,7 @@ func waitReady(ctx context.Context, client kubernetes.Interface) error {
 	for {
 		d, err := client.AppsV1().Deployments(namespace).Get(ctx, deployment, metav1.GetOptions{})
 		if err != nil {
-			return fmt.Errorf("прочитать состояние сборщика: %w", err)
+			return fmt.Errorf("read the collector status: %w", err)
 		}
 		if deploymentReady(d) {
 			return nil

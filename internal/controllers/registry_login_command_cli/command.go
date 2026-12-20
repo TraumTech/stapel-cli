@@ -26,9 +26,9 @@ func New(l RegistryLogin) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:  "login",
-		Usage: "войти docker'ом в реестр образов платформы от имени CI сервиса; печатает адрес репозитория образов сервиса",
-		Description: "В GitHub Actions нужен permissions: id-token: write. Вход действует час и даёт " +
-			"право публиковать и читать только образы своего сервиса:\n\n" +
+		Usage: "docker login to the platform image registry on behalf of the service CI; prints the image repository address of the service",
+		Description: "GitHub Actions needs permissions: id-token: write. The login is valid for an hour and allows " +
+			"publishing and reading only the images of its own service:\n\n" +
 			"  IMAGE=$(stapel registry login)\n  docker build -t \"$IMAGE:$GITHUB_SHA\" . && docker push \"$IMAGE:$GITHUB_SHA\"",
 		Action: func(ctx context.Context, cmd *cli.Command) error {
 			login, err := c.login.Execute(ctx)

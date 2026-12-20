@@ -35,7 +35,7 @@ func TestCommandRun_ReportsWhom(t *testing.T) {
 	err := rootWith(browser, &out).Run(context.Background(), []string{"paas-cli", "auth", "login"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "Вы вошли как user@example.com")
+	assert.Contains(t, out.String(), "Signed in as user@example.com")
 }
 
 // Вход без e-mail (сервер авторизации его не положил) всё равно отчитывается.
@@ -48,7 +48,7 @@ func TestCommandRun_WithoutEmail(t *testing.T) {
 	err := rootWith(browser, &out).Run(context.Background(), []string{"paas-cli", "auth", "login"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "Вы вошли как владелец учётной записи")
+	assert.Contains(t, out.String(), "Signed in as the account owner")
 }
 
 // Неподтверждённый в браузере вход доезжает до пользователя как есть.

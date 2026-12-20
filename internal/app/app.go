@@ -254,14 +254,14 @@ func Run(ctx context.Context, args []string) error {
 
 	root := &cli.Command{
 		Name:    "stapel",
-		Usage:   "получение контрактов сервисов платформы",
+		Usage:   "fetch contracts of platform services",
 		Version: Version,
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    protocolfetchcommandcli.DestinationFlag,
 				Aliases: []string{"d"},
 				Value:   defaultDestination,
-				Usage:   "директория для контрактов (файл: <dest>/<service-name>/openapi.json)",
+				Usage:   "directory for contracts (file: <dest>/<service-name>/openapi.json)",
 			},
 		},
 		Commands: []*cli.Command{
@@ -269,7 +269,7 @@ func Run(ctx context.Context, args []string) error {
 			check.CLICommand(),
 			{
 				Name:  "protocols",
-				Usage: "работа с контрактами (протоколами) сервисов",
+				Usage: "work with service contracts (protocols)",
 				Commands: []*cli.Command{
 					fetch.CLICommand(),
 					sync.CLICommand(),
@@ -279,61 +279,61 @@ func Run(ctx context.Context, args []string) error {
 			},
 			{
 				Name:  "versions",
-				Usage: "работа с версиями сервисов",
+				Usage: "work with service versions",
 				Commands: []*cli.Command{
 					publishVersion.CLICommand(),
 				},
 			},
 			{
 				Name:  "builds",
-				Usage: "сборки веток сервиса (артефакты выкатки)",
+				Usage: "service branch builds (deployment artifacts)",
 				Commands: []*cli.Command{
 					publishBuild.CLICommand(),
 				},
 			},
 			{
 				Name:  "dependencies",
-				Usage: "зависимости версий потребителя от контрактов продьюсеров",
+				Usage: "dependencies of consumer versions on producer contracts",
 				Commands: []*cli.Command{
 					registerDependency.CLICommand(),
 				},
 			},
 			{
 				Name:  "clusters",
-				Usage: "подключение кластеров Kubernetes организации",
+				Usage: "connect Kubernetes clusters of the organization",
 				Commands: []*cli.Command{
 					connectCluster.CLICommand(),
 					{
 						Name:     "logs",
-						Usage:    "вывод сервисов кластера на платформе",
+						Usage:    "service output of a cluster on the platform",
 						Commands: []*cli.Command{installLogCollector.CLICommand()},
 					},
 					{
 						Name:     "metrics",
-						Usage:    "метрики сервисов кластера на платформе",
+						Usage:    "service metrics of a cluster on the platform",
 						Commands: []*cli.Command{installMetricsCollector.CLICommand()},
 					},
 				},
 			},
 			{
 				Name:  "databases",
-				Usage: "СУБД организации",
+				Usage: "database servers of the organization",
 				Commands: []*cli.Command{
 					{
 						Name:     "operators",
-						Usage:    "операторы СУБД в подключённых кластерах",
+						Usage:    "database operators in connected clusters",
 						Commands: []*cli.Command{installOperator.CLICommand()},
 					},
 				},
 			},
 			{
 				Name:     "registry",
-				Usage:    "реестр образов платформы",
+				Usage:    "platform image registry",
 				Commands: []*cli.Command{registryLogin.CLICommand()},
 			},
 			{
 				Name:  "org",
-				Usage: "организация, в которой работают команды",
+				Usage: "the organization the commands work in",
 				Commands: []*cli.Command{
 					listOrganizations.CLICommand(),
 					useOrganization.CLICommand(),
@@ -341,7 +341,7 @@ func Run(ctx context.Context, args []string) error {
 			},
 			{
 				Name:  "auth",
-				Usage: "вход в CLI под своей учётной записью платформы",
+				Usage: "sign in to the CLI with your platform account",
 				Commands: []*cli.Command{
 					login.CLICommand(),
 					whoami.CLICommand(),

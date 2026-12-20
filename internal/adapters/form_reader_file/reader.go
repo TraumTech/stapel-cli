@@ -52,7 +52,7 @@ func (r *Reader) Read(_ context.Context, path string) (*entities.FormDeclaration
 		return nil, nil
 	}
 	if err != nil {
-		return nil, fmt.Errorf("чтение формы %s: %w", path, err)
+		return nil, fmt.Errorf("reading service spec %s: %w", path, err)
 	}
 	file, err := servicefile.Decode(path, data)
 	if err != nil {

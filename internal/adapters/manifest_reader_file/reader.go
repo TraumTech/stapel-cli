@@ -35,7 +35,7 @@ func resolve(path string) (string, error) {
 	}
 	data, err := os.ReadFile(unifiedManifestPath)
 	if err != nil {
-		return "", fmt.Errorf("чтение манифеста %s: %w", unifiedManifestPath, err)
+		return "", fmt.Errorf("reading manifest %s: %w", unifiedManifestPath, err)
 	}
 	unified, err := servicefile.Decode(unifiedManifestPath, data)
 	if err != nil {
@@ -43,7 +43,7 @@ func resolve(path string) (string, error) {
 	}
 	if unified.Service == nil && len(unified.Protocols) == 0 && len(unified.Dependencies) == 0 {
 		if _, err := os.Stat(legacyManifestPath); err == nil {
-			return "", fmt.Errorf("%s не содержит секций манифеста ([service], dependencies) — перенесите их из %s: %s теперь единственный манифест репозитория",
+			return "", fmt.Errorf("%s has no manifest sections ([service], dependencies) — move them from %s: %s is now the only manifest of the repository",
 				unifiedManifestPath, legacyManifestPath, unifiedManifestPath)
 		}
 	}
@@ -57,7 +57,7 @@ func (r *Reader) Read(_ context.Context, path string) (*entities.Manifest, error
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("чтение манифеста %s: %w", path, err)
+		return nil, fmt.Errorf("reading manifest %s: %w", path, err)
 	}
 	file, err := servicefile.Decode(path, data)
 	if err != nil {

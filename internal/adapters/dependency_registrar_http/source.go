@@ -32,15 +32,15 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 func (s *Source) RegisterDependency(ctx context.Context, in usecases.DependencyRegistration) (*entities.Dependency, error) {
 	id, err := uuid.Parse(in.ServiceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", in.ServiceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", in.ServiceID, err)
 	}
 	versionUUID, err := uuid.Parse(in.VersionID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id версии %q: %w", in.VersionID, err)
+		return nil, fmt.Errorf("invalid version id %q: %w", in.VersionID, err)
 	}
 	producerUUID, err := uuid.Parse(in.ProducerServiceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id продьюсера %q: %w", in.ProducerServiceID, err)
+		return nil, fmt.Errorf("invalid producer id %q: %w", in.ProducerServiceID, err)
 	}
 
 	// Снимок уходит в родном виде формата (PRT-19): OpenAPI — JSON-объект,
@@ -55,7 +55,7 @@ func (s *Source) RegisterDependency(ctx context.Context, in usecases.DependencyR
 	} else {
 		var obj map[string]any
 		if err := json.Unmarshal(in.Document, &obj); err != nil {
-			return nil, fmt.Errorf("снимок контракта не разобран как JSON: %w", err)
+			return nil, fmt.Errorf("contract snapshot is not valid JSON: %w", err)
 		}
 		doc = obj
 	}
@@ -100,7 +100,7 @@ func (s *Source) RegisterDependency(ctx context.Context, in usecases.DependencyR
 		return nil, platformError(resp)
 	}
 	if out == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	return mapDependency(out), nil
 }
@@ -108,13 +108,13 @@ func (s *Source) RegisterDependency(ctx context.Context, in usecases.DependencyR
 func platformError(resp *platformapi.RegisterProtocolDependencyResponse) error {
 	if p := resp.ApplicationproblemJSONDefault; p != nil {
 		if p.Detail != nil && *p.Detail != "" {
-			return fmt.Errorf("платформа отклонила регистрацию: %s", *p.Detail)
+			return fmt.Errorf("the platform rejected the registration: %s", *p.Detail)
 		}
 		if p.Title != nil && *p.Title != "" {
-			return fmt.Errorf("платформа отклонила регистрацию: %s", *p.Title)
+			return fmt.Errorf("the platform rejected the registration: %s", *p.Title)
 		}
 	}
-	return fmt.Errorf("платформа ответила %s", resp.Status())
+	return fmt.Errorf("the platform responded %s", resp.Status())
 }
 
 func mapDependency(r *platformapi.ProtocolDependencyResponse) *entities.Dependency {

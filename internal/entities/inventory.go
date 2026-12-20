@@ -28,7 +28,7 @@ type MissingReference struct {
 }
 
 func (m MissingReference) String() string {
-	return fmt.Sprintf("%s (%s) — в организации такого нет; %s", m.What, m.Where, m.Remedy)
+	return fmt.Sprintf("%s (%s) — not found in the organization; %s", m.What, m.Where, m.Remedy)
 }
 
 // MissingReferences сверяет ссылки формы с заведённым в организации. Порядок —
@@ -46,9 +46,9 @@ func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingRefere
 	for _, name := range environments {
 		if !slices.Contains(inventory.Environments, name) {
 			missing = append(missing, MissingReference{
-				What:   "окружение " + name,
-				Where:  fmt.Sprintf("секция [env.%s]", name),
-				Remedy: "окружения заводятся на " + PlatformUIURL + "/clusters",
+				What:   "environment " + name,
+				Where:  fmt.Sprintf("section [env.%s]", name),
+				Remedy: "environments are created at " + PlatformUIURL + "/clusters",
 			})
 		}
 	}
@@ -58,20 +58,20 @@ func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingRefere
 			return
 		}
 		missing = append(missing, MissingReference{
-			What:   "доменная зона " + name,
+			What:   "domain zone " + name,
 			Where:  where,
-			Remedy: "зоны заводятся на " + PlatformUIURL + "/domains",
+			Remedy: "zones are created at " + PlatformUIURL + "/domains",
 		})
 	}
 	for _, p := range d.Processes {
-		zone(p.Zone, fmt.Sprintf("zone процесса %q", p.Name))
+		zone(p.Zone, fmt.Sprintf("zone of process %q", p.Name))
 		for _, a := range p.Aliases {
-			zone(a.Zone, fmt.Sprintf("zone в aliases процесса %q", p.Name))
+			zone(a.Zone, fmt.Sprintf("zone in aliases of process %q", p.Name))
 		}
 		for _, r := range p.Routes {
-			zone(r.Zone, fmt.Sprintf("zone входа на порт %q процесса %q", r.Port, p.Name))
+			zone(r.Zone, fmt.Sprintf("zone of port entry %q of process %q", r.Port, p.Name))
 			for _, a := range r.Aliases {
-				zone(a.Zone, fmt.Sprintf("zone в aliases входа на порт %q процесса %q", r.Port, p.Name))
+				zone(a.Zone, fmt.Sprintf("zone in aliases of port entry %q of process %q", r.Port, p.Name))
 			}
 		}
 	}
@@ -81,24 +81,24 @@ func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingRefere
 			return
 		}
 		missing = append(missing, MissingReference{
-			What:   "СУБД или хранилище " + name,
+			What:   "database server or storage " + name,
 			Where:  where,
-			Remedy: "СУБД и хранилища подключаются на " + PlatformUIURL + "/databases",
+			Remedy: "database servers and storages are connected at " + PlatformUIURL + "/databases",
 		})
 	}
 	for _, db := range d.Databases {
-		server(db.Server, fmt.Sprintf("server базы %q", db.Name))
+		server(db.Server, fmt.Sprintf("server of database %q", db.Name))
 	}
 	for _, b := range d.Buckets {
-		server(b.Server, fmt.Sprintf("server бакета %q", b.Name))
+		server(b.Server, fmt.Sprintf("server of bucket %q", b.Name))
 	}
 	for _, environment := range append([]string{DefaultEnvironmentKey}, environments...) {
 		values := d.Environments[environment]
 		for _, name := range sortedKeys(values.Databases) {
-			server(values.Databases[name].Server, fmt.Sprintf("server в [env.%s.databases.%s]", environment, name))
+			server(values.Databases[name].Server, fmt.Sprintf("server in [env.%s.databases.%s]", environment, name))
 		}
 		for _, name := range sortedKeys(values.Buckets) {
-			server(values.Buckets[name].Server, fmt.Sprintf("server в [env.%s.buckets.%s]", environment, name))
+			server(values.Buckets[name].Server, fmt.Sprintf("server in [env.%s.buckets.%s]", environment, name))
 		}
 	}
 	return missing

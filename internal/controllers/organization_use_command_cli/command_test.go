@@ -29,19 +29,19 @@ func TestCommandRun_ByName(t *testing.T) {
 	err := rootWith(chooser, &out).Run(context.Background(), []string{"stapel", "org", "use", "Nomad", "Visa"})
 
 	require.NoError(t, err)
-	assert.Equal(t, "✓ Команды пойдут в организации Nomad Visa\n", out.String())
+	assert.Equal(t, "✓ Commands will run in organization Nomad Visa\n", out.String())
 }
 
 func TestCommandRun_Personal(t *testing.T) {
 	chooser := NewMockOrganizationChooser(gomock.NewController(t))
 	chooser.EXPECT().Execute(gomock.Any(), usecases.UseOrganizationInput{Personal: true}).
-		Return(&usecases.UseOrganizationResult{Organization: entities.Organization{Name: "Личная организация", Personal: true}}, nil)
+		Return(&usecases.UseOrganizationResult{Organization: entities.Organization{Name: "Personal organization", Personal: true}}, nil)
 	var out bytes.Buffer
 
 	err := rootWith(chooser, &out).Run(context.Background(), []string{"stapel", "org", "use", "--personal"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "Личная организация")
+	assert.Contains(t, out.String(), "Personal organization")
 }
 
 func TestCommandRun_EnvOverrideWarning(t *testing.T) {
@@ -71,9 +71,9 @@ func TestCommandRun_NeedsNameOrPersonal(t *testing.T) {
 
 func TestCommandRun_PropagatesRefusal(t *testing.T) {
 	chooser := NewMockOrganizationChooser(gomock.NewController(t))
-	chooser.EXPECT().Execute(gomock.Any(), gomock.Any()).Return(nil, &entities.OrganizationNotFoundError{Name: "Чужая"})
+	chooser.EXPECT().Execute(gomock.Any(), gomock.Any()).Return(nil, &entities.OrganizationNotFoundError{Name: "Other"})
 
-	err := rootWith(chooser, &bytes.Buffer{}).Run(context.Background(), []string{"stapel", "org", "use", "Чужая"})
+	err := rootWith(chooser, &bytes.Buffer{}).Run(context.Background(), []string{"stapel", "org", "use", "Other"})
 
-	assert.ErrorContains(t, err, "выбор не изменён")
+	assert.ErrorContains(t, err, "the choice is not changed")
 }

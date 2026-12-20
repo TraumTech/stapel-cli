@@ -363,8 +363,8 @@ func TestReadFormResolvesServiceFile(t *testing.T) {
 		want  string
 	}{
 		"stapel.toml":       {files: map[string]string{"stapel.toml": "current"}, want: "current"},
-		"прежний paas.toml": {files: map[string]string{"paas.toml": "former"}, want: "former"},
-		"оба файла":         {files: map[string]string{"stapel.toml": "current", "paas.toml": "former"}, want: "current"},
+		"legacy paas.toml": {files: map[string]string{"paas.toml": "former"}, want: "former"},
+		"both files":         {files: map[string]string{"stapel.toml": "current", "paas.toml": "former"}, want: "current"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -395,5 +395,5 @@ func TestReadFormUnknownKey(t *testing.T) {
 	_, err := New().Read(context.Background(), path)
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "строка 5: env.prod.replica — возможно, вы имели в виду replicas")
+	assert.Contains(t, err.Error(), "line 5: env.prod.replica — did you mean replicas")
 }

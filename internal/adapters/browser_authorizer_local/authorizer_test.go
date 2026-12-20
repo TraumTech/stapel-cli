@@ -78,7 +78,7 @@ func TestAuthorize_ExchangesCodeWithPKCE(t *testing.T) {
 	assert.Equal(t, "code-1", flow.exchanged.code)
 	assert.Equal(t, redirectURI, flow.exchanged.redirectURI)
 	sum := sha256.Sum256([]byte(flow.exchanged.verifier))
-	assert.Equal(t, base64.RawURLEncoding.EncodeToString(sum[:]), flow.challenge, "challenge — SHA-256 от verifier")
+	assert.Equal(t, base64.RawURLEncoding.EncodeToString(sum[:]), flow.challenge, "challenge is the SHA-256 of the verifier")
 	assert.GreaterOrEqual(t, len(flow.exchanged.verifier), 43)
 }
 

@@ -111,7 +111,7 @@ func (uc *InitServiceUseCase) Execute(ctx context.Context, in InitServiceInput, 
 	}
 	for _, file := range plan.Files {
 		if err := uc.workingCopy.WriteFile(ctx, root, file); err != nil {
-			return nil, fmt.Errorf("сервис %s заведён, но файл %s записать не удалось: %w", service.Name, file.Path, err)
+			return nil, fmt.Errorf("service %s was created, but file %s could not be written: %w", service.Name, file.Path, err)
 		}
 	}
 	return &InitServiceResult{Service: *service, Plan: *plan}, nil
@@ -153,7 +153,7 @@ func (uc *InitServiceUseCase) plan(ctx context.Context, root string, remote enti
 			return nil, err
 		}
 		if plan.Service != "" && plan.Service != declared {
-			return nil, fmt.Errorf("в файле сервиса %s имя %q, а флагом --name задано %q — оставьте одно", serviceFile, declared, plan.Service)
+			return nil, fmt.Errorf("in service file %s the name is %q, but the --name flag sets %q — keep one", serviceFile, declared, plan.Service)
 		}
 		plan.Service = declared
 		plan.Kept = append(plan.Kept, filepath.Base(serviceFile))

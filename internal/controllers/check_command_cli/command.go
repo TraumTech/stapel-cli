@@ -26,12 +26,12 @@ func New(checker ServiceFileChecker, locate func() string) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:  "check",
-		Usage: "проверить файл сервиса до пуша: формат и, после входа, сверка с организацией",
+		Usage: "check the service file before pushing: format and, when signed in, validation against the organization",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    fileFlag,
 				Aliases: []string{"f"},
-				Usage:   "путь к файлу сервиса (по умолчанию stapel.toml, при его отсутствии paas.toml)",
+				Usage:   "path to the service file (default stapel.toml, then paas.toml)",
 			},
 		},
 		Action: c.run,
@@ -49,20 +49,20 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	}
 	out := cmd.Root().Writer
 	if len(result.Missing) > 0 {
-		message := fmt.Sprintf("%s: формат верный, но файл ссылается на то, чего нет в организации (%d)", result.Path, len(result.Missing))
+		message := fmt.Sprintf("%s: the format is valid, but the file refers to things missing in the organization (%d)", result.Path, len(result.Missing))
 		for _, m := range result.Missing {
 			message += "\n  " + m.String()
 		}
 		return fmt.Errorf("%s", message)
 	}
 	if result.PlatformSkipped {
-		fmt.Fprintf(out, "✓ %s: файл в порядке (сервис %s)\n", result.Path, result.Service)
-		fmt.Fprintln(out, "  Сверка с платформой пропущена: вход не выполнен. Войдите — `stapel auth login` — и команда проверит, что сервис, окружения, зоны и СУБД из файла заведены в организации.")
+		fmt.Fprintf(out, "✓ %s: the file is fine (service %s)\n", result.Path, result.Service)
+		fmt.Fprintln(out, "  Validation against the platform skipped: not signed in. Sign in — `stapel auth login` — and the command will check that the service, environments, zones and database servers from the file exist in the organization.")
 	} else {
-		fmt.Fprintf(out, "✓ %s: файл в порядке (сервис %s); всё, на что он ссылается, заведено в организации\n", result.Path, result.Service)
+		fmt.Fprintf(out, "✓ %s: the file is fine (service %s); everything it refers to exists in the organization\n", result.Path, result.Service)
 	}
 	for _, note := range result.Notes {
-		fmt.Fprintln(out, "  Замечание: "+note)
+		fmt.Fprintln(out, "  Note: "+note)
 	}
 	return nil
 }

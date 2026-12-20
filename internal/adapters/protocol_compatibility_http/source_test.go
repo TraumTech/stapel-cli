@@ -43,7 +43,7 @@ func TestCheckCompatibility_MapsReport(t *testing.T) {
 				"comparable": true,
 				"breaking": true,
 				"changes": [
-					{"breaking": true, "kind": "operation-removed", "operation": "GET /x", "description": "удалён эндпоинт"}
+					{"breaking": true, "kind": "operation-removed", "operation": "GET /x", "description": "endpoint removed"}
 				]
 			}]
 		}`))
@@ -62,7 +62,7 @@ func TestCheckCompatibility_MapsReport(t *testing.T) {
 	require.Len(t, c.Changes, 1)
 	assert.Equal(t, "operation-removed", c.Changes[0].Kind)
 	assert.Equal(t, "GET /x", c.Changes[0].Operation)
-	assert.Equal(t, "удалён эндпоинт", c.Changes[0].Description)
+	assert.Equal(t, "endpoint removed", c.Changes[0].Description)
 }
 
 func TestCheckCompatibility_NoConsumers(t *testing.T) {
@@ -97,7 +97,7 @@ func TestCheckCompatibility_InvalidCandidate(t *testing.T) {
 
 func TestCheckCompatibility_InvalidID(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Errorf("платформа не должна вызываться при неверном id")
+		t.Errorf("the platform must not be called with an invalid id")
 	})
 
 	_, err := src.CheckCompatibility(context.Background(), "not-a-uuid", "", entities.ProtocolFormatOpenAPI, []byte(`{"openapi":"3.1.0"}`))

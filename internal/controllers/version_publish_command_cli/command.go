@@ -42,33 +42,33 @@ func New(publisher VersionPublisher) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "publish",
-		Usage:     "зафиксировать версию сервиса по развёрнутой ревизии коммита (сервис — из манифеста)",
+		Usage:     "record a service version for a deployed commit revision (the service comes from the manifest)",
 		ArgsUsage: "<commit-revision>",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    manifestFlag,
 				Aliases: []string{"f"},
 				Value:   defaultManifestPath,
-				Usage:   "путь к манифесту (по умолчанию stapel.toml, при его отсутствии paas.toml, затем protocols.toml)",
+				Usage:   "path to the manifest (default stapel.toml, then paas.toml, then protocols.toml)",
 			},
 			&cli.StringFlag{
 				Name:  formFlag,
 				Value: defaultFormPath,
-				Usage: "путь к форме сервиса (DEP-02); файла нет — версия публикуется без формы",
+				Usage: "path to the service spec (DEP-02); without the file the version is published without a spec",
 			},
 			&cli.StringFlag{
 				Name:  imageFlag,
-				Usage: "адрес образа этой версии; обязателен вместе с формой",
+				Usage: "image address of this version; required together with the spec",
 			},
 			&cli.StringFlag{
 				Name:    environmentFlag,
 				Aliases: []string{"e"},
 				Value:   defaultEnvironment,
-				Usage:   "окружение публикации — окружение организации",
+				Usage:   "publication environment — an environment of the organization",
 			},
 			&cli.StringFlag{
 				Name:  branchFlag,
-				Usage: "ветка, из которой собрана версия (в CI — ref сборки); не указана — платформа её не знает",
+				Usage: "branch the version was built from (in CI — the build ref); if not specified, the platform does not know it",
 			},
 		},
 		Action: c.run,
@@ -77,7 +77,7 @@ func (c *Command) CLICommand() *cli.Command {
 
 func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	if cmd.Args().Len() != 1 {
-		return fmt.Errorf("нужно указать <commit-revision> (имя сервиса берётся из манифеста)")
+		return fmt.Errorf("<commit-revision> is required (the service name comes from the manifest)")
 	}
 
 	version, err := c.publisher.Execute(ctx, usecases.PublishVersionInput{
@@ -96,7 +96,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	// подхватывает следующий шаг выкатки (`id=$(stapel versions publish …)`).
 	// Человекочитаемое подтверждение уходит на stderr, чтобы не мешать автоматике.
 	fmt.Fprintln(cmd.Root().Writer, version.ID)
-	fmt.Fprintf(cmd.Root().ErrWriter, "✓ Версия %d (%s) зафиксирована для ревизии %s\n",
+	fmt.Fprintf(cmd.Root().ErrWriter, "✓ Version %d (%s) recorded for revision %s\n",
 		version.Number, version.Environment, version.CommitRevision)
 	return nil
 }
