@@ -103,7 +103,7 @@ func newOIDCTransport(refresher tokenGrantor, sessions usecases.SessionStore, cr
 			fresh.Email = current.Email
 		}
 		if err := sessions.Save(ctx, *fresh); err != nil {
-			return nil, fmt.Errorf("сохранение продлённого входа: %w", err)
+			return nil, fmt.Errorf("saving the refreshed sign-in: %w", err)
 		}
 		return fresh, nil
 	}

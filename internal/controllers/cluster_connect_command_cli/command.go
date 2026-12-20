@@ -24,31 +24,31 @@ func New(connect ClusterConnector) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "connect",
-		Usage:     "подключить кластер из kubeconfig к платформе",
+		Usage:     "connect a cluster from kubeconfig to the platform",
 		ArgsUsage: "",
-		Description: "Заводит в кластере учётную запись для платформы вашим же доступом и\n" +
-			"регистрирует кластер. Ваш личный доступ платформе не передаётся.",
+		Description: "Creates a service account for the platform in the cluster using your own access and\n" +
+			"registers the cluster. Your personal access is not passed to the platform.",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:     "name",
-				Usage:    "имя кластера на платформе (kebab-case)",
+				Usage:    "cluster name on the platform (kebab-case)",
 				Required: true,
 			},
 			&cli.StringFlag{
 				Name:  "context",
-				Usage: "контекст kubeconfig; по умолчанию текущий",
+				Usage: "kubeconfig context; the current one by default",
 			},
 			&cli.StringFlag{
 				Name:  "kubeconfig",
-				Usage: "путь к kubeconfig; по умолчанию KUBECONFIG или ~/.kube/config",
+				Usage: "path to kubeconfig; KUBECONFIG or ~/.kube/config by default",
 			},
 			&cli.StringFlag{
 				Name:  "topology",
-				Usage: "топология кластера: zonal или regional; по умолчанию предлагается по зонам нод",
+				Usage: "cluster topology: zonal or regional; by default suggested from node zones",
 			},
 			&cli.BoolFlag{
 				Name:  "yes",
-				Usage: "не спрашивать подтверждение (для автоматизации)",
+				Usage: "do not ask for confirmation (for automation)",
 			},
 		},
 		Action: c.run,
@@ -76,21 +76,21 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	if existing != nil {
 		// Повтор ничего не меняет — ни в кластере, ни на платформе; заявленная
 		// топология остаётся, а расхождение с нодами владелец увидит.
-		fmt.Fprintf(out, "Кластер %s уже подключён (%s), топология: %s\n",
+		fmt.Fprintf(out, "Cluster %s is already connected (%s), topology: %s\n",
 			existing.Cluster.Name, existing.Cluster.Endpoint, existing.Cluster.Topology)
 		if existing.Proposed != existing.Cluster.Topology {
-			fmt.Fprintf(out, "  по меткам нод сейчас %s (%s) — заявление не меняется\n",
+			fmt.Fprintf(out, "  by node labels it is now %s (%s) — the declaration is not changed\n",
 				existing.Proposed, zonesLine(existing.Zones))
 		}
 		return nil
 	}
 
-	fmt.Fprintf(out, "✓ Кластер %s подключён (%s), топология: %s\n", cluster.Name, cluster.Endpoint, cluster.Topology)
+	fmt.Fprintf(out, "✓ Cluster %s connected (%s), topology: %s\n", cluster.Name, cluster.Endpoint, cluster.Topology)
 	if !cluster.Connected {
 		// Домен подтверждает связь при подключении, поэтому сюда попасть трудно;
 		// но молчать о неподтверждённой связи нельзя — на неё будут ссылаться
 		// окружения.
-		fmt.Fprintln(out, "  связь пока не подтверждена — проверьте перечень кластеров")
+		fmt.Fprintln(out, "  the connection is not verified yet — check the list of clusters")
 	}
 	return nil
 }
@@ -99,8 +99,8 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 // согласие: молча менять чужой кластер нельзя, даже своей же командой.
 func (c *Command) confirmer(skip bool, out interface{ Write([]byte) (int, error) }, in interface{ Read([]byte) (int, error) }) usecases.ConfirmFunc {
 	return func(plan usecases.ConnectClusterPlan) (bool, error) {
-		fmt.Fprintf(out, "Кластер: %s\n", plan.Endpoint)
-		fmt.Fprintf(out, "Будет заведена учётная запись %s и роль с правами:\n", plan.ServiceAccount)
+		fmt.Fprintf(out, "Cluster: %s\n", plan.Endpoint)
+		fmt.Fprintf(out, "Service account %s and a role with these permissions will be created:\n", plan.ServiceAccount)
 		for _, rule := range plan.Rules {
 			groups := strings.Join(rule.APIGroups, ", ")
 			if strings.TrimSpace(groups) == "" {
@@ -113,11 +113,11 @@ func (c *Command) confirmer(skip bool, out interface{ Write([]byte) (int, error)
 			}
 		}
 
-		origin := "предложена по зонам нод"
+		origin := "suggested from node zones"
 		if plan.TopologyDeclared {
-			origin = "задана владельцем"
+			origin = "set by the owner"
 		}
-		fmt.Fprintf(out, "Топология: %s — %s (%s)\n", plan.Topology, origin, zonesLine(plan.Zones))
+		fmt.Fprintf(out, "Topology: %s — %s (%s)\n", plan.Topology, origin, zonesLine(plan.Zones))
 		for _, warning := range plan.Warnings {
 			fmt.Fprintf(out, "  ! %s\n", warning)
 		}
@@ -125,10 +125,10 @@ func (c *Command) confirmer(skip bool, out interface{ Write([]byte) (int, error)
 		if skip {
 			return true, nil
 		}
-		fmt.Fprint(out, "Применить в кластере? [y/N]: ")
+		fmt.Fprint(out, "Apply in the cluster? [y/N]: ")
 		answer, err := bufio.NewReader(in).ReadString('\n')
 		if err != nil {
-			return false, fmt.Errorf("прочитать ответ: %w", err)
+			return false, fmt.Errorf("read the answer: %w", err)
 		}
 		answer = strings.ToLower(strings.TrimSpace(answer))
 		return answer == "y" || answer == "yes" || answer == "д" || answer == "да", nil
@@ -137,7 +137,7 @@ func (c *Command) confirmer(skip bool, out interface{ Write([]byte) (int, error)
 
 func zonesLine(zones []string) string {
 	if len(zones) == 0 {
-		return "зоны на нодах не размечены"
+		return "node zones are not labelled"
 	}
-	return "зоны: " + strings.Join(zones, ", ")
+	return "zones: " + strings.Join(zones, ", ")
 }

@@ -31,7 +31,7 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 func (s *Source) PublishVersion(ctx context.Context, serviceID, environment, commitRevision, branch, image string, form *entities.VersionForm) (*entities.Version, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 
 	body := platformapi.PublishVersionJSONRequestBody{CommitRevision: commitRevision}
@@ -60,10 +60,10 @@ func (s *Source) PublishVersion(ctx context.Context, serviceID, environment, com
 	case http.StatusNotFound:
 		return nil, entities.ErrServiceNotFound
 	default:
-		return nil, fmt.Errorf("платформа ответила %s", resp.Status())
+		return nil, fmt.Errorf("the platform responded %s", resp.Status())
 	}
 	if version == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	return mapVersion(version), nil
 }
@@ -154,7 +154,7 @@ func derefString(v *string) string {
 func (s *Source) PublishBuild(ctx context.Context, serviceID string, in entities.BuildRequest) (*entities.Build, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 
 	body := platformapi.PublishBuildJSONRequestBody{CommitRevision: in.CommitRevision}
@@ -173,7 +173,6 @@ func (s *Source) PublishBuild(ctx context.Context, serviceID string, in entities
 	if body.Dependencies, err = buildDependenciesToAPI(in.Dependencies); err != nil {
 		return nil, err
 	}
-	body.Components = componentsToAPI(in.Components)
 
 	resp, err := s.client.PublishBuildWithResponse(ctx, id, body)
 	if err != nil {
@@ -189,10 +188,10 @@ func (s *Source) PublishBuild(ctx context.Context, serviceID string, in entities
 	case http.StatusNotFound:
 		return nil, entities.ErrServiceNotFound
 	default:
-		return nil, fmt.Errorf("платформа ответила %s", resp.Status())
+		return nil, fmt.Errorf("the platform responded %s", resp.Status())
 	}
 	if build == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	return &entities.Build{
 		ID:             build.Id.String(),
@@ -200,21 +199,6 @@ func (s *Source) PublishBuild(ctx context.Context, serviceID string, in entities
 		Branch:         derefString(build.Branch),
 		CreatedAt:      build.CreatedAt,
 	}, nil
-}
-
-func componentsToAPI(components []entities.Component) *[]platformapi.ComponentBody {
-	if len(components) == 0 {
-		return nil
-	}
-	out := make([]platformapi.ComponentBody, 0, len(components))
-	for _, c := range components {
-		body := platformapi.ComponentBody{Kind: c.Kind, Name: c.Name, Version: c.Version}
-		if c.Indirect {
-			body.Indirect = &c.Indirect
-		}
-		out = append(out, body)
-	}
-	return &out
 }
 
 // buildFormToAPI переносит объявление формы как есть: секции окружений едут
@@ -379,7 +363,7 @@ func buildDependenciesToAPI(dependencies []entities.BuildDependency) (*[]platfor
 	for _, d := range dependencies {
 		producerID, err := uuid.Parse(d.ProducerServiceID)
 		if err != nil {
-			return nil, fmt.Errorf("неверный id продьюсера %q: %w", d.ProducerServiceID, err)
+			return nil, fmt.Errorf("invalid producer id %q: %w", d.ProducerServiceID, err)
 		}
 		format := platformapi.BuildDependencyBodyFormat(d.Format)
 		body := platformapi.BuildDependencyBody{

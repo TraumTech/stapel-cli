@@ -28,7 +28,7 @@ func run(t *testing.T, result *usecases.ListOrganizationsResult) string {
 
 func organizations() []entities.Organization {
 	return []entities.Organization{
-		{ID: "id-personal", Name: "Личная организация", Personal: true},
+		{ID: "id-personal", Name: "Personal organization", Personal: true},
 		{ID: "id-nomad", Name: "NomadVisa"},
 	}
 }
@@ -40,7 +40,7 @@ func TestCommandRun_MarksSelected(t *testing.T) {
 		Scope: entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationSaved},
 	})
 
-	assert.Equal(t, "  Личная организация (личная)\n* NomadVisa\n", out)
+	assert.Equal(t, "  Personal organization (personal)\n* NomadVisa\n", out)
 }
 
 func TestCommandRun_EnvNote(t *testing.T) {

@@ -4,22 +4,20 @@ import (
 	"context"
 	"fmt"
 	"os"
-	"path/filepath"
 
 	"github.com/TraumTech/paas-cli/internal/entities"
 )
 
 type PublishBuildUseCase struct {
-	manifests  ManifestReader
-	forms      FormReader
-	resolver   ServiceResolver
-	snapshots  CandidateReader
-	components ComponentReader
-	publisher  BuildPublisher
+	manifests ManifestReader
+	forms     FormReader
+	resolver  ServiceResolver
+	snapshots CandidateReader
+	publisher BuildPublisher
 }
 
-func NewPublishBuild(manifests ManifestReader, forms FormReader, resolver ServiceResolver, snapshots CandidateReader, components ComponentReader, p BuildPublisher) *PublishBuildUseCase {
-	return &PublishBuildUseCase{manifests: manifests, forms: forms, resolver: resolver, snapshots: snapshots, components: components, publisher: p}
+func NewPublishBuild(manifests ManifestReader, forms FormReader, resolver ServiceResolver, snapshots CandidateReader, p BuildPublisher) *PublishBuildUseCase {
+	return &PublishBuildUseCase{manifests: manifests, forms: forms, resolver: resolver, snapshots: snapshots, publisher: p}
 }
 
 // Execute публикует сборку ветки (DEP-18). В отличие от публикации версии,
@@ -76,10 +74,6 @@ func (uc *PublishBuildUseCase) Execute(ctx context.Context, in PublishBuildInput
 	if request.Dependencies, err = uc.dependencies(ctx, manifest); err != nil {
 		return nil, err
 	}
-	// Состав распознаётся по исходникам рядом с формой сервиса (TRA-539).
-	if request.Components, err = uc.components.Read(ctx, filepath.Dir(in.FormPath)); err != nil {
-		return nil, fmt.Errorf("состав сборки: %w", err)
-	}
 	if err := request.Validate(); err != nil {
 		return nil, err
 	}
@@ -133,15 +127,15 @@ func (uc *PublishBuildUseCase) dependencies(ctx context.Context, manifest *entit
 	for _, dep := range manifest.Dependencies {
 		producerID, ok := ids[dep.Name]
 		if !ok {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, entities.ErrServiceNotFound)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, entities.ErrServiceNotFound)
 		}
 		document, format, err := readDependencySnapshot(ctx, uc.snapshots, dest, dep.Name)
 		if err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		contract := &entities.CandidateContract{Format: format, Document: document}
 		if err := contract.Validate(); err != nil {
-			return nil, fmt.Errorf("зависимость %q: %w", dep.Name, err)
+			return nil, fmt.Errorf("dependency %q: %w", dep.Name, err)
 		}
 		out = append(out, entities.BuildDependency{
 			ProducerServiceID: producerID,

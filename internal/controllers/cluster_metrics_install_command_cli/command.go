@@ -30,36 +30,36 @@ func New(install MetricsCollectorInstaller) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:  "install",
-		Usage: "поставить в кластер сборщик метрик сервисов вашим доступом",
-		Description: "Ставит в кластер сборщик, который опрашивает порт metrics сервисов,\n" +
-			"выкаченных платформой, и шлёт метрики платформе в раздел организации.\n" +
-			"Сам кластер платформе для этого не открывается. Повтор обновляет сборщик\n" +
-			"и ключ.",
+		Usage: "deploy a service metrics collector to the cluster using your access",
+		Description: "Deploys a collector to the cluster that scrapes the metrics port of services\n" +
+			"deployed by the platform and sends the metrics to the organization section of the platform.\n" +
+			"The cluster itself is not opened to the platform for this. Running again updates the collector\n" +
+			"and the key.",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:  "key-file",
-				Usage: "файл с ключом приёма метрик этого кластера; иначе ключ берётся из " + KeyEnv,
+				Usage: "file with the metrics ingestion key of this cluster; otherwise the key is taken from " + KeyEnv,
 			},
 			&cli.StringFlag{
 				Name:  "endpoint",
-				Usage: "адрес приёма метрик",
+				Usage: "metrics ingestion address",
 				Value: entities.DefaultMetricsPushURL,
 			},
 			&cli.StringFlag{
 				Name:  "context",
-				Usage: "контекст kubeconfig; по умолчанию текущий",
+				Usage: "kubeconfig context; the current one by default",
 			},
 			&cli.StringFlag{
 				Name:  "kubeconfig",
-				Usage: "путь к kubeconfig; по умолчанию KUBECONFIG или ~/.kube/config",
+				Usage: "path to kubeconfig; KUBECONFIG or ~/.kube/config by default",
 			},
 			&cli.BoolFlag{
 				Name:  "shared",
-				Usage: "кластер общий для нескольких организаций: метрики раскладываются по организациям по меткам подов",
+				Usage: "the cluster is shared by several organizations: metrics are split by organization using pod labels",
 			},
 			&cli.BoolFlag{
 				Name:  "yes",
-				Usage: "не спрашивать подтверждение (для автоматизации)",
+				Usage: "do not ask for confirmation (for automation)",
 			},
 		},
 		Action: c.run,
@@ -87,10 +87,10 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	report := result.Report
 	created, updated := report.Count(entities.ChangeCreated), report.Count(entities.ChangeUpdated)
 	if created == 0 && updated == 0 {
-		fmt.Fprintf(out, "✓ Сборщик метрик в кластере %s уже актуален — менять нечего\n", result.Endpoint)
+		fmt.Fprintf(out, "✓ The metrics collector in cluster %s is already up to date — nothing to change\n", result.Endpoint)
 		return nil
 	}
-	fmt.Fprintf(out, "✓ Сборщик метрик работает в кластере %s: создано %d, обновлено %d, без изменений %d\n",
+	fmt.Fprintf(out, "✓ The metrics collector is running in cluster %s: created %d, updated %d, unchanged %d\n",
 		result.Endpoint, created, updated, report.Count(entities.ChangeUnchanged))
 	return nil
 }
@@ -101,7 +101,7 @@ func readKey(path string) (string, error) {
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return "", fmt.Errorf("прочитать файл с ключом: %w", err)
+		return "", fmt.Errorf("read the key file: %w", err)
 	}
 	return string(raw), nil
 }
@@ -109,12 +109,12 @@ func readKey(path string) (string, error) {
 // confirmer показывает, что появится в кластере, и спрашивает согласие.
 func confirmer(skip bool, out io.Writer, in io.Reader) usecases.InstallMetricsCollectorConfirmFunc {
 	return func(plan usecases.InstallMetricsCollectorPlan) (bool, error) {
-		fmt.Fprintf(out, "Кластер: %s\n", plan.Endpoint)
-		fmt.Fprintf(out, "Метрики сервисов, выкаченных платформой, будут уходить на %s\n", plan.PushURL)
+		fmt.Fprintf(out, "Cluster: %s\n", plan.Endpoint)
+		fmt.Fprintf(out, "Metrics of services deployed by the platform will be sent to %s\n", plan.PushURL)
 		if plan.Shared {
-			fmt.Fprintln(out, "Кластер общий: метрики раскладываются по организациям по меткам подов")
+			fmt.Fprintln(out, "The cluster is shared: metrics are split by organization using pod labels")
 		}
-		fmt.Fprintf(out, "Будет применено объектов: %d\n", len(plan.Objects))
+		fmt.Fprintf(out, "Objects to be applied: %d\n", len(plan.Objects))
 		for _, obj := range plan.Objects {
 			if obj.Namespace == "" {
 				fmt.Fprintf(out, "  • %s %s\n", obj.Kind, obj.Name)
@@ -125,10 +125,10 @@ func confirmer(skip bool, out io.Writer, in io.Reader) usecases.InstallMetricsCo
 		if skip {
 			return true, nil
 		}
-		fmt.Fprint(out, "Применить в кластере? [y/N]: ")
+		fmt.Fprint(out, "Apply in the cluster? [y/N]: ")
 		answer, err := bufio.NewReader(in).ReadString('\n')
 		if err != nil {
-			return false, fmt.Errorf("прочитать ответ: %w", err)
+			return false, fmt.Errorf("read the answer: %w", err)
 		}
 		answer = strings.ToLower(strings.TrimSpace(answer))
 		return answer == "y" || answer == "yes" || answer == "д" || answer == "да", nil

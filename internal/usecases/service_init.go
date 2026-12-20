@@ -16,14 +16,12 @@ type InitServiceUseCase struct {
 	manifests   ManifestReader
 	hosting     RepositoryHosting
 	registrar   ServiceRegistrar
-	// apiURL — адрес платформы для конвейера GitLab.
-	apiURL string
 	// signedIn — выполнен ли вход: без него команда на платформу не ходит.
 	signedIn bool
 }
 
-func NewInitService(w WorkingCopy, m ManifestReader, h RepositoryHosting, r ServiceRegistrar, apiURL string, signedIn bool) *InitServiceUseCase {
-	return &InitServiceUseCase{workingCopy: w, manifests: m, hosting: h, registrar: r, apiURL: apiURL, signedIn: signedIn}
+func NewInitService(w WorkingCopy, m ManifestReader, h RepositoryHosting, r ServiceRegistrar, signedIn bool) *InitServiceUseCase {
+	return &InitServiceUseCase{workingCopy: w, manifests: m, hosting: h, registrar: r, signedIn: signedIn}
 }
 
 type InitServiceInput struct {
@@ -113,7 +111,7 @@ func (uc *InitServiceUseCase) Execute(ctx context.Context, in InitServiceInput, 
 	}
 	for _, file := range plan.Files {
 		if err := uc.workingCopy.WriteFile(ctx, root, file); err != nil {
-			return nil, fmt.Errorf("сервис %s заведён, но файл %s записать не удалось: %w", service.Name, file.Path, err)
+			return nil, fmt.Errorf("service %s was created, but file %s could not be written: %w", service.Name, file.Path, err)
 		}
 	}
 	return &InitServiceResult{Service: *service, Plan: *plan}, nil
@@ -155,7 +153,7 @@ func (uc *InitServiceUseCase) plan(ctx context.Context, root string, remote enti
 			return nil, err
 		}
 		if plan.Service != "" && plan.Service != declared {
-			return nil, fmt.Errorf("в файле сервиса %s имя %q, а флагом --name задано %q — оставьте одно", serviceFile, declared, plan.Service)
+			return nil, fmt.Errorf("in service file %s the name is %q, but the --name flag sets %q — keep one", serviceFile, declared, plan.Service)
 		}
 		plan.Service = declared
 		plan.Kept = append(plan.Kept, filepath.Base(serviceFile))
@@ -174,7 +172,7 @@ func (uc *InitServiceUseCase) plan(ctx context.Context, root string, remote enti
 		plan.Files = append(plan.Files, entities.NewServiceFile(plan.Service, plan.ListenPort))
 	}
 
-	pipeline := entities.NewPipelineFile(remote, uc.apiURL)
+	pipeline := entities.NewPipelineFile()
 	_, hasPipeline, err := uc.workingCopy.ReadFile(ctx, root, pipeline.Path)
 	if err != nil {
 		return nil, err

@@ -22,7 +22,7 @@ func New(whoami CurrentUser) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:   "whoami",
-		Usage:  "показать, под кем выполнен вход",
+		Usage:  "show who is signed in",
 		Action: c.run,
 	}
 }
@@ -34,27 +34,27 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	}
 	out := cmd.Root().Writer
 	if result.Email == "" && result.UserID != "" {
-		fmt.Fprintf(out, "✓ Вы вошли как пользователь %s\n", result.UserID)
+		fmt.Fprintf(out, "✓ Signed in as user %s\n", result.UserID)
 	} else {
-		fmt.Fprintf(out, "✓ Вы вошли как %s\n", result.Email)
+		fmt.Fprintf(out, "✓ Signed in as %s\n", result.Email)
 	}
 	if !result.OrganizationKnown {
-		fmt.Fprintf(out, "! Организация %s: среди ваших её нет — команды в ней не пройдут. Выберите заново: `stapel org use <имя>`\n", result.OrganizationScope.ID)
+		fmt.Fprintf(out, "! Organization %s: it is not among yours — commands will not work in it. Choose again: `stapel org use <name>`\n", result.OrganizationScope.ID)
 		return nil
 	}
-	fmt.Fprintf(out, "  Организация: %s%s\n", result.Organization.Name, organizationNote(result))
+	fmt.Fprintf(out, "  Organization: %s%s\n", result.Organization.Name, organizationNote(result))
 	return nil
 }
 
 func organizationNote(result *usecases.WhoAmIResult) string {
 	switch result.OrganizationScope.Source {
 	case entities.OrganizationFromEnv:
-		return " (переменная STAPEL_ORGANIZATION_ID)"
+		return " (variable STAPEL_ORGANIZATION_ID)"
 	case entities.OrganizationSaved:
-		return " (выбрана `stapel org use`)"
+		return " (chosen with `stapel org use`)"
 	}
 	if result.Organization.Personal {
-		return " (личная)"
+		return " (personal)"
 	}
 	return ""
 }

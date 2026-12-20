@@ -29,12 +29,12 @@ type UnknownKeysError struct {
 
 func (e *UnknownKeysError) Error() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s: незнакомые ключи (%d) — файл не принят, чтобы опечатка не потерялась молча", e.Path, len(e.Keys))
+	fmt.Fprintf(&b, "%s: unknown keys (%d) — the file is rejected so that a typo is not silently lost", e.Path, len(e.Keys))
 	for _, k := range e.Keys {
 		if k.Section {
-			fmt.Fprintf(&b, "\n  строка %d: секция [%s]", k.Line, k.Key)
+			fmt.Fprintf(&b, "\n  line %d: section [%s]", k.Line, k.Key)
 		} else {
-			fmt.Fprintf(&b, "\n  строка %d: %s", k.Line, k.Key)
+			fmt.Fprintf(&b, "\n  line %d: %s", k.Line, k.Key)
 		}
 		if k.Hint != "" {
 			b.WriteString(" — " + k.Hint)
@@ -69,11 +69,11 @@ func Decode(path string, data []byte) (*File, error) {
 	if errors.As(err, &decode) {
 		line, _ := decode.Position()
 		if expected := expectation(decode.Key()); expected != "" && strings.Contains(decode.Error(), "cannot decode") {
-			return nil, fmt.Errorf("%s: строка %d: %s — ожидается %s", path, line, strings.Join(decode.Key(), "."), expected)
+			return nil, fmt.Errorf("%s: line %d: %s — expected %s", path, line, strings.Join(decode.Key(), "."), expected)
 		}
-		return nil, fmt.Errorf("%s не разобран как TOML: строка %d: %s", path, line, strings.TrimPrefix(decode.Error(), "toml: "))
+		return nil, fmt.Errorf("%s is not valid TOML: line %d: %s", path, line, strings.TrimPrefix(decode.Error(), "toml: "))
 	}
-	return nil, fmt.Errorf("%s не разобран как TOML: %w", path, err)
+	return nil, fmt.Errorf("%s is not valid TOML: %w", path, err)
 }
 
 // expectation называет тип значения известного ключа; пусто — ключ не найден.
@@ -99,18 +99,18 @@ func expectation(key []string) string {
 	}
 	switch t.Kind() {
 	case reflect.Int:
-		return "целое число"
+		return "an integer"
 	case reflect.String:
-		return "строка в кавычках"
+		return "a quoted string"
 	case reflect.Bool:
-		return "true или false"
+		return "true or false"
 	case reflect.Slice:
 		if t.Elem().Kind() == reflect.Struct {
-			return "список секций [[...]]"
+			return "a list of sections [[...]]"
 		}
-		return "список строк"
+		return "a list of strings"
 	case reflect.Map, reflect.Struct:
-		return "секция"
+		return "a section"
 	}
 	return ""
 }
@@ -127,12 +127,12 @@ func hint(key []string) string {
 		return ""
 	}
 	if best := closest(name, known); best != "" {
-		return fmt.Sprintf("возможно, вы имели в виду %s", best)
+		return fmt.Sprintf("did you mean %s", best)
 	}
 	if homes := homes()[name]; len(homes) > 0 {
-		return fmt.Sprintf("ключ %s задаётся в %s", name, strings.Join(homes, ", "))
+		return fmt.Sprintf("key %s is set in %s", name, strings.Join(homes, ", "))
 	}
-	return "допустимые ключи здесь: " + strings.Join(known, ", ")
+	return "allowed keys here: " + strings.Join(known, ", ")
 }
 
 // locate идёт по пути ключа вдоль структуры файла и возвращает секцию, где
@@ -194,7 +194,7 @@ var homes = func() func() map[string][]string {
 }()
 
 func collect(t reflect.Type, path string, array bool, index map[string][]string) {
-	label := "корне файла"
+	label := "the file root"
 	if path != "" {
 		label = "[" + path + "]"
 		if array {
@@ -213,7 +213,7 @@ func collect(t reflect.Type, path string, array bool, index map[string][]string)
 		if ft.Kind() == reflect.Map {
 			name := field.Tag.Get("key")
 			if name == "" {
-				name = "имя"
+				name = "name"
 			}
 			child += ".<" + name + ">"
 			ft = element(ft.Elem())

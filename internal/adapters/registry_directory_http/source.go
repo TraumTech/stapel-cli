@@ -30,7 +30,7 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 func (s *Source) ListProtocols(ctx context.Context, serviceID string) ([]entities.RegistryProtocol, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 	resp, err := s.client.ListProtocolsWithResponse(ctx, id)
 	if err != nil {
@@ -41,10 +41,10 @@ func (s *Source) ListProtocols(ctx context.Context, serviceID string) ([]entitie
 	case http.StatusNotFound:
 		return nil, entities.ErrServiceNotFound
 	default:
-		return nil, fmt.Errorf("платформа ответила %s", resp.Status())
+		return nil, fmt.Errorf("the platform responded %s", resp.Status())
 	}
 	if resp.JSON200 == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	protocols := make([]entities.RegistryProtocol, 0, len(resp.JSON200.Protocols))
 	for _, p := range resp.JSON200.Protocols {
@@ -56,7 +56,7 @@ func (s *Source) ListProtocols(ctx context.Context, serviceID string) ([]entitie
 func (s *Source) ListConsumers(ctx context.Context, serviceID string) ([]entities.RegisteredConsumer, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 	resp, err := s.client.ListProtocolConsumersWithResponse(ctx, id)
 	if err != nil {
@@ -67,10 +67,10 @@ func (s *Source) ListConsumers(ctx context.Context, serviceID string) ([]entitie
 	case http.StatusNotFound:
 		return nil, entities.ErrServiceNotFound
 	default:
-		return nil, fmt.Errorf("платформа ответила %s", resp.Status())
+		return nil, fmt.Errorf("the platform responded %s", resp.Status())
 	}
 	if resp.JSON200 == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	consumers := make([]entities.RegisteredConsumer, 0, len(*resp.JSON200))
 	for _, c := range *resp.JSON200 {

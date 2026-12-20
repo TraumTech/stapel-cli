@@ -8,7 +8,7 @@ import (
 
 func organizations() []Organization {
 	return []Organization{
-		{ID: "id-personal", Name: "Личная организация", Personal: true},
+		{ID: "id-personal", Name: "Personal organization", Personal: true},
 		{ID: "id-nomad", Name: "NomadVisa"},
 	}
 }
@@ -22,7 +22,7 @@ func TestFindOrganization(t *testing.T) {
 	assert.True(t, ok)
 	assert.Equal(t, "NomadVisa", got.Name)
 
-	_, ok = FindOrganization(organizations(), "чужая")
+	_, ok = FindOrganization(organizations(), "other")
 	assert.False(t, ok)
 }
 

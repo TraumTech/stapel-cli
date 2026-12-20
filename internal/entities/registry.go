@@ -53,6 +53,6 @@ func (e *OrphanedProtocolError) Error() string {
 	for _, c := range e.Consumers {
 		names = append(names, fmt.Sprintf("%s v%d", c.ServiceName, c.VersionNumber))
 	}
-	return fmt.Sprintf("протокол %q опубликован в реестре, но исчез из манифеста, а от него зависят потребители: %s — верните запись в перечень либо снимите зависимость потребителей",
+	return fmt.Sprintf("protocol %q is published in the registry but is gone from the manifest, and consumers depend on it: %s — return the entry to the list or remove the consumer dependencies",
 		e.Name, strings.Join(names, ", "))
 }

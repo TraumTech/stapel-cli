@@ -62,7 +62,7 @@ func (c *Client) Exchange(ctx context.Context, code, codeVerifier, redirectURI s
 	form.Set("redirect_uri", redirectURI)
 	credential, err := c.token(ctx, form)
 	if err != nil {
-		return nil, fmt.Errorf("обмен кода на токены: %w", err)
+		return nil, fmt.Errorf("exchanging the code for tokens: %w", err)
 	}
 	return credential, nil
 }
@@ -76,7 +76,7 @@ func (c *Client) Refresh(ctx context.Context, refreshToken string) (*entities.Cr
 	form.Set("refresh_token", refreshToken)
 	credential, err := c.token(ctx, form)
 	if err != nil {
-		return nil, fmt.Errorf("продление входа: %w", err)
+		return nil, fmt.Errorf("refreshing the sign-in: %w", err)
 	}
 	return credential, nil
 }
@@ -90,11 +90,11 @@ func (c *Client) Revoke(ctx context.Context, refreshToken string) error {
 	form.Set("client_id", c.clientID)
 	resp, err := c.post(ctx, revokePath, form)
 	if err != nil {
-		return fmt.Errorf("отзыв входа: %w", err)
+		return fmt.Errorf("revoking the sign-in: %w", err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("отзыв входа: неожиданный ответ сервера авторизации (HTTP %d)", resp.StatusCode)
+		return fmt.Errorf("revoking the sign-in: unexpected authorization server response (HTTP %d)", resp.StatusCode)
 	}
 	return nil
 }
@@ -120,7 +120,7 @@ func (c *Client) token(ctx context.Context, form url.Values) (*entities.Credenti
 	defer resp.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if err != nil {
-		return nil, fmt.Errorf("чтение ответа сервера авторизации: %w", err)
+		return nil, fmt.Errorf("reading the authorization server response: %w", err)
 	}
 	if resp.StatusCode != http.StatusOK {
 		var failure tokenError
@@ -131,16 +131,16 @@ func (c *Client) token(ctx context.Context, form url.Values) (*entities.Credenti
 			return nil, entities.ErrSessionExpired
 		}
 		if failure.Code != "" {
-			return nil, fmt.Errorf("сервер авторизации отказал: %s (%s)", failure.Code, failure.Description)
+			return nil, fmt.Errorf("the authorization server refused: %s (%s)", failure.Code, failure.Description)
 		}
-		return nil, fmt.Errorf("неожиданный ответ сервера авторизации (HTTP %d)", resp.StatusCode)
+		return nil, fmt.Errorf("unexpected authorization server response (HTTP %d)", resp.StatusCode)
 	}
 	var tokens tokenResponse
 	if err := json.Unmarshal(body, &tokens); err != nil {
-		return nil, fmt.Errorf("разбор ответа сервера авторизации: %w", err)
+		return nil, fmt.Errorf("parsing the authorization server response: %w", err)
 	}
 	if tokens.AccessToken == "" || tokens.RefreshToken == "" {
-		return nil, errors.New("сервер авторизации не вернул токены")
+		return nil, errors.New("the authorization server returned no tokens")
 	}
 	return &entities.Credential{
 		Kind:         entities.CredentialOIDC,
@@ -161,19 +161,19 @@ func (c *Client) ClientCredentials(ctx context.Context, token entities.MachineTo
 	form.Set("grant_type", "client_credentials")
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.issuer+tokenPath, strings.NewReader(form.Encode()))
 	if err != nil {
-		return nil, fmt.Errorf("создание запроса: %w", err)
+		return nil, fmt.Errorf("creating the request: %w", err)
 	}
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
 	req.SetBasicAuth(url.QueryEscape(token.ClientID), url.QueryEscape(token.Secret))
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("запрос к серверу авторизации: %w", err)
+		return nil, fmt.Errorf("request to the authorization server: %w", err)
 	}
 	defer resp.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if err != nil {
-		return nil, fmt.Errorf("чтение ответа сервера авторизации: %w", err)
+		return nil, fmt.Errorf("reading the authorization server response: %w", err)
 	}
 	if resp.StatusCode != http.StatusOK {
 		var failure tokenError
@@ -184,16 +184,16 @@ func (c *Client) ClientCredentials(ctx context.Context, token entities.MachineTo
 			return nil, entities.ErrTokenRejected
 		}
 		if failure.Code != "" {
-			return nil, fmt.Errorf("сервер авторизации отказал: %s (%s)", failure.Code, failure.Description)
+			return nil, fmt.Errorf("the authorization server refused: %s (%s)", failure.Code, failure.Description)
 		}
-		return nil, fmt.Errorf("неожиданный ответ сервера авторизации (HTTP %d)", resp.StatusCode)
+		return nil, fmt.Errorf("unexpected authorization server response (HTTP %d)", resp.StatusCode)
 	}
 	var tokens tokenResponse
 	if err := json.Unmarshal(body, &tokens); err != nil {
-		return nil, fmt.Errorf("разбор ответа сервера авторизации: %w", err)
+		return nil, fmt.Errorf("parsing the authorization server response: %w", err)
 	}
 	if tokens.AccessToken == "" {
-		return nil, errors.New("сервер авторизации не вернул токен доступа")
+		return nil, errors.New("the authorization server returned no access token")
 	}
 	return &entities.Credential{
 		Kind:      entities.CredentialMachine,
@@ -205,13 +205,13 @@ func (c *Client) ClientCredentials(ctx context.Context, token entities.MachineTo
 func (c *Client) post(ctx context.Context, path string, form url.Values) (*http.Response, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.issuer+path, strings.NewReader(form.Encode()))
 	if err != nil {
-		return nil, fmt.Errorf("создание запроса: %w", err)
+		return nil, fmt.Errorf("creating the request: %w", err)
 	}
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Accept", "application/json")
 	resp, err := c.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("запрос к серверу авторизации: %w", err)
+		return nil, fmt.Errorf("request to the authorization server: %w", err)
 	}
 	return resp, nil
 }

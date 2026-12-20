@@ -72,7 +72,7 @@ func TestCommandRun_PartialPassesMethods(t *testing.T) {
 		[]string{"paas-cli", "protocols", "fetch", "svc-1", "--method", "GET /a", "--method", "POST /b"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "частичный")
+	assert.Contains(t, out.String(), "partial")
 }
 
 func TestCommandRun_RequiresExactlyOneServiceID(t *testing.T) {

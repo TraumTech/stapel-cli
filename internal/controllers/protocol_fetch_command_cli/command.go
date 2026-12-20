@@ -33,18 +33,18 @@ func New(fetcher ProtocolFetcher) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "fetch",
-		Usage:     "получить актуальный опубликованный контракт сервиса",
+		Usage:     "fetch the current published contract of a service",
 		ArgsUsage: "<service-id>",
 		Flags: []cli.Flag{
 			&cli.StringSliceFlag{
 				Name:    methodFlag,
 				Aliases: []string{"m"},
-				Usage:   `оставить в контракте только указанные методы: HTTP-паттерн ("GET /services/{id}") у OpenAPI, package.Service/Method у gRPC; можно повторять или через запятую`,
+				Usage:   `keep only the given methods in the contract: an HTTP pattern ("GET /services/{id}") for OpenAPI, package.Service/Method for gRPC; repeatable or comma-separated`,
 			},
 			&cli.StringSliceFlag{
 				Name:    attributeFlag,
 				Aliases: []string{"a"},
-				Usage:   `оставить внутри выбранных методов только указанные атрибуты (идентичностью атрибута: "GET /services#response.200.name" у OpenAPI); требует --method; можно повторять или через запятую`,
+				Usage:   `keep only the given attributes inside the selected methods (by attribute identity: "GET /services#response.200.name" for OpenAPI); requires --method; repeatable or comma-separated`,
 			},
 		},
 		Action: c.run,
@@ -53,7 +53,7 @@ func (c *Command) CLICommand() *cli.Command {
 
 func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	if cmd.Args().Len() != 1 {
-		return fmt.Errorf("нужно указать ровно один <service-id>")
+		return fmt.Errorf("exactly one <service-id> is required")
 	}
 
 	var methods []string
@@ -65,7 +65,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 		attributes = a
 	}
 	if len(attributes) > 0 && len(methods) == 0 {
-		return fmt.Errorf("--%s требует --%s: атрибуты объявляются внутри выбранных методов", attributeFlag, methodFlag)
+		return fmt.Errorf("--%s requires --%s: attributes are declared inside the selected methods", attributeFlag, methodFlag)
 	}
 	result, err := c.fetcher.Execute(ctx, usecases.FetchProtocolInput{
 		ServiceID:   cmd.Args().First(),
@@ -78,16 +78,16 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	if len(attributes) > 0 {
-		fmt.Fprintf(cmd.Root().Writer, "✓ Контракт сервиса %s (версия %d, частичный: %d метод(ов), %d атрибут(ов)) записан в %s\n",
+		fmt.Fprintf(cmd.Root().Writer, "✓ Contract of service %s (version %d, partial: %d method(s), %d attribute(s)) written to %s\n",
 			result.ServiceName, result.VersionNumber, len(methods), len(attributes), result.Path)
 		return nil
 	}
 	if len(methods) > 0 {
-		fmt.Fprintf(cmd.Root().Writer, "✓ Контракт сервиса %s (версия %d, частичный: %d метод(ов)) записан в %s\n",
+		fmt.Fprintf(cmd.Root().Writer, "✓ Contract of service %s (version %d, partial: %d method(s)) written to %s\n",
 			result.ServiceName, result.VersionNumber, len(methods), result.Path)
 		return nil
 	}
-	fmt.Fprintf(cmd.Root().Writer, "✓ Контракт сервиса %s (версия %d%s) записан в %s\n",
+	fmt.Fprintf(cmd.Root().Writer, "✓ Contract of service %s (version %d%s) written to %s\n",
 		result.ServiceName, result.VersionNumber, formatLabel(result.Format), result.Path)
 	return nil
 }

@@ -31,7 +31,7 @@ func Load(kubeconfig, contextName string) (*rest.Config, string, error) {
 	clientConfig := clientcmd.NewNonInteractiveDeferredLoadingClientConfig(rules, overrides)
 	raw, err := clientConfig.RawConfig()
 	if err != nil {
-		return nil, "", fmt.Errorf("прочитать kubeconfig: %w", err)
+		return nil, "", fmt.Errorf("read kubeconfig: %w", err)
 	}
 	selected := contextName
 	if selected == "" {
@@ -43,7 +43,7 @@ func Load(kubeconfig, contextName string) (*rest.Config, string, error) {
 
 	config, err := clientConfig.ClientConfig()
 	if err != nil {
-		return nil, "", fmt.Errorf("прочитать доступ к кластеру: %w", err)
+		return nil, "", fmt.Errorf("read the cluster access: %w", err)
 	}
 	return config, selected, nil
 }
@@ -55,11 +55,11 @@ func CACertificate(config *rest.Config) (string, error) {
 		return string(config.CAData), nil
 	}
 	if config.CAFile == "" {
-		return "", fmt.Errorf("в доступе к кластеру нет его сертификата")
+		return "", fmt.Errorf("the cluster access has no cluster certificate")
 	}
 	data, err := os.ReadFile(config.CAFile)
 	if err != nil {
-		return "", fmt.Errorf("прочитать сертификат кластера: %w", err)
+		return "", fmt.Errorf("read the cluster certificate: %w", err)
 	}
 	return string(data), nil
 }

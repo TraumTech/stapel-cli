@@ -31,7 +31,7 @@ func (s *Store) Save(_ context.Context, protocol *entities.Protocol, destDir str
 		}
 	} else {
 		if err := json.Indent(&pretty, protocol.Document, "", "  "); err != nil {
-			return "", fmt.Errorf("форматирование контракта: %w", err)
+			return "", fmt.Errorf("formatting the contract: %w", err)
 		}
 		pretty.WriteByte('\n')
 	}
@@ -39,25 +39,25 @@ func (s *Store) Save(_ context.Context, protocol *entities.Protocol, destDir str
 	dir := filepath.Join(destDir, protocol.ServiceName)
 	destPath := filepath.Join(dir, entities.ProtocolFileNameFor(protocol.Format))
 	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return "", fmt.Errorf("создание каталога %s: %w", dir, err)
+		return "", fmt.Errorf("creating directory %s: %w", dir, err)
 	}
 
 	tmp, err := os.CreateTemp(dir, ".paas-protocol-*.tmp")
 	if err != nil {
-		return "", fmt.Errorf("создание временного файла: %w", err)
+		return "", fmt.Errorf("creating a temporary file: %w", err)
 	}
 	tmpName := tmp.Name()
 	defer os.Remove(tmpName)
 
 	if _, err := tmp.Write(pretty.Bytes()); err != nil {
 		tmp.Close()
-		return "", fmt.Errorf("запись контракта: %w", err)
+		return "", fmt.Errorf("writing the contract: %w", err)
 	}
 	if err := tmp.Close(); err != nil {
-		return "", fmt.Errorf("закрытие временного файла: %w", err)
+		return "", fmt.Errorf("closing the temporary file: %w", err)
 	}
 	if err := os.Rename(tmpName, destPath); err != nil {
-		return "", fmt.Errorf("публикация контракта в %s: %w", destPath, err)
+		return "", fmt.Errorf("publishing the contract to %s: %w", destPath, err)
 	}
 	return destPath, nil
 }

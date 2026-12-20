@@ -1,13 +1,13 @@
 name: stapel
 
-# Собирает образ из Dockerfile и сообщает платформе о сборке. Собирается любая
-# ветка: выкатить можно только то, что собрано.
+# Builds the image from the Dockerfile and reports the build to the platform. Every
+# branch is built: only what has been built can be deployed.
 on:
   push:
 
 jobs:
-  # Образ едет в реестр образов платформы: вход выдаёт сама платформа по токену
-  # запуска (id-token), только в репозиторий этого сервиса — секретов нет.
+  # The image goes to the platform image registry: the platform itself issues the login
+  # for the run token (id-token), only for the repository of this service — no secrets.
   build:
     runs-on: ubuntu-latest
     permissions:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: TraumTech/setup-stapel@v1
-      - name: Войти в реестр образов платформы
+      - name: Sign in to the platform image registry
         id: registry
         run: echo "image=$(stapel registry login):${{ github.sha }}" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v7
@@ -30,15 +30,15 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
-    # Токен запуска GitHub (OIDC): платформа узнаёт сервис по репозиторию.
+    # GitHub run token (OIDC): the platform identifies the service by the repository.
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: TraumTech/setup-stapel@v1
-      # Сборка не привязана к окружению: его выбирают при выкатке.
-      - name: Опубликовать сборку
+      # A build is not tied to an environment: it is chosen at deployment.
+      - name: Publish the build
         run: |
           stapel builds publish \
             --branch "${{ github.ref_name }}" \

@@ -67,7 +67,7 @@ func (uc *CheckServiceFileUseCase) Execute(ctx context.Context, in CheckServiceF
 	// замечание, а не ошибка.
 	if protocol != nil {
 		if _, err := os.Stat(protocol.Contract); errors.Is(err, fs.ErrNotExist) {
-			result.Notes = append(result.Notes, fmt.Sprintf("контракт %s не найден: если он собирается в CI — всё в порядке, иначе поправьте путь в contract", protocol.Contract))
+			result.Notes = append(result.Notes, fmt.Sprintf("contract %s not found: if it is built in CI, that is fine; otherwise fix the path in contract", protocol.Contract))
 		}
 	}
 	if !uc.signedIn {
@@ -76,19 +76,19 @@ func (uc *CheckServiceFileUseCase) Execute(ctx context.Context, in CheckServiceF
 	}
 	ids, err := uc.resolver.ResolveIDs(ctx, []string{name})
 	if err != nil {
-		return nil, fmt.Errorf("сверка с платформой: %w", err)
+		return nil, fmt.Errorf("validation against the platform: %w", err)
 	}
 	if _, ok := ids[name]; !ok {
 		result.Missing = append(result.Missing, entities.MissingReference{
-			What:   "сервис " + name,
-			Where:  "name в [service]",
-			Remedy: "сервисы заводятся на " + entities.PlatformUIURL,
+			What:   "service " + name,
+			Where:  "name in [service]",
+			Remedy: "services are created at " + entities.PlatformUIURL,
 		})
 	}
 	if declaration != nil {
 		inventory, err := uc.inventory.Inventory(ctx)
 		if err != nil {
-			return nil, fmt.Errorf("сверка с платформой: %w", err)
+			return nil, fmt.Errorf("validation against the platform: %w", err)
 		}
 		result.Missing = append(result.Missing, declaration.MissingReferences(*inventory)...)
 	}

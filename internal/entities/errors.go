@@ -15,80 +15,78 @@ func (e *DomainError) Error() string {
 }
 
 var (
-	ErrServiceNotFound      = newDomainError("сервис не найден")
-	ErrProtocolNotPublished = newDomainError("контракт сервиса ещё не опубликован")
-	ErrEmptyProtocol        = newDomainError("контракт пуст")
-	ErrInvalidProtocol      = newDomainError("ответ не похож на OpenAPI-контракт")
-	ErrEmptyCommitRevision  = newDomainError("ревизия коммита не указана")
-	// Состав сборки (TRA-539): go.mod, по которому не понять модули и версии.
-	ErrInvalidGoMod = newDomainError("go.mod не разбирается")
+	ErrServiceNotFound      = newDomainError("service not found")
+	ErrProtocolNotPublished = newDomainError("the service contract is not published yet")
+	ErrEmptyProtocol        = newDomainError("the contract is empty")
+	ErrInvalidProtocol      = newDomainError("the response does not look like an OpenAPI contract")
+	ErrEmptyCommitRevision  = newDomainError("commit revision not specified")
 	// Форма без образа не даст платформе сгенерировать манифесты — отказываем
 	// до обращения к сети (DEP-02).
-	ErrFormRequiresImage = newDomainError("файл сервиса с формой найден — укажите адрес образа флагом --image")
+	ErrFormRequiresImage = newDomainError("a service file with a spec was found — specify the image address with the --image flag")
 
-	ErrUnknownEnvironment = newDomainError("имя окружения — строчные латинские буквы, цифры и дефис, до 32 символов, не default")
+	ErrUnknownEnvironment = newDomainError("environment name — lowercase Latin letters, digits and hyphens, up to 32 characters, not default")
 	// Секция [env.<имя>] в манифесте, имя которой окружением быть не может.
-	ErrUnknownFormEnvironment = newDomainError("секция [env.<окружение>] в файле сервиса: имя окружения — строчные латинские буквы, цифры и дефис, до 32 символов; общая секция — default")
+	ErrUnknownFormEnvironment = newDomainError("section [env.<environment>] in the service file: environment name — lowercase Latin letters, digits and hyphens, up to 32 characters; the shared section is default")
 
-	ErrMethodsUnsupportedForFormat = newDomainError("сужение до методов для контракта этого формата не поддерживается — уберите methods у этой зависимости")
+	ErrMethodsUnsupportedForFormat = newDomainError("narrowing to methods is not supported for a contract of this format — remove methods from this dependency")
 	// Срез до атрибутов (PRT-29) пока умеет только OpenAPI.
-	ErrAttributesUnsupportedForFormat = newDomainError("срез до атрибутов для контракта этого формата не поддерживается — уберите attributes у этой зависимости")
+	ErrAttributesUnsupportedForFormat = newDomainError("slicing down to attributes is not supported for a contract of this format — remove attributes from this dependency")
 
-	ErrManifestNoDependencies   = newDomainError("в манифесте не объявлено ни одной зависимости")
-	ErrManifestDependencyNoName = newDomainError("у зависимости в манифесте не указано имя сервиса")
+	ErrManifestNoDependencies   = newDomainError("the manifest declares no dependencies")
+	ErrManifestDependencyNoName = newDomainError("a dependency in the manifest has no service name")
 
-	ErrManifestNoService         = newDomainError("манифест не объявляет текущий сервис: добавьте секцию [service] с именем сервиса (name)")
-	ErrManifestServiceNoName     = newDomainError("в секции [service] манифеста не указано имя сервиса (name)")
-	ErrManifestServiceNoContract = newDomainError("манифест не объявляет контракт сервиса: добавьте перечень [[protocols]] или contract в [service]")
+	ErrManifestNoService         = newDomainError("the manifest does not declare the current service: add a [service] section with the service name (name)")
+	ErrManifestServiceNoName     = newDomainError("the [service] section of the manifest has no service name (name)")
+	ErrManifestServiceNoContract = newDomainError("the manifest does not declare the service contract: add a [[protocols]] list or contract in [service]")
 
 	// Перечень [[protocols]] (CLI-23).
-	ErrManifestMixedContractForms = newDomainError("контракт объявлен и в [service], и в [[protocols]] — оставьте только перечень [[protocols]]")
-	ErrManifestProtocolNoName     = newDomainError("у записи [[protocols]] не указано имя протокола (name)")
+	ErrManifestMixedContractForms = newDomainError("the contract is declared both in [service] and in [[protocols]] — keep only the [[protocols]] list")
+	ErrManifestProtocolNoName     = newDomainError("a [[protocols]] entry has no protocol name (name)")
 	// Сборка (builds publish) несёт ровно один контракт без имени — до
 	// многопротокольной сборки катите такие сервисы через protocols publish.
-	ErrBuildMultipleContracts = newDomainError("сборка несёт один контракт: несколько записей [[protocols]] в сборке пока не поддерживаются")
-	ErrBuildNamedContract     = newDomainError("сборка несёт контракт без имени протокола: именованная запись [[protocols]] в сборке пока не поддерживается")
+	ErrBuildMultipleContracts = newDomainError("a build carries one contract: several [[protocols]] entries in a build are not supported yet")
+	ErrBuildNamedContract     = newDomainError("a build carries a contract without a protocol name: a named [[protocols]] entry in a build is not supported yet")
 
-	ErrNoSession      = newDomainError("вход не выполнен — выполните `stapel auth login`")
-	ErrSessionExpired = newDomainError("вход истёк или отозван — войдите заново: `stapel auth login`")
+	ErrNoSession      = newDomainError("not signed in — run `stapel auth login`")
+	ErrSessionExpired = newDomainError("the sign-in has expired or was revoked — sign in again: `stapel auth login`")
 
-	ErrCancelled           = newDomainError("отменено — в кластере ничего не изменено")
-	ErrEmptyClusterName    = newDomainError("укажите имя кластера: --name")
-	ErrNoKubeContext       = newDomainError("не удалось определить кластер: в kubeconfig нет активного контекста")
-	ErrClusterAccessDenied = newDomainError("вашего доступа не хватает, чтобы выдать права платформе — нужен доступ уровня администратора кластера")
+	ErrCancelled           = newDomainError("cancelled — nothing was changed in the cluster")
+	ErrEmptyClusterName    = newDomainError("specify the cluster name: --name")
+	ErrNoKubeContext       = newDomainError("could not determine the cluster: kubeconfig has no active context")
+	ErrClusterAccessDenied = newDomainError("your access is not enough to grant permissions to the platform — cluster administrator access is required")
 	// Топология — заявление владельца (CLS-03).
-	ErrUnknownClusterTopology = newDomainError("топология кластера должна быть одной из: zonal, regional")
+	ErrUnknownClusterTopology = newDomainError("cluster topology must be one of: zonal, regional")
 
 	// Установка оператора СУБД в подключённый кластер (DB-05).
-	ErrEmptyEngine         = newDomainError("укажите тип СУБД: --engine")
-	ErrUnknownEngine       = newDomainError("платформа не поддерживает СУБД этого типа")
-	ErrClusterNotConnected = newDomainError("этот кластер не подключён к платформе — сначала выполните stapel clusters connect")
+	ErrEmptyEngine         = newDomainError("specify the database type: --engine")
+	ErrUnknownEngine       = newDomainError("the platform does not support a database of this type")
+	ErrClusterNotConnected = newDomainError("this cluster is not connected to the platform — run stapel clusters connect first")
 	// Кластер назван явно (DB-10), но такого имени среди подключённых нет.
-	ErrNamedClusterNotConnected = newDomainError("кластера с таким именем нет среди подключённых к платформе")
-	ErrOperatorInstallDenied    = newDomainError("вашего доступа не хватает, чтобы установить оператор — нужен доступ уровня администратора кластера")
-	ErrOperatorNotReady         = newDomainError("оператор установлен, но не поднялся за отведённое время — проверьте его поды в кластере")
-	ErrOperatorManifestBroken   = newDomainError("манифест оператора, полученный от платформы, не разбирается")
+	ErrNamedClusterNotConnected = newDomainError("there is no cluster with this name among those connected to the platform")
+	ErrOperatorInstallDenied    = newDomainError("your access is not enough to install the operator — cluster administrator access is required")
+	ErrOperatorNotReady         = newDomainError("the operator is installed but did not come up in the allotted time — check its pods in the cluster")
+	ErrOperatorManifestBroken   = newDomainError("the operator manifest received from the platform cannot be parsed")
 
 	// Сборщик вывода сервисов в кластере приложений (TRA-559).
-	ErrEmptyLogKey                   = newDomainError("укажите ключ приёма логов: --key-file или переменная STAPEL_LOGS_KEY")
-	ErrLogCollectorInstallDenied     = newDomainError("вашего доступа не хватает, чтобы установить сборщик логов — нужен доступ уровня администратора кластера")
-	ErrLogCollectorNotReady          = newDomainError("сборщик логов установлен, но не поднялся за отведённое время — проверьте поды в namespace stapel-logs")
-	ErrEmptyMetricsKey               = newDomainError("укажите ключ приёма метрик: --key-file или переменная STAPEL_METRICS_KEY")
-	ErrMetricsCollectorInstallDenied = newDomainError("вашего доступа не хватает, чтобы установить сборщик метрик — нужен доступ уровня администратора кластера")
-	ErrMetricsCollectorNotReady      = newDomainError("сборщик метрик установлен, но не поднялся за отведённое время — проверьте поды в namespace stapel-metrics")
+	ErrEmptyLogKey                   = newDomainError("specify the log ingestion key: --key-file or the STAPEL_LOGS_KEY variable")
+	ErrLogCollectorInstallDenied     = newDomainError("your access is not enough to install the log collector — cluster administrator access is required")
+	ErrLogCollectorNotReady          = newDomainError("the log collector is installed but did not come up in the allotted time — check the pods in namespace stapel-logs")
+	ErrEmptyMetricsKey               = newDomainError("specify the metrics ingestion key: --key-file or the STAPEL_METRICS_KEY variable")
+	ErrMetricsCollectorInstallDenied = newDomainError("your access is not enough to install the metrics collector — cluster administrator access is required")
+	ErrMetricsCollectorNotReady      = newDomainError("the metrics collector is installed but did not come up in the allotted time — check the pods in namespace stapel-metrics")
 
-	ErrLoginRequired = newDomainError("платформа требует вход: выполните `stapel auth login` или задайте токен доступа в STAPEL_API_TOKEN")
-	ErrTokenRejected = newDomainError("токен из STAPEL_API_TOKEN не принят платформой — он отозван, просрочен или неверен")
+	ErrLoginRequired = newDomainError("the platform requires sign-in: run `stapel auth login` or set an access token in STAPEL_API_TOKEN")
+	ErrTokenRejected = newDomainError("the token from STAPEL_API_TOKEN was rejected by the platform — it is revoked, expired or wrong")
 	// ErrCITokenRejected — токен запуска GitHub Actions (TRA-485) платформа не
 	// приняла: репозиторий не привязан к сервису.
-	ErrCITokenRejected = newDomainError("токен запуска GitHub Actions не принят платформой — репозиторий не привязан к сервису на платформе; привяжите его или задайте STAPEL_API_TOKEN")
+	ErrCITokenRejected = newDomainError("the GitHub Actions run token was rejected by the platform — the repository is not linked to a service on the platform; link it or set STAPEL_API_TOKEN")
 	// Секрет прежнего вида (до IAP-04) платформа с IAP-05 не принимает: обменять
 	// его на JWT нельзя, нужен перевыпуск.
-	ErrLegacyToken = newDomainError("токен в STAPEL_API_TOKEN прежнего вида больше не принимается — перевыпустите его в интерфейсе платформы (раздел токенов)")
+	ErrLegacyToken = newDomainError("the legacy-format token in STAPEL_API_TOKEN is no longer accepted — reissue it in the platform UI (tokens section)")
 
 	// Браузерный вход (IAP-03).
-	ErrAuthorizationDenied  = newDomainError("вход не подтверждён в браузере — ничего не сохранено")
-	ErrAuthorizationTimeout = newDomainError("ответ из браузера не пришёл — повторите вход")
+	ErrAuthorizationDenied  = newDomainError("the sign-in was not confirmed in the browser — nothing was saved")
+	ErrAuthorizationTimeout = newDomainError("no response came from the browser — sign in again")
 )
 
 // UnsupportedProtocolFormatError сообщает, какой формат из манифеста CLI не
@@ -99,7 +97,7 @@ type UnsupportedProtocolFormatError struct {
 }
 
 func (e *UnsupportedProtocolFormatError) Error() string {
-	return fmt.Sprintf("формат протокола %q не поддерживается (поддерживаются: %s, %s)", e.Name, ProtocolFormatOpenAPI, ProtocolFormatGRPC)
+	return fmt.Sprintf("protocol format %q is not supported (supported: %s, %s)", e.Name, ProtocolFormatOpenAPI, ProtocolFormatGRPC)
 }
 
 // ManifestProtocolNoContractError — у записи [[protocols]] нет пути к контракту.
@@ -108,7 +106,7 @@ type ManifestProtocolNoContractError struct {
 }
 
 func (e *ManifestProtocolNoContractError) Error() string {
-	return fmt.Sprintf("у записи [[protocols]] %q не указан путь к контракту (contract)", e.Name)
+	return fmt.Sprintf("[[protocols]] entry %q has no contract path (contract)", e.Name)
 }
 
 // ManifestDuplicateProtocolError — имя протокола объявлено в перечне повторно.
@@ -117,7 +115,7 @@ type ManifestDuplicateProtocolError struct {
 }
 
 func (e *ManifestDuplicateProtocolError) Error() string {
-	return fmt.Sprintf("протокол %q объявлен в [[protocols]] повторно", e.Name)
+	return fmt.Sprintf("protocol %q is declared in [[protocols]] more than once", e.Name)
 }
 
 // ServiceFileMissingError — в каталоге нет файла сервиса (TRA-556).
@@ -129,7 +127,7 @@ type ServiceFileMissingError struct {
 }
 
 func (e *ServiceFileMissingError) Error() string {
-	return fmt.Sprintf("в каталоге %s нет файла сервиса: ожидается %s в корне репозитория (другой путь — флагом --file)", e.Dir, e.Expected)
+	return fmt.Sprintf("directory %s has no service file: %s is expected in the repository root (another path — with the --file flag)", e.Dir, e.Expected)
 }
 
 // OrganizationNotFoundError — названной организации нет среди организаций
@@ -139,5 +137,5 @@ type OrganizationNotFoundError struct {
 }
 
 func (e *OrganizationNotFoundError) Error() string {
-	return fmt.Sprintf("организации «%s» нет среди ваших — выбор не изменён; перечень: `stapel org list`", e.Name)
+	return fmt.Sprintf("organization “%s” is not among yours — the choice is not changed; list: `stapel org list`", e.Name)
 }

@@ -153,15 +153,15 @@ type clients struct {
 func newClients(config *rest.Config) (*clients, error) {
 	dyn, err := dynamic.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 	typed, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 	disc, err := discovery.NewDiscoveryClientForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("подключиться к кластеру: %w", err)
+		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
 	return &clients{
 		dynamic: dyn,
@@ -205,7 +205,7 @@ func (c *clients) apply(ctx context.Context, obj *unstructured.Unstructured) (en
 	gvk := obj.GroupVersionKind()
 	mapping, err := c.mapper.RESTMapping(gvk.GroupKind(), gvk.Version)
 	if err != nil {
-		return change, fmt.Errorf("%s %s: кластер не знает такого типа: %w", gvk.Kind, obj.GetName(), err)
+		return change, fmt.Errorf("%s %s: the cluster does not know this kind: %w", gvk.Kind, obj.GetName(), err)
 	}
 	resource := c.dynamic.Resource(mapping.Resource)
 	var client dynamic.ResourceInterface = resource
@@ -220,7 +220,7 @@ func (c *clients) apply(ctx context.Context, obj *unstructured.Unstructured) (en
 		before = existing.GetResourceVersion()
 	case apierrors.IsNotFound(err):
 	default:
-		return change, wrapAccess(err, fmt.Sprintf("прочитать %s %s", gvk.Kind, obj.GetName()))
+		return change, wrapAccess(err, fmt.Sprintf("read %s %s", gvk.Kind, obj.GetName()))
 	}
 
 	applied, err := client.Apply(ctx, obj.GetName(), obj, metav1.ApplyOptions{FieldManager: fieldManager, Force: true})
@@ -230,7 +230,7 @@ func (c *clients) apply(ctx context.Context, obj *unstructured.Unstructured) (en
 		applied, err = c.recreate(ctx, client, obj)
 	}
 	if err != nil {
-		return change, wrapAccess(err, fmt.Sprintf("применить %s %s", gvk.Kind, obj.GetName()))
+		return change, wrapAccess(err, fmt.Sprintf("apply %s %s", gvk.Kind, obj.GetName()))
 	}
 	switch {
 	case before == "":
@@ -260,7 +260,7 @@ func (c *clients) recreate(ctx context.Context, client dynamic.ResourceInterface
 			return nil, err
 		}
 		if time.Now().After(deadline) {
-			return nil, fmt.Errorf("%s %s не удалился за %s", obj.GetKind(), obj.GetName(), deleteWaitTimeout)
+			return nil, fmt.Errorf("%s %s was not deleted within %s", obj.GetKind(), obj.GetName(), deleteWaitTimeout)
 		}
 		if err := sleep(ctx, pollInterval); err != nil {
 			return nil, err
@@ -275,13 +275,13 @@ func (c *clients) waitEstablished(ctx context.Context, crds []*unstructured.Unst
 		for {
 			current, err := c.dynamic.Resource(crdGVR).Get(ctx, crd.GetName(), metav1.GetOptions{})
 			if err != nil {
-				return wrapAccess(err, "прочитать CRD "+crd.GetName())
+				return wrapAccess(err, "read CRD "+crd.GetName())
 			}
 			if conditionTrue(current, "Established") {
 				break
 			}
 			if time.Now().After(deadline) {
-				return fmt.Errorf("CRD %s не стал готов за %s", crd.GetName(), crdWaitTimeout)
+				return fmt.Errorf("CRD %s did not become ready within %s", crd.GetName(), crdWaitTimeout)
 			}
 			if err := sleep(ctx, pollInterval); err != nil {
 				return err
@@ -296,7 +296,7 @@ func (c *clients) waitDeployment(ctx context.Context, namespace, name string) er
 	for {
 		d, err := c.typed.AppsV1().Deployments(namespace).Get(ctx, name, metav1.GetOptions{})
 		if err != nil && !apierrors.IsNotFound(err) {
-			return wrapAccess(err, "прочитать состояние оператора")
+			return wrapAccess(err, "read the operator status")
 		}
 		if err == nil && deploymentReady(d) {
 			return nil
@@ -323,17 +323,17 @@ func (c *clients) grant(ctx context.Context, op *entities.DatabaseOperator) ([]e
 	switch {
 	case apierrors.IsNotFound(err):
 		if _, err := c.typed.RbacV1().ClusterRoles().Create(ctx, role, metav1.CreateOptions{}); err != nil {
-			return nil, wrapAccess(err, "выдать право платформе")
+			return nil, wrapAccess(err, "grant the permission to the platform")
 		}
 		roleChange.Change = entities.ChangeCreated
 	case err != nil:
-		return nil, wrapAccess(err, "прочитать право платформы")
+		return nil, wrapAccess(err, "read the platform permission")
 	default:
 		roleChange.Change = entities.ChangeUnchanged
 		if !equalRules(existing.Rules, role.Rules) {
 			existing.Rules = role.Rules
 			if _, err := c.typed.RbacV1().ClusterRoles().Update(ctx, existing, metav1.UpdateOptions{}); err != nil {
-				return nil, wrapAccess(err, "обновить право платформы")
+				return nil, wrapAccess(err, "update the platform permission")
 			}
 			roleChange.Change = entities.ChangeUpdated
 		}
@@ -354,7 +354,7 @@ func (c *clients) grant(ctx context.Context, op *entities.DatabaseOperator) ([]e
 	case apierrors.IsAlreadyExists(err):
 		bindingChange.Change = entities.ChangeUnchanged
 	case err != nil:
-		return nil, wrapAccess(err, "привязать право к учётной записи платформы")
+		return nil, wrapAccess(err, "bind the permission to the platform service account")
 	}
 	return []entities.ObjectChange{roleChange, bindingChange}, nil
 }
@@ -377,12 +377,12 @@ func parse(manifest string) ([]*unstructured.Unstructured, error) {
 			continue
 		}
 		if obj.GetKind() == "" || obj.GetName() == "" {
-			return nil, fmt.Errorf("%w: объект без kind или имени", entities.ErrOperatorManifestBroken)
+			return nil, fmt.Errorf("%w: object without kind or name", entities.ErrOperatorManifestBroken)
 		}
 		objects = append(objects, obj)
 	}
 	if len(objects) == 0 {
-		return nil, fmt.Errorf("%w: пусто", entities.ErrOperatorManifestBroken)
+		return nil, fmt.Errorf("%w: empty", entities.ErrOperatorManifestBroken)
 	}
 	return objects, nil
 }

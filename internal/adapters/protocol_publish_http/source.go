@@ -32,11 +32,11 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 func (s *Source) PublishProtocol(ctx context.Context, serviceID, versionID, name string, format entities.ProtocolFormat, document []byte) (*entities.ProtocolPublication, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id сервиса %q: %w", serviceID, err)
+		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 	versionUUID, err := uuid.Parse(versionID)
 	if err != nil {
-		return nil, fmt.Errorf("неверный id версии %q: %w", versionID, err)
+		return nil, fmt.Errorf("invalid version id %q: %w", versionID, err)
 	}
 
 	// Тело запроса — документ контракта в родном для формата виде: OpenAPI —
@@ -52,7 +52,7 @@ func (s *Source) PublishProtocol(ctx context.Context, serviceID, versionID, name
 		f := platformapi.PublishProtocolParamsFormat(format)
 		params.Format = &f
 		if payload, err = json.Marshal(string(document)); err != nil {
-			return nil, fmt.Errorf("кодирование .proto-контракта: %w", err)
+			return nil, fmt.Errorf("encoding the .proto contract: %w", err)
 		}
 	}
 
@@ -74,7 +74,7 @@ func (s *Source) PublishProtocol(ctx context.Context, serviceID, versionID, name
 		return nil, platformError(resp)
 	}
 	if publication == nil {
-		return nil, fmt.Errorf("платформа вернула пустой ответ")
+		return nil, fmt.Errorf("the platform returned an empty response")
 	}
 	return mapPublication(publication), nil
 }
@@ -82,13 +82,13 @@ func (s *Source) PublishProtocol(ctx context.Context, serviceID, versionID, name
 func platformError(resp *platformapi.PublishProtocolResponse) error {
 	if p := resp.ApplicationproblemJSONDefault; p != nil {
 		if p.Detail != nil && *p.Detail != "" {
-			return fmt.Errorf("платформа отклонила публикацию: %s", *p.Detail)
+			return fmt.Errorf("the platform rejected the publication: %s", *p.Detail)
 		}
 		if p.Title != nil && *p.Title != "" {
-			return fmt.Errorf("платформа отклонила публикацию: %s", *p.Title)
+			return fmt.Errorf("the platform rejected the publication: %s", *p.Title)
 		}
 	}
-	return fmt.Errorf("платформа ответила %s", resp.Status())
+	return fmt.Errorf("the platform responded %s", resp.Status())
 }
 
 func mapPublication(r *platformapi.ProtocolPublishedResponse) *entities.ProtocolPublication {

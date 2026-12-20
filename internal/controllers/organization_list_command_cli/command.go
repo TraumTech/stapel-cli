@@ -20,7 +20,7 @@ func New(lister OrganizationLister) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:   "list",
-		Usage:  "показать ваши организации и ту, в которой пойдут команды",
+		Usage:  "show your organizations and the one the commands will run in",
 		Action: c.run,
 	}
 }
@@ -37,15 +37,15 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 			mark = "*"
 		}
 		if o.Personal {
-			note = " (личная)"
+			note = " (personal)"
 		}
 		fmt.Fprintf(out, "%s %s%s\n", mark, o.Name, note)
 	}
 	switch {
 	case result.Selected == nil:
-		fmt.Fprintf(out, "\n! Выбранной организации %s среди ваших нет — команды в ней не пройдут. Выберите заново: `stapel org use <имя>`\n", result.Scope.ID)
+		fmt.Fprintf(out, "\n! The chosen organization %s is not among yours — commands will not work in it. Choose again: `stapel org use <name>`\n", result.Scope.ID)
 	case result.Scope.Source == entities.OrganizationFromEnv:
-		fmt.Fprintln(out, "\n* задана переменной STAPEL_ORGANIZATION_ID — она важнее `stapel org use`")
+		fmt.Fprintln(out, "\n* set by the STAPEL_ORGANIZATION_ID variable — it wins over `stapel org use`")
 	}
 	return nil
 }

@@ -84,11 +84,11 @@ func TestConnectClusterTopology(t *testing.T) {
 		wantDeclared bool
 		wantWarning  bool
 	}{
-		{name: "одна зона — предлагается зональный", zones: []string{"a"}, want: entities.ClusterTopologyZonal},
-		{name: "без меток — предлагается зональный", want: entities.ClusterTopologyZonal},
-		{name: "две зоны — предлагается региональный", zones: []string{"a", "b"}, want: entities.ClusterTopologyRegional},
-		{name: "владелец задал зональный при двух зонах", zones: []string{"a", "b"}, declared: entities.ClusterTopologyZonal, want: entities.ClusterTopologyZonal, wantDeclared: true},
-		{name: "владелец обещает региональный при одной зоне", zones: []string{"a"}, declared: entities.ClusterTopologyRegional, want: entities.ClusterTopologyRegional, wantDeclared: true, wantWarning: true},
+		{name: "one zone — zonal is suggested", zones: []string{"a"}, want: entities.ClusterTopologyZonal},
+		{name: "no labels — zonal is suggested", want: entities.ClusterTopologyZonal},
+		{name: "two zones — regional is suggested", zones: []string{"a", "b"}, want: entities.ClusterTopologyRegional},
+		{name: "the owner set zonal with two zones", zones: []string{"a", "b"}, declared: entities.ClusterTopologyZonal, want: entities.ClusterTopologyZonal, wantDeclared: true},
+		{name: "the owner promises regional with one zone", zones: []string{"a"}, declared: entities.ClusterTopologyRegional, want: entities.ClusterTopologyRegional, wantDeclared: true, wantWarning: true},
 	}
 
 	for _, tt := range tests {
@@ -183,7 +183,7 @@ func TestConnectClusterShowsPlatformRules(t *testing.T) {
 func TestConnectClusterRegistrationFails(t *testing.T) {
 	f := newConnectFixture(t)
 	ctx := context.Background()
-	rejected := errors.New("платформа отклонила запрос: имя занято")
+	rejected := errors.New("the platform rejected the request: the name is taken")
 	f.expectFresh(ctx)
 	f.provisioner.EXPECT().Provision(ctx, "", "", rules).Return(&entities.ClusterCredential{}, nil)
 	f.registrar.EXPECT().Register(ctx, "yc-prod", gomock.Any(), entities.ClusterTopologyZonal).Return(nil, rejected)

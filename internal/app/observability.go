@@ -77,7 +77,7 @@ func newTracer(logger observability.Logger, version string) (trace.Tracer, func(
 		otlptracehttp.WithRetry(otlptracehttp.RetryConfig{Enabled: false}),
 	)
 	if err != nil {
-		logger.Warn(context.Background(), "трассировка выключена: некорректный STAPEL_"+envOTLPURL,
+		logger.Warn(context.Background(), "tracing is disabled: invalid STAPEL_"+envOTLPURL,
 			observability.String("endpoint", endpoint), observability.Err(err))
 		return tracenoop.NewTracerProvider().Tracer(obsServiceName), noFlush
 	}

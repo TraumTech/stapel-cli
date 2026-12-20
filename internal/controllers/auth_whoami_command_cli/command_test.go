@@ -40,7 +40,7 @@ func TestCommandRun_Success(t *testing.T) {
 	err := root.Run(context.Background(), []string{"paas-cli", "auth", "whoami"})
 
 	require.NoError(t, err)
-	assert.Equal(t, "✓ Вы вошли как user@example.com\n  Организация: NomadVisa (выбрана `stapel org use`)\n", out.String())
+	assert.Equal(t, "✓ Signed in as user@example.com\n  Organization: NomadVisa (chosen with `stapel org use`)\n", out.String())
 }
 
 func TestCommandRun_OrganizationGone(t *testing.T) {
@@ -55,7 +55,7 @@ func TestCommandRun_OrganizationGone(t *testing.T) {
 	err := rootWith(whoami, &out).Run(context.Background(), []string{"paas-cli", "auth", "whoami"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "Вы вошли как user@example.com")
+	assert.Contains(t, out.String(), "Signed in as user@example.com")
 	assert.Contains(t, out.String(), "id-gone")
 }
 

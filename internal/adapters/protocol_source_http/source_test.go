@@ -84,7 +84,7 @@ func TestFetchProtocol_ServerError(t *testing.T) {
 
 func TestFetchProtocol_InvalidID(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Errorf("платформа не должна вызываться при неверном id")
+		t.Errorf("the platform must not be called with an invalid id")
 	})
 
 	_, _, _, err := src.FetchProtocol(context.Background(), "not-a-uuid", nil, nil)

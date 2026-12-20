@@ -62,7 +62,7 @@ func (a *Authorizer) Authorize(ctx context.Context) (*entities.Credential, error
 
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
-		return nil, fmt.Errorf("не удалось открыть локальный адрес для ответа браузера: %w", err)
+		return nil, fmt.Errorf("could not open a local address for the browser response: %w", err)
 	}
 	defer listener.Close()
 
@@ -77,10 +77,10 @@ func (a *Authorizer) Authorize(ctx context.Context) (*entities.Credential, error
 
 	redirectURI := fmt.Sprintf("http://%s%s", listener.Addr().String(), callbackPath)
 	authorizeURL := a.flow.AuthorizeURL(redirectURI, state, codeChallenge(verifier))
-	fmt.Fprintf(a.announce, "Открываем браузер для входа:\n%s\n", authorizeURL)
+	fmt.Fprintf(a.announce, "Opening the browser to sign in:\n%s\n", authorizeURL)
 	if err := a.openBrowser(authorizeURL); err != nil {
 		// Код вернётся только на эту машину, поэтому ссылку нужно открыть здесь же.
-		fmt.Fprintln(a.announce, "Браузер открыть не удалось — откройте ссылку на этой машине вручную.")
+		fmt.Fprintln(a.announce, "Could not open the browser — open the link on this machine manually.")
 	}
 
 	waitCtx, cancel := context.WithTimeout(ctx, waitTimeout)
@@ -111,7 +111,7 @@ func (a *Authorizer) callbackHandler(state string, results chan<- result) http.H
 		// Чужой ответ (другой запуск CLI, подложенная ссылка) не принимаем и о
 		// нём не отчитываемся — ждём свой.
 		if query.Get("state") != state {
-			http.Error(w, "неизвестный запрос", http.StatusForbidden)
+			http.Error(w, "unknown request", http.StatusForbidden)
 			return
 		}
 
@@ -122,10 +122,10 @@ func (a *Authorizer) callbackHandler(state string, results chan<- result) http.H
 		}
 
 		if err != nil {
-			writePage(w, "Вход не выполнен", "Вернитесь в терминал — CLI сообщит подробности.")
+			writePage(w, "Sign-in failed", "Return to the terminal — the CLI will report the details.")
 			return
 		}
-		writePage(w, "Готово", "Вход выполнен. Можно вернуться в терминал.")
+		writePage(w, "Done", "Signed in. You can return to the terminal.")
 	})
 	return mux
 }
@@ -136,7 +136,7 @@ func parseCallback(query url.Values) (string, error) {
 	case "access_denied":
 		return "", entities.ErrAuthorizationDenied
 	default:
-		return "", fmt.Errorf("сервер авторизации отказал: %s (%s)", failure, query.Get("error_description"))
+		return "", fmt.Errorf("the authorization server refused: %s (%s)", failure, query.Get("error_description"))
 	}
 	code := query.Get("code")
 	if code == "" {
@@ -157,7 +157,7 @@ func writePage(w http.ResponseWriter, title, message string) {
 func randomToken() (string, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
-		return "", fmt.Errorf("подготовка запроса входа: %w", err)
+		return "", fmt.Errorf("preparing the sign-in request: %w", err)
 	}
 	return base64.RawURLEncoding.EncodeToString(raw), nil
 }
@@ -178,7 +178,7 @@ func openBrowser(target string) error {
 		cmd = exec.Command("xdg-open", target)
 	}
 	if err := cmd.Start(); err != nil {
-		return errors.New("не удалось открыть браузер")
+		return errors.New("could not open the browser")
 	}
 	// Процесс браузера переживает CLI — ждать его завершения нельзя, но и
 	// зомби оставлять незачем.

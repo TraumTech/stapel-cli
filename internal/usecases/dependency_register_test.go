@@ -301,7 +301,7 @@ func TestRegisterDependencyExecute_AmbiguousLayout_Aborts(t *testing.T) {
 
 	_, err := m.run()
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "два снимка")
+	assert.Contains(t, err.Error(), "two snapshots")
 	assert.Contains(t, err.Error(), "paas-backend")
 }
 

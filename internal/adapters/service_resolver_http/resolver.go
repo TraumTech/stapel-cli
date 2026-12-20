@@ -30,7 +30,7 @@ func (r *Resolver) ResolveIDs(ctx context.Context, names []string) (map[string]s
 		return nil, platformhttp.RequestError(err)
 	}
 	if resp.StatusCode() != http.StatusOK || resp.JSON200 == nil {
-		return nil, fmt.Errorf("платформа ответила %s", resp.Status())
+		return nil, fmt.Errorf("the platform responded %s", resp.Status())
 	}
 	ids := make(map[string]string, len(*resp.JSON200))
 	for _, svc := range *resp.JSON200 {

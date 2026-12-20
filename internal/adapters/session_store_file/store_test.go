@@ -69,10 +69,10 @@ func TestStore_SaveLoad_OIDC(t *testing.T) {
 // войти заново.
 func TestStore_Load_LegacyCredentialIsNoSession(t *testing.T) {
 	for name, content := range map[string]string{
-		"голый токен сессии": "ory_st_legacy\n",
-		"сессия":             `{"kind":"session","token":"ory_st_legacy"}`,
-		"без вида":           `{"token":"ory_st_legacy"}`,
-		"личный токен":       `{"kind":"personal_token","token":"paas_uat_secret","token_id":"t-1"}`,
+		"bare session token": "ory_st_legacy\n",
+		"session":            `{"kind":"session","token":"ory_st_legacy"}`,
+		"no kind":            `{"token":"ory_st_legacy"}`,
+		"personal token":     `{"kind":"personal_token","token":"paas_uat_secret","token_id":"t-1"}`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir := withTempConfigDir(t)
@@ -88,7 +88,7 @@ func TestStore_Load_LegacyCredentialIsNoSession(t *testing.T) {
 
 func TestStore_Save_OwnerOnlyPermissions(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("права POSIX не проверяются на windows")
+		t.Skip("POSIX permissions are not checked on windows")
 	}
 	dir := withTempConfigDir(t)
 	store := New()

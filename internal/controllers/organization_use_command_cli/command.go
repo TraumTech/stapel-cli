@@ -23,10 +23,10 @@ func New(chooser OrganizationChooser) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:      "use",
-		Usage:     "выбрать организацию для следующих команд",
-		ArgsUsage: "<имя>",
+		Usage:     "choose the organization for subsequent commands",
+		ArgsUsage: "<name>",
 		Flags: []cli.Flag{
-			&cli.BoolFlag{Name: personalFlag, Usage: "вернуться в личную организацию"},
+			&cli.BoolFlag{Name: personalFlag, Usage: "return to the personal organization"},
 		},
 		Action: c.run,
 	}
@@ -37,16 +37,16 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	name := strings.Join(cmd.Args().Slice(), " ")
 	personal := cmd.Bool(personalFlag)
 	if (name == "") == !personal {
-		return fmt.Errorf("укажите имя организации или --%s (перечень: `stapel org list`)", personalFlag)
+		return fmt.Errorf("specify the organization name or --%s (list: `stapel org list`)", personalFlag)
 	}
 	result, err := c.chooser.Execute(ctx, usecases.UseOrganizationInput{Name: name, Personal: personal})
 	if err != nil {
 		return err
 	}
 	out := cmd.Root().Writer
-	fmt.Fprintf(out, "✓ Команды пойдут в организации %s\n", result.Organization.Name)
+	fmt.Fprintf(out, "✓ Commands will run in organization %s\n", result.Organization.Name)
 	if result.Overridden {
-		fmt.Fprintln(out, "! Задана переменная STAPEL_ORGANIZATION_ID — пока она есть, команды идут по ней, а не по этому выбору")
+		fmt.Fprintln(out, "! The STAPEL_ORGANIZATION_ID variable is set — while it is, commands follow it, not this choice")
 	}
 	return nil
 }

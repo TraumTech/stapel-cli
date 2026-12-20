@@ -29,10 +29,10 @@ func TestHTTPClientDoesNotSendLegacyToken(t *testing.T) {
 	_, err := httpClient(apitest.NewObserver(), "paas_pat_legacy", nil, nil, nil, nil).Get(srv.URL)
 
 	if !errors.Is(err, entities.ErrLegacyToken) {
-		t.Fatalf("err = %v, ожидалась %v", err, entities.ErrLegacyToken)
+		t.Fatalf("err = %v, expected %v", err, entities.ErrLegacyToken)
 	}
 	if present {
-		t.Fatal("секрет прежнего вида не должен отправляться")
+		t.Fatal("a legacy-format secret must not be sent")
 	}
 }
 
@@ -45,12 +45,12 @@ func TestHTTPClientOmitsAuthorizationWhenTokenEmpty(t *testing.T) {
 
 	resp, err := httpClient(apitest.NewObserver(), "", nil, nil, nil, nil).Get(srv.URL)
 	if err != nil {
-		t.Fatalf("запрос не удался: %v", err)
+		t.Fatalf("request failed: %v", err)
 	}
 	resp.Body.Close()
 
 	if present {
-		t.Fatal("без токена заголовок Authorization не должен отправляться")
+		t.Fatal("the Authorization header must not be sent without a token")
 	}
 }
 
@@ -66,14 +66,14 @@ func TestHTTPClientTranslatesUnauthorizedByCredential(t *testing.T) {
 		credential *entities.Credential
 		want       error
 	}{
-		{name: "аноним — предлагаем войти или задать токен", want: entities.ErrLoginRequired},
-		{name: "токен прежнего вида — просим перевыпустить", envToken: "secret-token", want: entities.ErrLegacyToken},
+		{name: "anonymous — suggest signing in or setting a token", want: entities.ErrLoginRequired},
+		{name: "legacy-format token — ask to reissue", envToken: "secret-token", want: entities.ErrLegacyToken},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			_, err := httpClient(apitest.NewObserver(), tc.envToken, tc.credential, nil, nil, nil).Get(srv.URL)
 			if !errors.Is(err, tc.want) {
-				t.Fatalf("err = %v, ожидалась %v", err, tc.want)
+				t.Fatalf("err = %v, expected %v", err, tc.want)
 			}
 		})
 	}
@@ -127,15 +127,15 @@ func TestOIDCTransport_SendsLiveAccessToken(t *testing.T) {
 
 	resp, err := httpClient(apitest.NewObserver(), "", oidc("access-1", "refresh-1", time.Now().Add(time.Hour)), refresher, store, nil).Get(srv.URL)
 	if err != nil {
-		t.Fatalf("запрос не удался: %v", err)
+		t.Fatalf("request failed: %v", err)
 	}
 	resp.Body.Close()
 
 	if got != "Bearer access-1" {
-		t.Fatalf("Authorization = %q, ожидался живой токен доступа", got)
+		t.Fatalf("Authorization = %q, expected a live access token", got)
 	}
 	if refresher.calls.Load() != 0 || len(store.saved) != 0 {
-		t.Fatal("живой токен продлевать не нужно")
+		t.Fatal("a live token does not need a refresh")
 	}
 }
 
@@ -149,18 +149,18 @@ func TestOIDCTransport_RefreshesExpiringTokenBeforeRequest(t *testing.T) {
 
 	resp, err := httpClient(apitest.NewObserver(), "", oidc("access-old", "refresh-1", time.Now().Add(5*time.Second)), refresher, store, nil).Get(srv.URL)
 	if err != nil {
-		t.Fatalf("запрос не удался: %v", err)
+		t.Fatalf("request failed: %v", err)
 	}
 	resp.Body.Close()
 
 	if got != "Bearer access-refresh-1-1" {
-		t.Fatalf("Authorization = %q, ожидался продлённый токен", got)
+		t.Fatalf("Authorization = %q, expected the refreshed token", got)
 	}
 	if len(store.saved) != 1 || store.saved[0].RefreshToken != "refresh-1" {
-		t.Fatalf("продлённый вход не сохранён: %+v", store.saved)
+		t.Fatalf("the refreshed sign-in is not saved: %+v", store.saved)
 	}
 	if store.saved[0].Email != "user@example.com" {
-		t.Fatal("e-mail прежнего входа должен переноситься в продлённый")
+		t.Fatal("the email of the previous sign-in must carry over to the refreshed one")
 	}
 }
 
@@ -183,15 +183,15 @@ func TestOIDCTransport_RetriesOnceAfterUnauthorized(t *testing.T) {
 	client := httpClient(apitest.NewObserver(), "", oidc("access-1", "refresh-1", time.Now().Add(time.Hour)), refresher, store, nil)
 	resp, err := client.Post(srv.URL, "text/plain", strings.NewReader("payload"))
 	if err != nil {
-		t.Fatalf("запрос не удался: %v", err)
+		t.Fatalf("request failed: %v", err)
 	}
 	resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK || len(auths) != 2 {
-		t.Fatalf("ожидался повтор запроса после 401: статус %d, запросов %d", resp.StatusCode, len(auths))
+		t.Fatalf("expected a retry after 401: status %d, requests %d", resp.StatusCode, len(auths))
 	}
 	if auths[1] != "Bearer access-refresh-1-1" || bodies[1] != "payload" {
-		t.Fatalf("повтор должен идти новым токеном и с тем же телом: %v %v", auths, bodies)
+		t.Fatalf("the retry must use the new token and the same body: %v %v", auths, bodies)
 	}
 }
 
@@ -205,7 +205,7 @@ func TestOIDCTransport_RefreshFailureAsksToLogin(t *testing.T) {
 	_, err := httpClient(apitest.NewObserver(), "", oidc("access-1", "refresh-1", time.Now().Add(time.Hour)), refresher, &storeStub{}, nil).Get(srv.URL)
 
 	if !errors.Is(err, entities.ErrSessionExpired) {
-		t.Fatalf("err = %v, ожидалась %v", err, entities.ErrSessionExpired)
+		t.Fatalf("err = %v, expected %v", err, entities.ErrSessionExpired)
 	}
 }
 
@@ -225,16 +225,16 @@ func TestMachineTransport_ExchangesTokenForJWT(t *testing.T) {
 	for range 2 {
 		resp, err := client.Get(srv.URL)
 		if err != nil {
-			t.Fatalf("запрос не удался: %v", err)
+			t.Fatalf("request failed: %v", err)
 		}
 		resp.Body.Close()
 	}
 
 	if len(got) != 2 || got[0] != "Bearer jwt-paas_pat_id-1" || got[1] != "Bearer jwt-paas_pat_id-1" {
-		t.Fatalf("Authorization = %q, ожидался один и тот же JWT", got)
+		t.Fatalf("Authorization = %q, expected the same JWT", got)
 	}
 	if grantor.calls.Load() != 1 {
-		t.Fatalf("грантов %d, ожидался один на процесс", grantor.calls.Load())
+		t.Fatalf("grants %d, expected one per process", grantor.calls.Load())
 	}
 }
 
@@ -246,7 +246,7 @@ func TestMachineTransport_RejectedToken(t *testing.T) {
 	_, err := httpClient(apitest.NewObserver(), "paas_pat_id.s3cret", nil, &refresherStub{err: entities.ErrTokenRejected}, &storeStub{}, nil).Get(srv.URL)
 
 	if !errors.Is(err, entities.ErrTokenRejected) {
-		t.Fatalf("err = %v, ожидалась ErrTokenRejected", err)
+		t.Fatalf("err = %v, expected ErrTokenRejected", err)
 	}
 }
 
@@ -272,7 +272,7 @@ func TestCITransport_SendsGitHubToken(t *testing.T) {
 	for range 2 {
 		resp, err := client.Get(srv.URL)
 		if err != nil {
-			t.Fatalf("запрос не удался: %v", err)
+			t.Fatalf("request failed: %v", err)
 		}
 		resp.Body.Close()
 	}
@@ -293,13 +293,13 @@ func TestCITransport_RenewsExpiringToken(t *testing.T) {
 	for range 2 {
 		resp, err := client.Get(srv.URL)
 		if err != nil {
-			t.Fatalf("запрос не удался: %v", err)
+			t.Fatalf("request failed: %v", err)
 		}
 		resp.Body.Close()
 	}
 
 	if len(got) != 2 || got[0] != "Bearer gh-1" || got[1] != "Bearer gh-2" {
-		t.Fatalf("Authorization = %q, ожидался свежий токен на каждый запрос", got)
+		t.Fatalf("Authorization = %q, expected a fresh token for each request", got)
 	}
 }
 
@@ -313,12 +313,12 @@ func TestCITransport_EnvTokenWins(t *testing.T) {
 
 	resp, err := httpClient(apitest.NewObserver(), "paas_pat_id.s3cret", nil, &refresherStub{}, &storeStub{}, source).Get(srv.URL)
 	if err != nil {
-		t.Fatalf("запрос не удался: %v", err)
+		t.Fatalf("request failed: %v", err)
 	}
 	resp.Body.Close()
 
 	if got != "Bearer jwt-paas_pat_id-1" || source.calls.Load() != 0 {
-		t.Fatalf("Authorization = %q, токенов запуска %d", got, source.calls.Load())
+		t.Fatalf("Authorization = %q, run tokens %d", got, source.calls.Load())
 	}
 }
 
@@ -330,6 +330,6 @@ func TestCITransport_RejectedByPlatform(t *testing.T) {
 	_, err := httpClient(apitest.NewObserver(), "", nil, nil, nil, &ciSourceStub{ttl: time.Hour}).Get(srv.URL)
 
 	if !errors.Is(err, entities.ErrCITokenRejected) {
-		t.Fatalf("err = %v, ожидалась ErrCITokenRejected", err)
+		t.Fatalf("err = %v, expected ErrCITokenRejected", err)
 	}
 }

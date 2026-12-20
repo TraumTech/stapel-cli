@@ -26,31 +26,31 @@ func New(install OperatorInstaller) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:  "install",
-		Usage: "поставить оператор СУБД или объектного хранилища в подключённый кластер вашим доступом",
-		Description: "Применяет манифест оператора, полученный от платформы, и выдаёт учётной\n" +
-			"записи платформы право заводить ресурсы этого типа. Ваш личный доступ\n" +
-			"платформе не передаётся. Повтор обновляет оператор до актуальной версии.",
+		Usage: "install a database or object storage operator into a connected cluster using your access",
+		Description: "Applies the operator manifest received from the platform and grants the platform\n" +
+			"service account permission to create resources of this type. Your personal access\n" +
+			"is not passed to the platform. Running again updates the operator to the current version.",
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:     "engine",
-				Usage:    "тип: postgres (СУБД) или s3 (объектное хранилище)",
+				Usage:    "type: postgres (database) or s3 (object storage)",
 				Required: true,
 			},
 			&cli.StringFlag{
 				Name:  "cluster",
-				Usage: "имя подключённого кластера; по умолчанию определяется по адресу из kubeconfig",
+				Usage: "name of the connected cluster; by default determined from the kubeconfig address",
 			},
 			&cli.StringFlag{
 				Name:  "context",
-				Usage: "контекст kubeconfig; по умолчанию текущий",
+				Usage: "kubeconfig context; the current one by default",
 			},
 			&cli.StringFlag{
 				Name:  "kubeconfig",
-				Usage: "путь к kubeconfig; по умолчанию KUBECONFIG или ~/.kube/config",
+				Usage: "path to kubeconfig; KUBECONFIG or ~/.kube/config by default",
 			},
 			&cli.BoolFlag{
 				Name:  "yes",
-				Usage: "не спрашивать подтверждение (для автоматизации)",
+				Usage: "do not ask for confirmation (for automation)",
 			},
 		},
 		Action: c.run,
@@ -75,9 +75,9 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	created, updated := report.Count(entities.ChangeCreated), report.Count(entities.ChangeUpdated)
 	switch {
 	case created == 0 && updated == 0:
-		fmt.Fprintf(out, "✓ Оператор в кластере %s уже актуален — менять нечего\n", result.ClusterName)
+		fmt.Fprintf(out, "✓ The operator in cluster %s is already up to date — nothing to change\n", result.ClusterName)
 	default:
-		fmt.Fprintf(out, "✓ Оператор установлен в кластер %s: создано %d, обновлено %d, без изменений %d\n",
+		fmt.Fprintf(out, "✓ The operator is installed in cluster %s: created %d, updated %d, unchanged %d\n",
 			result.ClusterName, created, updated, report.Count(entities.ChangeUnchanged))
 		for _, change := range report.Changes {
 			if change.Change == entities.ChangeUnchanged {
@@ -93,12 +93,12 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 // согласие: молча менять чужой кластер нельзя, даже своей же командой.
 func (c *Command) confirmer(skip bool, out io.Writer, in io.Reader) usecases.InstallOperatorConfirmFunc {
 	return func(plan usecases.InstallOperatorPlan) (bool, error) {
-		fmt.Fprintf(out, "Кластер: %s (%s)\n", plan.ClusterName, plan.Endpoint)
-		fmt.Fprintf(out, "Оператор: %s %s — будет применено объектов: %d\n", plan.Operator.Name, plan.Operator.Version, len(plan.Objects))
+		fmt.Fprintf(out, "Cluster: %s (%s)\n", plan.ClusterName, plan.Endpoint)
+		fmt.Fprintf(out, "Operator: %s %s — objects to be applied: %d\n", plan.Operator.Name, plan.Operator.Version, len(plan.Objects))
 		for _, line := range summarize(plan.Objects) {
 			fmt.Fprintf(out, "  • %s\n", line)
 		}
-		fmt.Fprintf(out, "Учётная запись платформы %s получит право:\n", plan.ServiceAccount)
+		fmt.Fprintf(out, "Platform service account %s will get the permission:\n", plan.ServiceAccount)
 		for _, rule := range plan.Operator.Rules {
 			groups := strings.Join(rule.APIGroups, ", ")
 			if strings.TrimSpace(groups) == "" {
@@ -113,10 +113,10 @@ func (c *Command) confirmer(skip bool, out io.Writer, in io.Reader) usecases.Ins
 		if skip {
 			return true, nil
 		}
-		fmt.Fprint(out, "Применить в кластере? [y/N]: ")
+		fmt.Fprint(out, "Apply in the cluster? [y/N]: ")
 		answer, err := bufio.NewReader(in).ReadString('\n')
 		if err != nil {
-			return false, fmt.Errorf("прочитать ответ: %w", err)
+			return false, fmt.Errorf("read the answer: %w", err)
 		}
 		answer = strings.ToLower(strings.TrimSpace(answer))
 		return answer == "y" || answer == "yes" || answer == "д" || answer == "да", nil

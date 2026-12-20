@@ -28,27 +28,27 @@ func (s *Store) Save(_ context.Context, choice entities.OrganizationChoice) erro
 	}
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return fmt.Errorf("создание каталога %s: %w", dir, err)
+		return fmt.Errorf("creating directory %s: %w", dir, err)
 	}
 	payload, err := json.Marshal(choice)
 	if err != nil {
-		return fmt.Errorf("подготовка выбора организации: %w", err)
+		return fmt.Errorf("preparing the organization choice: %w", err)
 	}
 	tmp, err := os.CreateTemp(dir, ".organization-*.tmp")
 	if err != nil {
-		return fmt.Errorf("создание временного файла: %w", err)
+		return fmt.Errorf("creating a temporary file: %w", err)
 	}
 	tmpName := tmp.Name()
 	defer os.Remove(tmpName)
 	if _, err := tmp.Write(append(payload, '\n')); err != nil {
 		tmp.Close()
-		return fmt.Errorf("запись выбора организации: %w", err)
+		return fmt.Errorf("writing the organization choice: %w", err)
 	}
 	if err := tmp.Close(); err != nil {
-		return fmt.Errorf("закрытие временного файла: %w", err)
+		return fmt.Errorf("closing the temporary file: %w", err)
 	}
 	if err := os.Rename(tmpName, path); err != nil {
-		return fmt.Errorf("сохранение выбора организации в %s: %w", path, err)
+		return fmt.Errorf("saving the organization choice to %s: %w", path, err)
 	}
 	return nil
 }
@@ -65,11 +65,11 @@ func (s *Store) Load(_ context.Context) (*entities.OrganizationChoice, error) {
 		return nil, nil
 	}
 	if err != nil {
-		return nil, fmt.Errorf("чтение выбора организации из %s: %w", path, err)
+		return nil, fmt.Errorf("reading the organization choice from %s: %w", path, err)
 	}
 	var choice entities.OrganizationChoice
 	if err := json.Unmarshal(data, &choice); err != nil || choice.ID == "" {
-		return nil, fmt.Errorf("выбор организации в %s не разбирается — выберите заново: `stapel org use <имя>`", path)
+		return nil, fmt.Errorf("the organization choice in %s cannot be parsed — choose again: `stapel org use <name>`", path)
 	}
 	return &choice, nil
 }
@@ -80,7 +80,7 @@ func (s *Store) Clear(_ context.Context) error {
 		return err
 	}
 	if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return fmt.Errorf("удаление выбора организации %s: %w", path, err)
+		return fmt.Errorf("removing the organization choice %s: %w", path, err)
 	}
 	return nil
 }
@@ -88,7 +88,7 @@ func (s *Store) Clear(_ context.Context) error {
 func choicePath() (string, error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {
-		return "", fmt.Errorf("конфиг-директория пользователя недоступна: %w", err)
+		return "", fmt.Errorf("the user config directory is unavailable: %w", err)
 	}
 	return filepath.Join(dir, "paas-cli", "organization"), nil
 }

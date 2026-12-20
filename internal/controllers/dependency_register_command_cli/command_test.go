@@ -41,8 +41,8 @@ func TestCommandRun_RegistersAndConfirms(t *testing.T) {
 		[]string{"paas-cli", "dependencies", "register", "ver-1"})
 
 	require.NoError(t, err)
-	assert.Contains(t, out.String(), "Зависимость от paas-backend (prod) зарегистрирована")
-	assert.Contains(t, out.String(), "зарегистрировано зависимостей — 1")
+	assert.Contains(t, out.String(), "Dependency on paas-backend (prod) registered")
+	assert.Contains(t, out.String(), "dependencies registered — 1")
 }
 
 func TestCommandRun_PruneSetsSupersede(t *testing.T) {

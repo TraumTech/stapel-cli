@@ -59,7 +59,7 @@ func TestRegisterDependency_SendsSnapshotAndMapsResult(t *testing.T) {
 	assert.Equal(t, verID, dependency.ConsumerVersionID)
 	assert.Equal(t, prodID, dependency.ProducerServiceID)
 	_, hasSupersede := gotBody["supersede_previous"]
-	assert.False(t, hasSupersede, "без замещения поле опускается")
+	assert.False(t, hasSupersede, "the field is omitted without a replacement")
 }
 
 func TestRegisterDependency_SupersedePreviousInBody(t *testing.T) {
@@ -127,7 +127,7 @@ func TestRegisterDependency_OmitsEmptyWaivedAttributes(t *testing.T) {
 	})
 	require.NoError(t, err)
 	_, has := gotBody["waived_attributes"]
-	assert.False(t, has, "пустой перечень отказов опускается")
+	assert.False(t, has, "an empty list of refusals is omitted")
 }
 
 func TestRegisterDependency_OmitsEmptyMethods(t *testing.T) {
@@ -143,7 +143,7 @@ func TestRegisterDependency_OmitsEmptyMethods(t *testing.T) {
 	_, err := src.RegisterDependency(context.Background(), usecases.DependencyRegistration{ServiceID: svcID, VersionID: verID, ProducerServiceID: prodID, Format: entities.ProtocolFormatOpenAPI, Document: []byte(contract)})
 	require.NoError(t, err)
 	_, hasMethods := gotBody["methods"]
-	assert.False(t, hasMethods, "пустой перечень методов опускается")
+	assert.False(t, hasMethods, "an empty list of methods is omitted")
 }
 
 func TestRegisterDependency_NotFoundSurfacesDetail(t *testing.T) {
@@ -160,7 +160,7 @@ func TestRegisterDependency_NotFoundSurfacesDetail(t *testing.T) {
 
 func TestRegisterDependency_InvalidServiceID(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Errorf("платформа не должна вызываться при неверном id")
+		t.Errorf("the platform must not be called with an invalid id")
 	})
 
 	_, err := src.RegisterDependency(context.Background(), usecases.DependencyRegistration{ServiceID: "not-a-uuid", VersionID: verID, ProducerServiceID: prodID, Format: entities.ProtocolFormatOpenAPI, Document: []byte(contract)})
@@ -169,7 +169,7 @@ func TestRegisterDependency_InvalidServiceID(t *testing.T) {
 
 func TestRegisterDependency_InvalidVersionID(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Errorf("платформа не должна вызываться при неверном id версии")
+		t.Errorf("the platform must not be called with an invalid version id")
 	})
 
 	_, err := src.RegisterDependency(context.Background(), usecases.DependencyRegistration{ServiceID: svcID, VersionID: "not-a-uuid", ProducerServiceID: prodID, Format: entities.ProtocolFormatOpenAPI, Document: []byte(contract)})
@@ -178,7 +178,7 @@ func TestRegisterDependency_InvalidVersionID(t *testing.T) {
 
 func TestRegisterDependency_InvalidProducerID(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		t.Errorf("платформа не должна вызываться при неверном id продьюсера")
+		t.Errorf("the platform must not be called with an invalid producer id")
 	})
 
 	_, err := src.RegisterDependency(context.Background(), usecases.DependencyRegistration{ServiceID: svcID, VersionID: verID, ProducerServiceID: "not-a-uuid", Format: entities.ProtocolFormatOpenAPI, Document: []byte(contract)})
@@ -212,7 +212,7 @@ func TestRegisterDependency_GRPCSnapshot(t *testing.T) {
 	})
 	require.NoError(t, err)
 	assert.Equal(t, "grpc", gotBody["format"])
-	assert.Equal(t, proto, gotBody["document"], ".proto уходит строкой, не объектом")
+	assert.Equal(t, proto, gotBody["document"], ".proto is sent as a string, not an object")
 	assert.Equal(t, []interface{}{"traumtech.paas_protocols.v1.RegistryService/PublishProtocol"}, gotBody["methods"])
 	assert.Equal(t, true, gotBody["supersede_previous"])
 }

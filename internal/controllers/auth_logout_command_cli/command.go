@@ -19,7 +19,7 @@ func New(logout UserLogout) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:   "logout",
-		Usage:  "выйти: завершить сессию и удалить сохранённый вход",
+		Usage:  "sign out: end the session and delete the saved sign-in",
 		Action: c.run,
 	}
 }
@@ -30,9 +30,9 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 	if !result.WasLoggedIn {
-		fmt.Fprintln(cmd.Root().Writer, "✓ Вход и не был выполнен — выходить не из чего")
+		fmt.Fprintln(cmd.Root().Writer, "✓ You were not signed in — nothing to sign out of")
 		return nil
 	}
-	fmt.Fprintln(cmd.Root().Writer, "✓ Выход выполнен: сессия завершена, сохранённый вход удалён")
+	fmt.Fprintln(cmd.Root().Writer, "✓ Signed out: the session is ended, the saved sign-in is deleted")
 	return nil
 }

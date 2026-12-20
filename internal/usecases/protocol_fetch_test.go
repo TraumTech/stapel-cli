@@ -38,7 +38,7 @@ func TestFetchProtocolExecute_PlatformRejectsMethods_NoSave(t *testing.T) {
 	source := NewMockProtocolSource(ctrl)
 	store := NewMockProtocolStore(ctrl)
 
-	rejected := errors.New("платформа отклонила запрос контракта: methods not found in protocol: GET /x")
+	rejected := errors.New("the platform rejected the contract request: methods not found in protocol: GET /x")
 	source.EXPECT().FetchProtocol(gomock.Any(), "svc", []string{"GET /x"}, gomock.Nil()).Return(nil, false, false, rejected)
 	// store.Save не вызывается — несуществующий метод не даёт записать неполный срез.
 

@@ -38,7 +38,7 @@ func (s *Source) RegistryLogin(ctx context.Context) (*entities.RegistryLogin, er
 			Detail string `json:"detail"`
 		}
 		_ = json.NewDecoder(resp.Body).Decode(&problem)
-		return nil, fmt.Errorf("платформа не выдала вход в реестр (%d): %s", resp.StatusCode, problem.Detail)
+		return nil, fmt.Errorf("the platform did not issue a registry login (%d): %s", resp.StatusCode, problem.Detail)
 	}
 	var body struct {
 		Server     string    `json:"server"`
@@ -48,7 +48,7 @@ func (s *Source) RegistryLogin(ctx context.Context) (*entities.RegistryLogin, er
 		ExpiresAt  time.Time `json:"expires_at"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
-		return nil, fmt.Errorf("разобрать ответ входа в реестр: %w", err)
+		return nil, fmt.Errorf("parse the registry login response: %w", err)
 	}
 	return &entities.RegistryLogin{
 		Server: body.Server, Username: body.Username, Password: body.Password,

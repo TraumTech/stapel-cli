@@ -15,36 +15,31 @@ const (
 	DefaultListenPort = 8080
 
 	githubHost         = "github.com"
-	gitlabDefaultHost  = "gitlab.com"
 	providerGitHub     = "github"
 	githubPipelinePath = ".github/workflows/stapel.yml"
-	gitlabPipelinePath = ".gitlab-ci.yml"
 
 	connectionsURL = PlatformUIURL + "/connections"
 )
 
-// Конвейеры — те же, что платформа кладёт в репозиторий сама (paas-repositories,
+// Конвейер — тот же, что платформа кладёт в репозиторий сама (paas-repositories,
 // заготовка setup): правим там — переносим сюда.
-var (
-	//go:embed setup/github.yml
-	githubPipeline string
-	//go:embed setup/gitlab.yml
-	gitlabPipeline string
-)
+//
+//go:embed setup/github.yml
+var githubPipeline string
 
 var (
-	ErrNotGitRepository   = newDomainError("здесь нет git-репозитория — выполните команду в каталоге своего репозитория")
-	ErrNoRepositoryRemote = newDomainError("у репозитория нет адреса на хостинге (remote origin) — платформа подключает репозитории GitHub и GitLab")
-	ErrDockerfileMissing  = newDomainError("в корне репозитория нет Dockerfile — платформа собирает сервис из него; добавьте Dockerfile и повторите. Ничего не создано")
-	ErrInvalidServiceName = newDomainError("имя сервиса — строчные латинские буквы, цифры и дефис (например shop-backend); задайте его флагом --name")
-	ErrInvalidListenPort  = newDomainError("порт сервиса — число от 1 до 65535")
-	ErrInitCancelled      = newDomainError("отменено — ничего не создано")
+	ErrNotGitRepository   = newDomainError("there is no git repository here — run the command in the directory of your repository")
+	ErrNoRepositoryRemote = newDomainError("the repository has no hosting address (remote origin) — the platform connects GitHub repositories")
+	ErrDockerfileMissing  = newDomainError("there is no Dockerfile in the repository root — the platform builds the service from it; add a Dockerfile and try again. Nothing was created")
+	ErrInvalidServiceName = newDomainError("service name — lowercase Latin letters, digits and hyphens (for example shop-backend); set it with the --name flag")
+	ErrInvalidListenPort  = newDomainError("service port — a number from 1 to 65535")
+	ErrInitCancelled      = newDomainError("cancelled — nothing was created")
 )
 
 // RepositoryRemote — где репозиторий рабочей копии лежит на хостинге.
 type RepositoryRemote struct {
 	Host string
-	// FullName — «владелец/имя»; у GitLab владелец бывает вложенной группой.
+	// FullName — «владелец/имя».
 	FullName string
 }
 
@@ -100,26 +95,10 @@ func (h HostedRepository) Is(remote RepositoryRemote) bool {
 type HostingConnection struct {
 	Provider     string
 	AccountLogin string
-	// InstanceURL — адрес инстанса GitLab; пусто — gitlab.com.
-	InstanceURL string
-}
-
-func (c HostingConnection) host() string {
-	if c.Provider == providerGitHub {
-		return githubHost
-	}
-	if u, err := url.Parse(c.InstanceURL); err == nil && u.Hostname() != "" {
-		return strings.ToLower(u.Hostname())
-	}
-	return gitlabDefaultHost
 }
 
 func (c HostingConnection) owns(remote RepositoryRemote) bool {
-	if c.host() != remote.Host {
-		return false
-	}
-	owner, login := strings.ToLower(remote.owner()), strings.ToLower(c.AccountLogin)
-	return owner == login || strings.HasPrefix(owner, login+"/")
+	return c.Provider == providerGitHub && remote.onGitHub() && strings.EqualFold(remote.owner(), c.AccountLogin)
 }
 
 // RepositoryNotVisibleError — платформа не видит репозиторий рабочей копии
@@ -134,18 +113,14 @@ type RepositoryNotVisibleError struct {
 func (e *RepositoryNotVisibleError) Error() string {
 	owner := e.Remote.Host + "/" + e.Remote.owner()
 	switch {
-	case e.AccountConnected && e.Remote.onGitHub():
-		return fmt.Sprintf("платформа не видит репозиторий %s: аккаунт %s подключён, но приложению Stapel не выдан доступ к этому репозиторию. Добавьте репозиторий в настройках приложения на GitHub — ссылка на странице подключений: %s",
-			e.Remote, owner, connectionsURL)
 	case e.AccountConnected:
-		return fmt.Sprintf("платформа не видит репозиторий %s: группа %s подключена, но её токену репозиторий не виден. Проверьте подключение: %s",
+		return fmt.Sprintf("the platform cannot see repository %s: account %s is connected, but the Stapel app has no access to this repository. Add the repository in the app settings on GitHub — the link is on the connections page: %s",
 			e.Remote, owner, connectionsURL)
 	case e.Remote.onGitHub():
-		return fmt.Sprintf("репозиторий %s лежит в аккаунте GitHub, не подключённом к организации. Подключите %s (установите приложение Stapel и выдайте доступ к репозиторию): %s",
+		return fmt.Sprintf("repository %s is in a GitHub account that is not connected to the organization. Connect %s (install the Stapel app and grant access to the repository): %s",
 			e.Remote, owner, connectionsURL)
 	default:
-		return fmt.Sprintf("репозиторий %s лежит на хостинге, не подключённом к организации. Платформа работает с GitHub и GitLab: если это GitLab, подключите группу %s: %s",
-			e.Remote, owner, connectionsURL)
+		return fmt.Sprintf("repository %s is on a hosting the platform does not work with: it connects GitHub repositories", e.Remote)
 	}
 }
 
@@ -203,11 +178,11 @@ type SetupFile struct {
 func NewServiceFile(service string, port int) SetupFile {
 	return SetupFile{
 		Path:    ServiceFileName,
-		Purpose: "файл сервиса",
-		Content: fmt.Sprintf(`# stapel.toml — файл сервиса для платформы: под каким именем сервис заведён и
-# что он слушает. Команду запуска платформа берёт из образа (ENTRYPOINT и CMD
-# Dockerfile); поле command нужно, только если из одного образа запускается
-# несколько процессов.
+		Purpose: "service file",
+		Content: fmt.Sprintf(`# stapel.toml — the service file for the platform: the name the service is registered under and
+# what it listens on. The platform takes the start command from the image (ENTRYPOINT and CMD
+# of the Dockerfile); the command field is only needed when several processes are started
+# from one image.
 [service]
 name = %q
 
@@ -218,20 +193,13 @@ listen = %d
 	}
 }
 
-// NewPipelineFile — конвейер сборки для хостинга репозитория: собирает образ из
-// Dockerfile и публикует сборку на платформе.
-func NewPipelineFile(remote RepositoryRemote, apiURL string) SetupFile {
-	if remote.onGitHub() {
-		return SetupFile{Path: githubPipelinePath, Purpose: "сборка в GitHub Actions", Content: githubPipeline}
-	}
-	return SetupFile{
-		Path:    gitlabPipelinePath,
-		Purpose: "сборка в GitLab CI",
-		Content: strings.ReplaceAll(gitlabPipeline, "__STAPEL_API_URL__", apiURL),
-	}
+// NewPipelineFile — конвейер сборки: собирает образ из Dockerfile и публикует
+// сборку на платформе.
+func NewPipelineFile() SetupFile {
+	return SetupFile{Path: githubPipelinePath, Purpose: "build in GitHub Actions", Content: githubPipeline}
 }
 
-var ErrServiceNameTaken = newDomainError("сервис с таким именем в организации уже есть — задайте другое имя флагом --name. Ничего не создано")
+var ErrServiceNameTaken = newDomainError("a service with this name already exists in the organization — set another name with the --name flag. Nothing was created")
 
 // RegisteredService — сервис, заведённый командой init.
 type RegisteredService struct {

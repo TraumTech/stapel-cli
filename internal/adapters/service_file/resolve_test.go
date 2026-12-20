@@ -60,7 +60,7 @@ func TestResolve_BothPrefersCurrentAndWarnsOnce(t *testing.T) {
 	assert.True(t, found)
 	assert.Equal(t, want, path)
 	assert.Equal(t, 1, bytes.Count(out.Bytes(), []byte("\n")))
-	assert.Contains(t, out.String(), "paas.toml не используется")
+	assert.Contains(t, out.String(), "paas.toml is not used")
 }
 
 func TestResolve_None(t *testing.T) {

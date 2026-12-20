@@ -19,7 +19,7 @@ func fakeJWT(payload string) string {
 func TestNewOutsideGitHubActions(t *testing.T) {
 	env := map[string]string{EnvRequestURL: "https://example"}
 	if _, ok := New(func(k string) string { return env[k] }, "aud", http.DefaultClient); ok {
-		t.Fatal("без ключа запроса источник не должен собираться")
+		t.Fatal("the source must not be built without a request key")
 	}
 }
 
@@ -36,7 +36,7 @@ func TestTokenRequestsAudienceAndReadsExpiry(t *testing.T) {
 	env := map[string]string{EnvRequestURL: srv.URL + "/token?api-version=2.0", EnvRequestToken: "req-secret"}
 	source, ok := New(func(k string) string { return env[k] }, "https://api.stapel.sh", srv.Client())
 	if !ok {
-		t.Fatal("источник должен собраться")
+		t.Fatal("the source must be built")
 	}
 
 	credential, err := source.Token(context.Background())
@@ -67,12 +67,12 @@ func TestTokenFailsOnDeniedRequest(t *testing.T) {
 	source, _ := New(func(k string) string { return env[k] }, "aud", srv.Client())
 
 	if _, err := source.Token(context.Background()); err == nil {
-		t.Fatal("отказ GitHub должен быть ошибкой")
+		t.Fatal("a GitHub refusal must be an error")
 	}
 }
 
 func TestExpiresAtUnparsableIsZero(t *testing.T) {
 	if !expiresAt("not-a-jwt").IsZero() {
-		t.Fatal("неразборный токен — нулевой срок")
+		t.Fatal("unparsable token — zero expiry")
 	}
 }

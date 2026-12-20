@@ -17,7 +17,7 @@ func resolveSelfID(ctx context.Context, resolver ServiceResolver, name string) (
 	}
 	id, ok := ids[name]
 	if !ok {
-		return "", fmt.Errorf("сервис %q: %w", name, entities.ErrServiceNotFound)
+		return "", fmt.Errorf("service %q: %w", name, entities.ErrServiceNotFound)
 	}
 	return id, nil
 }

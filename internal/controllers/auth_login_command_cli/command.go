@@ -19,7 +19,7 @@ func New(browser BrowserLogin) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:   "login",
-		Usage:  "войти под своей учётной записью платформы через браузер",
+		Usage:  "sign in with your platform account through the browser",
 		Action: c.run,
 	}
 }
@@ -31,8 +31,8 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	}
 	whom := result.Email
 	if whom == "" {
-		whom = "владелец учётной записи"
+		whom = "the account owner"
 	}
-	fmt.Fprintf(cmd.Root().Writer, "✓ Вы вошли как %s — вход сохранён, команды выполняются от вашего имени\n", whom)
+	fmt.Fprintf(cmd.Root().Writer, "✓ Signed in as %s — the sign-in is saved, commands run on your behalf\n", whom)
 	return nil
 }

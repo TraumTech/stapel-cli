@@ -21,23 +21,23 @@ func TestInstrumentCommandsWrapsLeafActionWithSpan(t *testing.T) {
 	instrumentCommands(obs, []*cli.Command{group}, "")
 
 	if err := leaf.Action(context.Background(), leaf); !errors.Is(err, wantErr) {
-		t.Fatalf("ошибка команды должна пройти сквозь обёртку, получили %v", err)
+		t.Fatalf("the command error must pass through the wrapper, got %v", err)
 	}
 	if len(obs.Tracer.Spans) != 1 {
-		t.Fatalf("ожидался один спан, получили %d", len(obs.Tracer.Spans))
+		t.Fatalf("expected one span, got %d", len(obs.Tracer.Spans))
 	}
 	span := obs.Tracer.Spans[0]
 	if span.Name != "protocols sync" {
-		t.Fatalf("имя спана = %q, ожидался путь команды %q", span.Name, "protocols sync")
+		t.Fatalf("span name = %q, expected the command path %q", span.Name, "protocols sync")
 	}
 	if !span.Ended {
-		t.Fatal("спан должен завершаться вместе с командой")
+		t.Fatal("the span must end together with the command")
 	}
 	if len(span.Errors) != 1 || !errors.Is(span.Errors[0], wantErr) {
-		t.Fatalf("ошибка команды должна попасть в спан, получили %v", span.Errors)
+		t.Fatalf("the command error must reach the span, got %v", span.Errors)
 	}
 	if span.Status != observability.SpanStatusError {
-		t.Fatalf("статус спана = %v, ожидался Error", span.Status)
+		t.Fatalf("span status = %v, expected Error", span.Status)
 	}
 }
 
@@ -48,18 +48,18 @@ func TestInstrumentCommandsSkipsCommandsWithoutAction(t *testing.T) {
 	instrumentCommands(obs, []*cli.Command{group}, "")
 
 	if group.Action != nil {
-		t.Fatal("команде без Action обёртка не нужна")
+		t.Fatal("a command without an Action needs no wrapper")
 	}
 }
 
 func TestLogLevelFromEnvDefaultsToWarn(t *testing.T) {
 	t.Setenv(envLogLevel, "")
 	if got := logLevelFromEnv(); got != observability.LevelWarn {
-		t.Fatalf("уровень по умолчанию = %v, ожидался WARN", got)
+		t.Fatalf("default level = %v, expected WARN", got)
 	}
 
 	t.Setenv(envLogLevel, "DEBUG")
 	if got := logLevelFromEnv(); got != observability.LevelDebug {
-		t.Fatalf("уровень из окружения = %v, ожидался DEBUG", got)
+		t.Fatalf("level from the environment = %v, expected DEBUG", got)
 	}
 }

@@ -14,7 +14,6 @@ import (
 const (
 	initRoot   = "/work/shop"
 	initOrigin = "git@github.com:acme/shop-backend.git"
-	initAPIURL = "https://api.stapel.sh"
 )
 
 type initFixture struct {
@@ -40,7 +39,7 @@ func newInitFixture(t *testing.T) *initFixture {
 }
 
 func (f *initFixture) run(signedIn bool, in InitServiceInput) (*InitServiceResult, error) {
-	uc := NewInitService(f.workingCopy, f.manifests, f.hosting, f.registrar, initAPIURL, signedIn)
+	uc := NewInitService(f.workingCopy, f.manifests, f.hosting, f.registrar, signedIn)
 	in.Dir = "."
 	return uc.Execute(context.Background(), in, func(plan InitServicePlan) (bool, error) {
 		f.plans = append(f.plans, plan)
