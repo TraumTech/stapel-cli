@@ -19,9 +19,9 @@ func TestListOrganizationsExecute(t *testing.T) {
 		selected string
 	}{
 		"the personal one is marked without a choice": {entities.OrganizationScope{}, "id-personal"},
-		"saved choice":          {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationSaved}, "id-nomad"},
-		"environment variable":       {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationFromEnv}, "id-nomad"},
-		"the chosen one is not among yours":  {entities.OrganizationScope{ID: "id-gone", Source: entities.OrganizationSaved}, ""},
+		"saved choice":                      {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationSaved}, "id-nomad"},
+		"environment variable":              {entities.OrganizationScope{ID: "id-nomad", Source: entities.OrganizationFromEnv}, "id-nomad"},
+		"the chosen one is not among yours": {entities.OrganizationScope{ID: "id-gone", Source: entities.OrganizationSaved}, ""},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -89,7 +89,7 @@ func TestUseOrganizationExecute_DirectoryError_ChoiceUntouched(t *testing.T) {
 // Личная — умолчание платформы: выбор стирается, по имени или флагом.
 func TestUseOrganizationExecute_PersonalClearsChoice(t *testing.T) {
 	for name, input := range map[string]UseOrganizationInput{
-		"by flag":   {Personal: true},
+		"by flag": {Personal: true},
 		"by name": {Name: "Personal organization"},
 	} {
 		t.Run(name, func(t *testing.T) {

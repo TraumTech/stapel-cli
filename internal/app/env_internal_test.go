@@ -11,10 +11,10 @@ func TestPlatformEnv(t *testing.T) {
 	cases := map[string]struct {
 		stapel, paas, want string
 	}{
-		"only STAPEL_":        {stapel: "new", want: "new"},
-		"only the legacy PAAS_":  {paas: "old", want: "old"},
-		"both — STAPEL_ wins": {stapel: "new", paas: "old", want: "new"},
-		"neither":              {},
+		"only STAPEL_":          {stapel: "new", want: "new"},
+		"only the legacy PAAS_": {paas: "old", want: "old"},
+		"both — STAPEL_ wins":   {stapel: "new", paas: "old", want: "new"},
+		"neither":               {},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {

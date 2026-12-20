@@ -70,9 +70,9 @@ func TestStore_SaveLoad_OIDC(t *testing.T) {
 func TestStore_Load_LegacyCredentialIsNoSession(t *testing.T) {
 	for name, content := range map[string]string{
 		"bare session token": "ory_st_legacy\n",
-		"session":             `{"kind":"session","token":"ory_st_legacy"}`,
-		"no kind":           `{"token":"ory_st_legacy"}`,
-		"personal token":       `{"kind":"personal_token","token":"paas_uat_secret","token_id":"t-1"}`,
+		"session":            `{"kind":"session","token":"ory_st_legacy"}`,
+		"no kind":            `{"token":"ory_st_legacy"}`,
+		"personal token":     `{"kind":"personal_token","token":"paas_uat_secret","token_id":"t-1"}`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir := withTempConfigDir(t)

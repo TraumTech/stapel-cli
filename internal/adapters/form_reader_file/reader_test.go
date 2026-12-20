@@ -362,9 +362,9 @@ func TestReadFormResolvesServiceFile(t *testing.T) {
 		files map[string]string
 		want  string
 	}{
-		"stapel.toml":       {files: map[string]string{"stapel.toml": "current"}, want: "current"},
+		"stapel.toml":      {files: map[string]string{"stapel.toml": "current"}, want: "current"},
 		"legacy paas.toml": {files: map[string]string{"paas.toml": "former"}, want: "former"},
-		"both files":         {files: map[string]string{"stapel.toml": "current", "paas.toml": "former"}, want: "current"},
+		"both files":       {files: map[string]string{"stapel.toml": "current", "paas.toml": "former"}, want: "current"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {

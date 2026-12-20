@@ -56,10 +56,10 @@ func TestSplitPutsCRDsFirst(t *testing.T) {
 
 func TestParseRejectsBrokenManifest(t *testing.T) {
 	for name, input := range map[string]string{
-		"empty":     "",
+		"empty":    "",
 		"no kind":  "metadata:\n  name: x\n",
-		"not YAML":   "{{{",
-		"no name": "kind: Namespace\n",
+		"not YAML": "{{{",
+		"no name":  "kind: Namespace\n",
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := parse(input)
