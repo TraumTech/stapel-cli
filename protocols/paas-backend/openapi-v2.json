@@ -1,0 +1,804 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PaaS Backend API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/v2/organizations/current/clusters": {
+      "get": {
+        "operationId": "list-clusters",
+        "summary": "Organization clusters",
+        "tags": [
+          "clusters"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ListClustersResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "connect-cluster",
+        "summary": "Connect an organization cluster",
+        "tags": [
+          "clusters"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ca_certificate": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "token": {
+                    "type": "string"
+                  },
+                  "topology": {
+                    "type": "string",
+                    "enum": [
+                      "CLUSTER_TOPOLOGY_UNSPECIFIED",
+                      "CLUSTER_TOPOLOGY_ZONAL",
+                      "CLUSTER_TOPOLOGY_REGIONAL"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ConnectClusterResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/clusters/required-access": {
+      "get": {
+        "operationId": "get-cluster-required-access",
+        "summary": "Permissions the platform needs in a cluster",
+        "tags": [
+          "clusters"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.GetRequiredAccessResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/database-servers": {
+      "get": {
+        "operationId": "list-database-servers",
+        "summary": "Organization database servers",
+        "tags": [
+          "databases"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_databases.v1.ListServersResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/database-servers/{id}/environment": {
+      "delete": {
+        "operationId": "unassign-database-server-environment",
+        "summary": "Unassign a database server from an environment",
+        "tags": [
+          "databases"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/environments/{environment}/cluster": {
+      "put": {
+        "operationId": "assign-environment-cluster",
+        "summary": "Assign a cluster to an environment",
+        "tags": [
+          "clusters"
+        ],
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cluster_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.AssignEnvironmentResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "unassign-environment-cluster",
+        "summary": "Unassign a cluster from an environment",
+        "tags": [
+          "clusters"
+        ],
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/scm-connections": {
+      "get": {
+        "operationId": "list-scm-connections",
+        "summary": "Organization connections to code hostings",
+        "tags": [
+          "scm"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_repositories.v1.ListConnectionsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create-scm-connection",
+        "summary": "Complete connecting the organization to a code hosting",
+        "tags": [
+          "scm"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "installation_id": {
+                    "type": "string",
+                    "format": "int64"
+                  },
+                  "state": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_repositories.v1.CompleteInstallationResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/scm-connections/install-intent": {
+      "post": {
+        "operationId": "create-scm-install-intent",
+        "summary": "Start connecting the organization to a code hosting",
+        "tags": [
+          "scm"
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_repositories.v1.CreateInstallIntentResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/scm-repositories": {
+      "get": {
+        "operationId": "list-scm-repositories",
+        "summary": "Repositories available to the organization connections",
+        "tags": [
+          "scm"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_repositories.v1.ListAvailableRepositoriesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "composition.FieldViolation": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          }
+        }
+      },
+      "composition.ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/composition.FieldViolation"
+            }
+          },
+          "instance": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_databases.v1.ListServersResponse": {
+        "type": "object",
+        "properties": {
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_databases.v1.Server"
+            }
+          }
+        }
+      },
+      "traumtech.paas_databases.v1.Server": {
+        "type": "object",
+        "properties": {
+          "capacity_bytes": {
+            "type": "string",
+            "format": "int64"
+          },
+          "cluster_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "ENGINE_UNSPECIFIED",
+              "ENGINE_POSTGRES",
+              "ENGINE_S3"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "ENVIRONMENT_UNSPECIFIED",
+              "ENVIRONMENT_DEV",
+              "ENVIRONMENT_STAGE",
+              "ENVIRONMENT_PROD"
+            ]
+          },
+          "environment_name": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SERVER_KIND_UNSPECIFIED",
+              "SERVER_KIND_EXTERNAL",
+              "SERVER_KIND_CLUSTER"
+            ]
+          },
+          "last_contact_at": {
+            "type": "string"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/traumtech.paas_databases.v1.ServerMetrics"
+          },
+          "name": {
+            "type": "string"
+          },
+          "operator_managed": {
+            "type": "boolean"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "owner_service": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ssl_mode": {
+            "type": "string",
+            "enum": [
+              "SSL_MODE_UNSPECIFIED",
+              "SSL_MODE_VERIFY_FULL",
+              "SSL_MODE_REQUIRE",
+              "SSL_MODE_DISABLE"
+            ]
+          },
+          "username": {
+            "type": "string"
+          },
+          "without_backups": {
+            "type": "boolean"
+          }
+        }
+      },
+      "traumtech.paas_databases.v1.ServerMetrics": {
+        "type": "object",
+        "properties": {
+          "connections_max": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "connections_used": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "data_bytes": {
+            "type": "string",
+            "format": "int64"
+          },
+          "failure": {
+            "type": "string"
+          },
+          "measured_at": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.AvailableRepository": {
+        "type": "object",
+        "properties": {
+          "attached": {
+            "type": "boolean"
+          },
+          "connection_id": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "repo_url": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.CompleteInstallationResponse": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "$ref": "#/components/schemas/traumtech.paas_repositories.v1.Connection"
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.Connection": {
+        "type": "object",
+        "properties": {
+          "account_login": {
+            "type": "string"
+          },
+          "account_type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "installation_id": {
+            "type": "string",
+            "format": "int64"
+          },
+          "instance_url": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.CreateInstallIntentResponse": {
+        "type": "object",
+        "properties": {
+          "authorize_url": {
+            "type": "string"
+          },
+          "install_url": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.ListAvailableRepositoriesResponse": {
+        "type": "object",
+        "properties": {
+          "repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_repositories.v1.AvailableRepository"
+            }
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.ListConnectionsResponse": {
+        "type": "object",
+        "properties": {
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_repositories.v1.Connection"
+            }
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.AccessRule": {
+        "type": "object",
+        "properties": {
+          "api_groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "comment": {
+            "type": "string"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verbs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.AssignEnvironmentResponse": {
+        "type": "object",
+        "properties": {
+          "cluster": {
+            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.Cluster"
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.Cluster": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "ENVIRONMENT_UNSPECIFIED",
+              "ENVIRONMENT_DEV",
+              "ENVIRONMENT_STAGE",
+              "ENVIRONMENT_PROD"
+            ]
+          },
+          "environment_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "CONNECTION_KIND_UNSPECIFIED",
+              "CONNECTION_KIND_CREDENTIAL"
+            ]
+          },
+          "last_contact_at": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "topology": {
+            "type": "string",
+            "enum": [
+              "CLUSTER_TOPOLOGY_UNSPECIFIED",
+              "CLUSTER_TOPOLOGY_ZONAL",
+              "CLUSTER_TOPOLOGY_REGIONAL"
+            ]
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.ConnectClusterResponse": {
+        "type": "object",
+        "properties": {
+          "cluster": {
+            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.Cluster"
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.GetRequiredAccessResponse": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.AccessRule"
+            }
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.ListClustersResponse": {
+        "type": "object",
+        "properties": {
+          "clusters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.Cluster"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -11,10 +11,12 @@ import (
 	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
 	"github.com/TraumTech/paas-cli/internal/entities"
 	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/paas-cli/pkg/platformapiv2"
 )
 
 type Source struct {
 	client *platformapi.ClientWithResponses
+	v2     *platformapiv2.ClientWithResponses
 }
 
 func New(baseURL string, httpClient *http.Client) (*Source, error) {
@@ -22,7 +24,11 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 	if err != nil {
 		return nil, fmt.Errorf("build platform client: %w", err)
 	}
-	return &Source{client: client}, nil
+	v2, err := platformapiv2.NewClientWithResponses(baseURL, platformapiv2.WithHTTPClient(httpClient))
+	if err != nil {
+		return nil, fmt.Errorf("build platform client: %w", err)
+	}
+	return &Source{client: client, v2: v2}, nil
 }
 
 func (s *Source) Inventory(ctx context.Context) (*entities.Inventory, error) {
@@ -50,15 +56,15 @@ func (s *Source) Inventory(ctx context.Context) (*entities.Inventory, error) {
 		inventory.Zones = append(inventory.Zones, z.Slug)
 	}
 
-	servers, err := s.client.ListDatabaseServersWithResponse(ctx)
+	servers, err := s.v2.ListDatabaseServersWithResponse(ctx)
 	if err != nil {
 		return nil, platformhttp.RequestError(err)
 	}
 	if servers.StatusCode() != http.StatusOK || servers.JSON200 == nil {
 		return nil, platformhttp.StatusError(servers.StatusCode(), servers.Status(), servers.Body)
 	}
-	for _, server := range servers.JSON200.Servers {
-		inventory.Servers = append(inventory.Servers, server.Name)
+	for _, server := range platformapiv2.Value(servers.JSON200.Servers) {
+		inventory.Servers = append(inventory.Servers, platformapiv2.Value(server.Name))
 	}
 	return inventory, nil
 }

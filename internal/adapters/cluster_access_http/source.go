@@ -10,15 +10,15 @@ import (
 
 	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
 	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/paas-cli/pkg/platformapiv2"
 )
 
 type Source struct {
-	client *platformapi.ClientWithResponses
+	client *platformapiv2.ClientWithResponses
 }
 
 func New(baseURL string, httpClient *http.Client) (*Source, error) {
-	client, err := platformapi.NewClientWithResponses(baseURL, platformapi.WithHTTPClient(httpClient))
+	client, err := platformapiv2.NewClientWithResponses(baseURL, platformapiv2.WithHTTPClient(httpClient))
 	if err != nil {
 		return nil, fmt.Errorf("build platform client: %w", err)
 	}
@@ -34,13 +34,14 @@ func (s *Source) RequiredAccess(ctx context.Context) ([]entities.AccessRule, err
 		return nil, platformhttp.StatusError(resp.StatusCode(), resp.Status(), resp.Body)
 	}
 
-	rules := make([]entities.AccessRule, 0, len(resp.JSON200.Rules))
-	for _, rule := range resp.JSON200.Rules {
+	listed := platformapiv2.Value(resp.JSON200.Rules)
+	rules := make([]entities.AccessRule, 0, len(listed))
+	for _, rule := range listed {
 		rules = append(rules, entities.AccessRule{
-			APIGroups: rule.ApiGroups,
-			Resources: rule.Resources,
-			Verbs:     rule.Verbs,
-			Comment:   rule.Comment,
+			APIGroups: platformapiv2.Value(rule.ApiGroups),
+			Resources: platformapiv2.Value(rule.Resources),
+			Verbs:     platformapiv2.Value(rule.Verbs),
+			Comment:   platformapiv2.Value(rule.Comment),
 		})
 	}
 	return rules, nil
