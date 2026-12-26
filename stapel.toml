@@ -6,17 +6,14 @@ name = "paas-cli"
 
 [[dependencies]]
 name = "paas-backend"  # продьюсер, на контракте которого собран клиент платформы
+# Кластеры, перечень СУБД и подключения к хостингам кода CLI читает во второй
+# версии API (/v2, снимок protocols/paas-backend/openapi-v2.json): зависимостью
+# она не объявляется, файл сервиса несёт один контракт продьюсера.
 methods = [
-    "GET /organizations/current/clusters/required-access", # cluster_access_http: какие права платформа просит в кластере
-    "GET /organizations/current/clusters", # cluster_directory_http: подключённые кластеры — оператор ставится только в подключённый (DB-05)
     "GET /organizations/current/database-servers/operators/{engine}", # database_operator_http: манифест оператора СУБД и право платформы (DB-05)
-    "POST /organizations/current/clusters", # cluster_registrar_http: регистрация подключённого кластера
     "GET /organizations/current/environments", # organization_inventory_http: окружения организации для stapel check (TRA-556)
     "GET /organizations/current/domain-zones", # organization_inventory_http: доменные зоны организации для stapel check (TRA-556)
-    "GET /organizations/current/database-servers", # organization_inventory_http: СУБД и хранилища организации для stapel check (TRA-556)
     "GET /organizations", # organization_directory_http: организации пользователя для org list / org use и whoami (TRA-588)
-    "GET /organizations/current/scm-connections", # service_init_http: подключения к хостингам кода — что подключить, если репозиторий не виден (TRA-586)
-    "GET /organizations/current/scm-repositories", # service_init_http: виден ли репозиторий платформе и не привязан ли уже (TRA-586)
     "POST /services", # service_init_http: stapel init заводит сервис поверх своего репозитория (TRA-586)
     "GET /services", # service_resolver_http: резолв имени продьюсера в id
     "GET /services/{id}", # protocol_source_http: метаданные сервиса перед получением контракта
@@ -37,8 +34,4 @@ waived = [
     "GET /services/{id}#response.200.product",
     "POST /services#request.product_id",
     "POST /services#response.201.product",
-    # GitLab убран (TRA-623).
-    "GET /organizations/current/scm-connections#response.200.connections.instance_url",
-    # Подключение внешней СУБД убрано (TRA-634): ответ сервера больше не тело целиком.
-    "GET /organizations/current/database-servers#response.200.servers.$schema",
 ]

@@ -1,0 +1,5 @@
+package: platformapiv2
+output: platformapiv2.gen.go
+generate:
+  models: true
+  client: true
