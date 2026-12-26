@@ -169,6 +169,30 @@ func (e TraumtechPaasWorkloadsV1ClusterTopology) Valid() bool {
 	}
 }
 
+// Defines values for TraumtechPaasWorkloadsV1DomainZoneHostEnvironment.
+const (
+	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTDEV         TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_DEV"
+	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTPROD        TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_PROD"
+	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTSTAGE       TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_STAGE"
+	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the TraumtechPaasWorkloadsV1DomainZoneHostEnvironment enum.
+func (e TraumtechPaasWorkloadsV1DomainZoneHostEnvironment) Valid() bool {
+	switch e {
+	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTDEV:
+		return true
+	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTPROD:
+		return true
+	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTSTAGE:
+		return true
+	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ConnectClusterJSONBodyTopology.
 const (
 	ConnectClusterJSONBodyTopologyCLUSTERTOPOLOGYREGIONAL    ConnectClusterJSONBodyTopology = "CLUSTER_TOPOLOGY_REGIONAL"
@@ -340,6 +364,36 @@ type TraumtechPaasWorkloadsV1ConnectClusterResponse struct {
 	Cluster *TraumtechPaasWorkloadsV1Cluster `json:"cluster,omitempty"`
 }
 
+// TraumtechPaasWorkloadsV1CreateDomainZoneResponse defines model for traumtech.paas_workloads.v1.CreateDomainZoneResponse.
+type TraumtechPaasWorkloadsV1CreateDomainZoneResponse struct {
+	Zone *TraumtechPaasWorkloadsV1DomainZone `json:"zone,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1CreateEnvironmentResponse defines model for traumtech.paas_workloads.v1.CreateEnvironmentResponse.
+type TraumtechPaasWorkloadsV1CreateEnvironmentResponse struct {
+	Environment *TraumtechPaasWorkloadsV1OrganizationEnvironment `json:"environment,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1DomainZone defines model for traumtech.paas_workloads.v1.DomainZone.
+type TraumtechPaasWorkloadsV1DomainZone struct {
+	CreatedAt *string                                   `json:"created_at,omitempty"`
+	Hosts     *[]TraumtechPaasWorkloadsV1DomainZoneHost `json:"hosts,omitempty"`
+	Name      *string                                   `json:"name,omitempty"`
+	Slug      *string                                   `json:"slug,omitempty"`
+	UpdatedAt *string                                   `json:"updated_at,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1DomainZoneHost defines model for traumtech.paas_workloads.v1.DomainZoneHost.
+type TraumtechPaasWorkloadsV1DomainZoneHost struct {
+	BaseHost        *string                                            `json:"base_host,omitempty"`
+	Environment     *TraumtechPaasWorkloadsV1DomainZoneHostEnvironment `json:"environment,omitempty"`
+	EnvironmentName *string                                            `json:"environment_name,omitempty"`
+	UpdatedAt       *string                                            `json:"updated_at,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1DomainZoneHostEnvironment defines model for TraumtechPaasWorkloadsV1DomainZoneHost.Environment.
+type TraumtechPaasWorkloadsV1DomainZoneHostEnvironment string
+
 // TraumtechPaasWorkloadsV1GetRequiredAccessResponse defines model for traumtech.paas_workloads.v1.GetRequiredAccessResponse.
 type TraumtechPaasWorkloadsV1GetRequiredAccessResponse struct {
 	Rules *[]TraumtechPaasWorkloadsV1AccessRule `json:"rules,omitempty"`
@@ -348,6 +402,28 @@ type TraumtechPaasWorkloadsV1GetRequiredAccessResponse struct {
 // TraumtechPaasWorkloadsV1ListClustersResponse defines model for traumtech.paas_workloads.v1.ListClustersResponse.
 type TraumtechPaasWorkloadsV1ListClustersResponse struct {
 	Clusters *[]TraumtechPaasWorkloadsV1Cluster `json:"clusters,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1ListDomainZonesResponse defines model for traumtech.paas_workloads.v1.ListDomainZonesResponse.
+type TraumtechPaasWorkloadsV1ListDomainZonesResponse struct {
+	Zones *[]TraumtechPaasWorkloadsV1DomainZone `json:"zones,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1ListEnvironmentsResponse defines model for traumtech.paas_workloads.v1.ListEnvironmentsResponse.
+type TraumtechPaasWorkloadsV1ListEnvironmentsResponse struct {
+	Environments *[]TraumtechPaasWorkloadsV1OrganizationEnvironment `json:"environments,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1OrganizationEnvironment defines model for traumtech.paas_workloads.v1.OrganizationEnvironment.
+type TraumtechPaasWorkloadsV1OrganizationEnvironment struct {
+	CreatedAt  *string `json:"created_at,omitempty"`
+	Name       *string `json:"name,omitempty"`
+	Production *bool   `json:"production,omitempty"`
+}
+
+// TraumtechPaasWorkloadsV1SetDomainZoneHostResponse defines model for traumtech.paas_workloads.v1.SetDomainZoneHostResponse.
+type TraumtechPaasWorkloadsV1SetDomainZoneHostResponse struct {
+	Zone *TraumtechPaasWorkloadsV1DomainZone `json:"zone,omitempty"`
 }
 
 // ConnectClusterJSONBody defines parameters for ConnectCluster.
@@ -361,6 +437,23 @@ type ConnectClusterJSONBody struct {
 
 // ConnectClusterJSONBodyTopology defines parameters for ConnectCluster.
 type ConnectClusterJSONBodyTopology string
+
+// CreateDomainZoneJSONBody defines parameters for CreateDomainZone.
+type CreateDomainZoneJSONBody struct {
+	Name *string `json:"name,omitempty"`
+	Slug *string `json:"slug,omitempty"`
+}
+
+// SetDomainZoneHostJSONBody defines parameters for SetDomainZoneHost.
+type SetDomainZoneHostJSONBody struct {
+	BaseHost *string `json:"base_host,omitempty"`
+}
+
+// CreateEnvironmentJSONBody defines parameters for CreateEnvironment.
+type CreateEnvironmentJSONBody struct {
+	Name       *string `json:"name,omitempty"`
+	Production *bool   `json:"production,omitempty"`
+}
 
 // AssignEnvironmentClusterJSONBody defines parameters for AssignEnvironmentCluster.
 type AssignEnvironmentClusterJSONBody struct {
@@ -376,6 +469,15 @@ type CreateScmConnectionJSONBody struct {
 
 // ConnectClusterJSONRequestBody defines body for ConnectCluster for application/json ContentType.
 type ConnectClusterJSONRequestBody ConnectClusterJSONBody
+
+// CreateDomainZoneJSONRequestBody defines body for CreateDomainZone for application/json ContentType.
+type CreateDomainZoneJSONRequestBody CreateDomainZoneJSONBody
+
+// SetDomainZoneHostJSONRequestBody defines body for SetDomainZoneHost for application/json ContentType.
+type SetDomainZoneHostJSONRequestBody SetDomainZoneHostJSONBody
+
+// CreateEnvironmentJSONRequestBody defines body for CreateEnvironment for application/json ContentType.
+type CreateEnvironmentJSONRequestBody CreateEnvironmentJSONBody
 
 // AssignEnvironmentClusterJSONRequestBody defines body for AssignEnvironmentCluster for application/json ContentType.
 type AssignEnvironmentClusterJSONRequestBody AssignEnvironmentClusterJSONBody
@@ -490,6 +592,73 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
 	UnassignDatabaseServerEnvironment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDomainZones Organization domain zones
+	//
+	// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+	ListDomainZones(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDomainZoneWithBody Create an organization domain zone
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	CreateDomainZoneWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDomainZone Create an organization domain zone
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	CreateDomainZone(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDomainZone Delete an unused domain zone
+	//
+	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+	DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDomainZoneHost Remove the base host of a zone in an environment
+	//
+	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
+	DeleteDomainZoneHost(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetDomainZoneHostWithBody Set the base host of a zone in an environment
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHostWithBody(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetDomainZoneHost Set the base host of a zone in an environment
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHost(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListEnvironments Organization environments
+	//
+	// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
+	ListEnvironments(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateEnvironmentWithBody Create an organization environment
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+	CreateEnvironmentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateEnvironment Create an organization environment
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+	CreateEnvironment(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteEnvironment Delete an empty organization environment
+	//
+	// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
+	DeleteEnvironment(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UnassignEnvironmentCluster Unassign a cluster from an environment
 	//
@@ -624,6 +793,183 @@ func (c *Client) ListDatabaseServers(ctx context.Context, reqEditors ...RequestE
 // Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
 func (c *Client) UnassignDatabaseServerEnvironment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnassignDatabaseServerEnvironmentRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDomainZones Organization domain zones
+//
+// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+func (c *Client) ListDomainZones(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDomainZonesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDomainZoneWithBody Create an organization domain zone
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+func (c *Client) CreateDomainZoneWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDomainZoneRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDomainZone Create an organization domain zone
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+func (c *Client) CreateDomainZone(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDomainZoneRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDomainZone Delete an unused domain zone
+//
+// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+func (c *Client) DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDomainZoneRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDomainZoneHost Remove the base host of a zone in an environment
+//
+// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
+func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDomainZoneHostRequest(c.Server, slug, environment)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetDomainZoneHostWithBody Set the base host of a zone in an environment
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDomainZoneHostRequestWithBody(c.Server, slug, environment, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetDomainZoneHost Set the base host of a zone in an environment
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+func (c *Client) SetDomainZoneHost(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDomainZoneHostRequest(c.Server, slug, environment, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListEnvironments Organization environments
+//
+// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
+func (c *Client) ListEnvironments(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListEnvironmentsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateEnvironmentWithBody Create an organization environment
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+func (c *Client) CreateEnvironmentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateEnvironmentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateEnvironment Create an organization environment
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+func (c *Client) CreateEnvironment(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateEnvironmentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteEnvironment Delete an empty organization environment
+//
+// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
+func (c *Client) DeleteEnvironment(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteEnvironmentRequest(c.Server, environment)
 	if err != nil {
 		return nil, err
 	}
@@ -900,6 +1246,303 @@ func NewUnassignDatabaseServerEnvironmentRequest(server string, id string) (*htt
 	}
 
 	operationPath := fmt.Sprintf("/v2/organizations/current/database-servers/%s/environment", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListDomainZonesRequest constructs an http.Request for the ListDomainZones method
+func NewListDomainZonesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDomainZoneRequest calls the generic CreateDomainZone builder with application/json body
+func NewCreateDomainZoneRequest(server string, body CreateDomainZoneJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDomainZoneRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateDomainZoneRequestWithBody constructs an http.Request for the CreateDomainZone method, with any body, and a specified content type
+func NewCreateDomainZoneRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDomainZoneRequest constructs an http.Request for the DeleteDomainZone method
+func NewDeleteDomainZoneRequest(server string, slug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteDomainZoneHostRequest constructs an http.Request for the DeleteDomainZoneHost method
+func NewDeleteDomainZoneHostRequest(server string, slug string, environment string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/hosts/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetDomainZoneHostRequest calls the generic SetDomainZoneHost builder with application/json body
+func NewSetDomainZoneHostRequest(server string, slug string, environment string, body SetDomainZoneHostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetDomainZoneHostRequestWithBody(server, slug, environment, "application/json", bodyReader)
+}
+
+// NewSetDomainZoneHostRequestWithBody constructs an http.Request for the SetDomainZoneHost method, with any body, and a specified content type
+func NewSetDomainZoneHostRequestWithBody(server string, slug string, environment string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/hosts/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListEnvironmentsRequest constructs an http.Request for the ListEnvironments method
+func NewListEnvironmentsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/environments")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateEnvironmentRequest calls the generic CreateEnvironment builder with application/json body
+func NewCreateEnvironmentRequest(server string, body CreateEnvironmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateEnvironmentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateEnvironmentRequestWithBody constructs an http.Request for the CreateEnvironment method, with any body, and a specified content type
+func NewCreateEnvironmentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/environments")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteEnvironmentRequest constructs an http.Request for the DeleteEnvironment method
+func NewDeleteEnvironmentRequest(server string, environment string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -1205,6 +1848,83 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
 	UnassignDatabaseServerEnvironmentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UnassignDatabaseServerEnvironmentResponse, error)
 
+	// ListDomainZonesWithResponse Organization domain zones
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+	ListDomainZonesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainZonesResponse, error)
+
+	// CreateDomainZoneWithBodyWithResponse Create an organization domain zone
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	CreateDomainZoneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error)
+
+	// CreateDomainZoneWithResponse Create an organization domain zone
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	CreateDomainZoneWithResponse(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error)
+
+	// DeleteDomainZoneWithResponse Delete an unused domain zone
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+	DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error)
+
+	// DeleteDomainZoneHostWithResponse Remove the base host of a zone in an environment
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
+	DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error)
+
+	// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone in an environment
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
+
+	// SetDomainZoneHostWithResponse Set the base host of a zone in an environment
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
+
+	// ListEnvironmentsWithResponse Organization environments
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
+	ListEnvironmentsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListEnvironmentsResponse, error)
+
+	// CreateEnvironmentWithBodyWithResponse Create an organization environment
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+	CreateEnvironmentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error)
+
+	// CreateEnvironmentWithResponse Create an organization environment
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+	CreateEnvironmentWithResponse(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error)
+
+	// DeleteEnvironmentWithResponse Delete an empty organization environment
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
+	DeleteEnvironmentWithResponse(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error)
+
 	// UnassignEnvironmentClusterWithResponse Unassign a cluster from an environment
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -1489,6 +2209,369 @@ func (r UnassignDatabaseServerEnvironmentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UnassignDatabaseServerEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDomainZonesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1ListDomainZonesResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDomainZonesResponse) GetJSON200() *TraumtechPaasWorkloadsV1ListDomainZonesResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListDomainZonesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDomainZonesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDomainZonesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDomainZonesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDomainZonesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDomainZoneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TraumtechPaasWorkloadsV1CreateDomainZoneResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDomainZoneResponse) GetJSON201() *TraumtechPaasWorkloadsV1CreateDomainZoneResponse {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateDomainZoneResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDomainZoneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDomainZoneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDomainZoneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDomainZoneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDomainZoneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteDomainZoneResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDomainZoneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDomainZoneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDomainZoneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDomainZoneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDomainZoneHostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteDomainZoneHostResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDomainZoneHostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDomainZoneHostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDomainZoneHostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDomainZoneHostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetDomainZoneHostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1SetDomainZoneHostResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetDomainZoneHostResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetDomainZoneHostResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SetDomainZoneHostResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SetDomainZoneHostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetDomainZoneHostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetDomainZoneHostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetDomainZoneHostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListEnvironmentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1ListEnvironmentsResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListEnvironmentsResponse) GetJSON200() *TraumtechPaasWorkloadsV1ListEnvironmentsResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListEnvironmentsResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListEnvironmentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEnvironmentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEnvironmentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEnvironmentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TraumtechPaasWorkloadsV1CreateEnvironmentResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateEnvironmentResponse) GetJSON201() *TraumtechPaasWorkloadsV1CreateEnvironmentResponse {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateEnvironmentResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteEnvironmentResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteEnvironmentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -1854,6 +2937,149 @@ func (c *ClientWithResponses) UnassignDatabaseServerEnvironmentWithResponse(ctx 
 	return ParseUnassignDatabaseServerEnvironmentResponse(rsp)
 }
 
+// ListDomainZonesWithResponse Organization domain zones
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+func (c *ClientWithResponses) ListDomainZonesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainZonesResponse, error) {
+	rsp, err := c.ListDomainZones(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDomainZonesResponse(rsp)
+}
+
+// CreateDomainZoneWithBodyWithResponse Create an organization domain zone
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+func (c *ClientWithResponses) CreateDomainZoneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error) {
+	rsp, err := c.CreateDomainZoneWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDomainZoneResponse(rsp)
+}
+
+// CreateDomainZoneWithResponse Create an organization domain zone
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+func (c *ClientWithResponses) CreateDomainZoneWithResponse(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error) {
+	rsp, err := c.CreateDomainZone(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDomainZoneResponse(rsp)
+}
+
+// DeleteDomainZoneWithResponse Delete an unused domain zone
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+func (c *ClientWithResponses) DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error) {
+	rsp, err := c.DeleteDomainZone(ctx, slug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDomainZoneResponse(rsp)
+}
+
+// DeleteDomainZoneHostWithResponse Remove the base host of a zone in an environment
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
+func (c *ClientWithResponses) DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error) {
+	rsp, err := c.DeleteDomainZoneHost(ctx, slug, environment, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDomainZoneHostResponse(rsp)
+}
+
+// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone in an environment
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+func (c *ClientWithResponses) SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
+	rsp, err := c.SetDomainZoneHostWithBody(ctx, slug, environment, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetDomainZoneHostResponse(rsp)
+}
+
+// SetDomainZoneHostWithResponse Set the base host of a zone in an environment
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
+func (c *ClientWithResponses) SetDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
+	rsp, err := c.SetDomainZoneHost(ctx, slug, environment, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetDomainZoneHostResponse(rsp)
+}
+
+// ListEnvironmentsWithResponse Organization environments
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
+func (c *ClientWithResponses) ListEnvironmentsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListEnvironmentsResponse, error) {
+	rsp, err := c.ListEnvironments(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEnvironmentsResponse(rsp)
+}
+
+// CreateEnvironmentWithBodyWithResponse Create an organization environment
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+func (c *ClientWithResponses) CreateEnvironmentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error) {
+	rsp, err := c.CreateEnvironmentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateEnvironmentResponse(rsp)
+}
+
+// CreateEnvironmentWithResponse Create an organization environment
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
+func (c *ClientWithResponses) CreateEnvironmentWithResponse(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error) {
+	rsp, err := c.CreateEnvironment(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateEnvironmentResponse(rsp)
+}
+
+// DeleteEnvironmentWithResponse Delete an empty organization environment
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
+func (c *ClientWithResponses) DeleteEnvironmentWithResponse(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error) {
+	rsp, err := c.DeleteEnvironment(ctx, environment, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteEnvironmentResponse(rsp)
+}
+
 // UnassignEnvironmentClusterWithResponse Unassign a cluster from an environment
 //
 // Returns a wrapper object for the known response body format(s).
@@ -2099,6 +3325,258 @@ func ParseUnassignDatabaseServerEnvironmentResponse(rsp *http.Response) (*Unassi
 	}
 
 	response := &UnassignDatabaseServerEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDomainZonesResponse parses an HTTP response from a ListDomainZonesWithResponse call
+func ParseListDomainZonesResponse(rsp *http.Response) (*ListDomainZonesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDomainZonesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1ListDomainZonesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDomainZoneResponse parses an HTTP response from a CreateDomainZoneWithResponse call
+func ParseCreateDomainZoneResponse(rsp *http.Response) (*CreateDomainZoneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDomainZoneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TraumtechPaasWorkloadsV1CreateDomainZoneResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDomainZoneResponse parses an HTTP response from a DeleteDomainZoneWithResponse call
+func ParseDeleteDomainZoneResponse(rsp *http.Response) (*DeleteDomainZoneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDomainZoneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDomainZoneHostResponse parses an HTTP response from a DeleteDomainZoneHostWithResponse call
+func ParseDeleteDomainZoneHostResponse(rsp *http.Response) (*DeleteDomainZoneHostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDomainZoneHostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetDomainZoneHostResponse parses an HTTP response from a SetDomainZoneHostWithResponse call
+func ParseSetDomainZoneHostResponse(rsp *http.Response) (*SetDomainZoneHostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetDomainZoneHostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1SetDomainZoneHostResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListEnvironmentsResponse parses an HTTP response from a ListEnvironmentsWithResponse call
+func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListEnvironmentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1ListEnvironmentsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateEnvironmentResponse parses an HTTP response from a CreateEnvironmentWithResponse call
+func ParseCreateEnvironmentResponse(rsp *http.Response) (*CreateEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TraumtechPaasWorkloadsV1CreateEnvironmentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteEnvironmentResponse parses an HTTP response from a DeleteEnvironmentWithResponse call
+func ParseDeleteEnvironmentResponse(rsp *http.Response) (*DeleteEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteEnvironmentResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

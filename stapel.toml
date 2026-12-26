@@ -6,13 +6,12 @@ name = "paas-cli"
 
 [[dependencies]]
 name = "paas-backend"  # продьюсер, на контракте которого собран клиент платформы
-# Кластеры, перечень СУБД и подключения к хостингам кода CLI читает во второй
-# версии API (/v2, снимок protocols/paas-backend/openapi-v2.json): зависимостью
-# она не объявляется, файл сервиса несёт один контракт продьюсера.
+# Кластеры, окружения, доменные зоны, перечень СУБД и подключения к хостингам
+# кода CLI читает во второй версии API (/v2, снимок
+# protocols/paas-backend/openapi-v2.json): зависимостью она не объявляется,
+# файл сервиса несёт один контракт продьюсера.
 methods = [
     "GET /organizations/current/database-servers/operators/{engine}", # database_operator_http: манифест оператора СУБД и право платформы (DB-05)
-    "GET /organizations/current/environments", # organization_inventory_http: окружения организации для stapel check (TRA-556)
-    "GET /organizations/current/domain-zones", # organization_inventory_http: доменные зоны организации для stapel check (TRA-556)
     "GET /organizations", # organization_directory_http: организации пользователя для org list / org use и whoami (TRA-588)
     "POST /services", # service_init_http: stapel init заводит сервис поверх своего репозитория (TRA-586)
     "GET /services", # service_resolver_http: резолв имени продьюсера в id

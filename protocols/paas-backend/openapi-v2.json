@@ -193,6 +193,334 @@
         }
       }
     },
+    "/v2/organizations/current/domain-zones": {
+      "get": {
+        "operationId": "list-domain-zones",
+        "summary": "Organization domain zones",
+        "tags": [
+          "domain-zones"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ListDomainZonesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create-domain-zone",
+        "summary": "Create an organization domain zone",
+        "tags": [
+          "domain-zones"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.CreateDomainZoneResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/domain-zones/{slug}": {
+      "delete": {
+        "operationId": "delete-domain-zone",
+        "summary": "Delete an unused domain zone",
+        "tags": [
+          "domain-zones"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/domain-zones/{slug}/hosts/{environment}": {
+      "put": {
+        "operationId": "set-domain-zone-host",
+        "summary": "Set the base host of a zone in an environment",
+        "tags": [
+          "domain-zones"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "base_host": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetDomainZoneHostResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete-domain-zone-host",
+        "summary": "Remove the base host of a zone in an environment",
+        "tags": [
+          "domain-zones"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/environments": {
+      "get": {
+        "operationId": "list-environments",
+        "summary": "Organization environments",
+        "tags": [
+          "environments"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ListEnvironmentsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create-environment",
+        "summary": "Create an organization environment",
+        "tags": [
+          "environments"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "production": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.CreateEnvironmentResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/environments/{environment}": {
+      "delete": {
+        "operationId": "delete-environment",
+        "summary": "Delete an empty organization environment",
+        "tags": [
+          "environments"
+        ],
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/organizations/current/environments/{environment}/cluster": {
       "put": {
         "operationId": "assign-environment-cluster",
@@ -777,6 +1105,68 @@
           }
         }
       },
+      "traumtech.paas_workloads.v1.CreateDomainZoneResponse": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZone"
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.CreateEnvironmentResponse": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.OrganizationEnvironment"
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.DomainZone": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZoneHost"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.DomainZoneHost": {
+        "type": "object",
+        "properties": {
+          "base_host": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "ENVIRONMENT_UNSPECIFIED",
+              "ENVIRONMENT_DEV",
+              "ENVIRONMENT_STAGE",
+              "ENVIRONMENT_PROD"
+            ]
+          },
+          "environment_name": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      },
       "traumtech.paas_workloads.v1.GetRequiredAccessResponse": {
         "type": "object",
         "properties": {
@@ -796,6 +1186,50 @@
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_workloads.v1.Cluster"
             }
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.ListDomainZonesResponse": {
+        "type": "object",
+        "properties": {
+          "zones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZone"
+            }
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.ListEnvironmentsResponse": {
+        "type": "object",
+        "properties": {
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.OrganizationEnvironment"
+            }
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.OrganizationEnvironment": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "production": {
+            "type": "boolean"
+          }
+        }
+      },
+      "traumtech.paas_workloads.v1.SetDomainZoneHostResponse": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZone"
           }
         }
       }
