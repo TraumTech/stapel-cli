@@ -10,50 +10,44 @@ import (
 
 	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
 	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
 	"github.com/TraumTech/paas-cli/pkg/platformapiv2"
 )
 
 type Source struct {
-	client *platformapi.ClientWithResponses
-	v2     *platformapiv2.ClientWithResponses
+	v2 *platformapiv2.ClientWithResponses
 }
 
 func New(baseURL string, httpClient *http.Client) (*Source, error) {
-	client, err := platformapi.NewClientWithResponses(baseURL, platformapi.WithHTTPClient(httpClient))
-	if err != nil {
-		return nil, fmt.Errorf("build platform client: %w", err)
-	}
 	v2, err := platformapiv2.NewClientWithResponses(baseURL, platformapiv2.WithHTTPClient(httpClient))
 	if err != nil {
 		return nil, fmt.Errorf("build platform client: %w", err)
 	}
-	return &Source{client: client, v2: v2}, nil
+	return &Source{v2: v2}, nil
 }
 
 func (s *Source) Inventory(ctx context.Context) (*entities.Inventory, error) {
 	inventory := &entities.Inventory{}
 
-	environments, err := s.client.ListEnvironmentsWithResponse(ctx)
+	environments, err := s.v2.ListEnvironmentsWithResponse(ctx)
 	if err != nil {
 		return nil, platformhttp.RequestError(err)
 	}
 	if environments.StatusCode() != http.StatusOK || environments.JSON200 == nil {
 		return nil, platformhttp.StatusError(environments.StatusCode(), environments.Status(), environments.Body)
 	}
-	for _, e := range environments.JSON200.Environments {
-		inventory.Environments = append(inventory.Environments, e.Name)
+	for _, e := range platformapiv2.Value(environments.JSON200.Environments) {
+		inventory.Environments = append(inventory.Environments, platformapiv2.Value(e.Name))
 	}
 
-	zones, err := s.client.ListDomainZonesWithResponse(ctx)
+	zones, err := s.v2.ListDomainZonesWithResponse(ctx)
 	if err != nil {
 		return nil, platformhttp.RequestError(err)
 	}
 	if zones.StatusCode() != http.StatusOK || zones.JSON200 == nil {
 		return nil, platformhttp.StatusError(zones.StatusCode(), zones.Status(), zones.Body)
 	}
-	for _, z := range zones.JSON200.Zones {
-		inventory.Zones = append(inventory.Zones, z.Slug)
+	for _, z := range platformapiv2.Value(zones.JSON200.Zones) {
+		inventory.Zones = append(inventory.Zones, platformapiv2.Value(z.Slug))
 	}
 
 	servers, err := s.v2.ListDatabaseServersWithResponse(ctx)
