@@ -5,6 +5,127 @@
     "version": "2.0.0"
   },
   "paths": {
+    "/v2/organizations": {
+      "get": {
+        "operationId": "list-organizations",
+        "summary": "Organizations the caller is a member of",
+        "tags": [
+          "organizations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ListOrganizationsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create-organization",
+        "summary": "Create an organization; the caller becomes its member",
+        "tags": [
+          "organizations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.CreateOrganizationResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current": {
+      "patch": {
+        "operationId": "rename-current-organization",
+        "summary": "Rename the organization of the call",
+        "tags": [
+          "organizations"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.RenameOrganizationResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/organizations/current/clusters": {
       "get": {
         "operationId": "list-clusters",
@@ -818,6 +939,55 @@
         }
       }
     },
+    "/v2/organizations/current/environments/{environment}/services/{service_id}/databases": {
+      "get": {
+        "operationId": "list-service-databases",
+        "summary": "Databases of a service in an environment",
+        "tags": [
+          "databases"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_databases.v1.ListDatabasesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/organizations/current/scm-connections": {
       "get": {
         "operationId": "list-scm-connections",
@@ -993,6 +1163,360 @@
         }
       }
     },
+    "/v2/organizations/current/services/{service_id}": {
+      "patch": {
+        "operationId": "rename-service",
+        "summary": "Rename a service",
+        "tags": [
+          "services"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.RenameServiceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/auto-deploy-rules": {
+      "get": {
+        "operationId": "list-auto-deploy-rules",
+        "summary": "Auto-deploy rules of a service",
+        "tags": [
+          "auto-deploy"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ListAutoDeployRulesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment}": {
+      "put": {
+        "operationId": "set-auto-deploy-rule",
+        "summary": "Deploy builds of a branch to an environment automatically",
+        "tags": [
+          "auto-deploy"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "branch": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.SetAutoDeployRuleResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete-auto-deploy-rule",
+        "summary": "Remove an auto-deploy rule",
+        "tags": [
+          "auto-deploy"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/builds": {
+      "get": {
+        "operationId": "list-builds",
+        "summary": "Builds of a service, newest first",
+        "tags": [
+          "builds"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ListBuildsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/repository": {
+      "post": {
+        "operationId": "adopt-service-repository",
+        "summary": "Link an existing repository of the connection to a service without one",
+        "tags": [
+          "repositories"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "repo_name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_repositories.v1.AdoptServiceRepositoryResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/repository/branches": {
+      "get": {
+        "operationId": "list-service-repository-branches",
+        "summary": "Branches of the service repository",
+        "tags": [
+          "repositories"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_repositories.v1.ListRepositoryBranchesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/organizations/current/services/{service_id}/route": {
       "get": {
         "operationId": "get-service-route",
@@ -1122,6 +1646,168 @@
           }
         }
       }
+    },
+    "/v2/organizations/current/services/{service_id}/versions": {
+      "get": {
+        "operationId": "list-versions",
+        "summary": "Versions of a service",
+        "tags": [
+          "versions"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ListVersionsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "publish-version",
+        "summary": "Record a version of a service for a commit; a repeat returns the existing one",
+        "tags": [
+          "versions"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "branch": {
+                    "type": "string"
+                  },
+                  "commit_revision": {
+                    "type": "string"
+                  },
+                  "environment_name": {
+                    "type": "string"
+                  },
+                  "form": {
+                    "$ref": "#/components/schemas/traumtech.paas_services.v1.VersionForm"
+                  },
+                  "image": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.PublishVersionResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/versions/page": {
+      "get": {
+        "operationId": "list-versions-page",
+        "summary": "Versions of a service, a page at a time",
+        "tags": [
+          "versions"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ListVersionsPageResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1169,6 +1855,61 @@
           },
           "type": {
             "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_databases.v1.Database": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "db_name": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "ENVIRONMENT_UNSPECIFIED",
+              "ENVIRONMENT_DEV",
+              "ENVIRONMENT_STAGE",
+              "ENVIRONMENT_PROD"
+            ]
+          },
+          "environment_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "role_name": {
+            "type": "string"
+          },
+          "server_id": {
+            "type": "string"
+          },
+          "server_name": {
+            "type": "string"
+          },
+          "service_name": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_databases.v1.ListDatabasesResponse": {
+        "type": "object",
+        "properties": {
+          "databases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_databases.v1.Database"
+            }
           }
         }
       },
@@ -1295,6 +2036,17 @@
           }
         }
       },
+      "traumtech.paas_repositories.v1.AdoptServiceRepositoryResponse": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "$ref": "#/components/schemas/traumtech.paas_repositories.v1.ServiceRepository"
+          },
+          "setup_url": {
+            "type": "string"
+          }
+        }
+      },
       "traumtech.paas_repositories.v1.AvailableRepository": {
         "type": "object",
         "properties": {
@@ -1308,6 +2060,17 @@
             "type": "string"
           },
           "repo_url": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.Branch": {
+        "type": "object",
+        "properties": {
+          "is_default": {
+            "type": "boolean"
+          },
+          "name": {
             "type": "string"
           }
         }
@@ -1376,6 +2139,631 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_repositories.v1.Connection"
+            }
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.ListRepositoryBranchesResponse": {
+        "type": "object",
+        "properties": {
+          "branches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_repositories.v1.Branch"
+            }
+          }
+        }
+      },
+      "traumtech.paas_repositories.v1.ServiceRepository": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "repo_url": {
+            "type": "string"
+          },
+          "service_id": {
+            "type": "string"
+          },
+          "setup_url": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.AutoDeployOutcome": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "int64"
+          },
+          "commit_revision": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AUTO_DEPLOY_STATUS_UNSPECIFIED",
+              "AUTO_DEPLOY_STATUS_DEPLOYED",
+              "AUTO_DEPLOY_STATUS_FAILED",
+              "AUTO_DEPLOY_STATUS_REJECTED"
+            ]
+          }
+        }
+      },
+      "traumtech.paas_services.v1.AutoDeployRule": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "last_outcome": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.AutoDeployOutcome"
+          },
+          "service_id": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.BucketForm": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "variable_prefix": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.BucketOverride": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.Build": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "commit_revision": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "contract_format": {
+            "type": "string"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.BuildDependency"
+            }
+          },
+          "form": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.BuildForm"
+          },
+          "has_contract": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "service_id": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.BuildDependency": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "producer_service_id": {
+            "type": "string"
+          },
+          "waived_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.BuildForm": {
+        "type": "object",
+        "properties": {
+          "buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.BucketForm"
+            }
+          },
+          "databases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseForm"
+            }
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.FormEnvironment"
+            }
+          },
+          "processes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.ProcessForm"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.CreateOrganizationResponse": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.DatabaseForm": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          },
+          "variable": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.DatabaseOverride": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.FormEnvironment": {
+        "type": "object",
+        "properties": {
+          "buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.BucketOverride"
+            }
+          },
+          "databases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseOverride"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.FormVariable"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.FormVariable": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ListAutoDeployRulesResponse": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.AutoDeployRule"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ListBuildsResponse": {
+        "type": "object",
+        "properties": {
+          "builds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.Build"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ListOrganizationsResponse": {
+        "type": "object",
+        "properties": {
+          "current_organization_id": {
+            "type": "string"
+          },
+          "organizations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ListVersionsPageResponse": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.Version"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ListVersionsResponse": {
+        "type": "object",
+        "properties": {
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.Version"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.Organization": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "personal_user_id": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ProcessForm": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAlias"
+            }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cors": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteCORS"
+          },
+          "cpu": {
+            "type": "string"
+          },
+          "listen_port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "memory": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteForm"
+            }
+          },
+          "streaming": {
+            "type": "boolean"
+          },
+          "zone": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.PublishVersionResponse": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "boolean"
+          },
+          "version": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.Version"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.RenameOrganizationResponse": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.RenameServiceResponse": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.Service"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.RouteAccess": {
+        "type": "object",
+        "properties": {
+          "anonymous": {
+            "type": "boolean"
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "passthrough": {
+            "type": "boolean"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.RouteAlias": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.RouteCORS": {
+        "type": "object",
+        "properties": {
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "traumtech.paas_services.v1.RouteForm": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAlias"
+            }
+          },
+          "cors": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteCORS"
+          },
+          "port": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "streaming": {
+            "type": "boolean"
+          },
+          "zone": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.Service": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.SetAutoDeployRuleResponse": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.AutoDeployRule"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.Version": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "build_id": {
+            "type": "string"
+          },
+          "commit_revision": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "ENVIRONMENT_UNSPECIFIED",
+              "ENVIRONMENT_DEV",
+              "ENVIRONMENT_STAGE",
+              "ENVIRONMENT_PROD"
+            ]
+          },
+          "environment_name": {
+            "type": "string"
+          },
+          "form": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.VersionForm"
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "service_id": {
+            "type": "string"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.VersionForm": {
+        "type": "object",
+        "properties": {
+          "buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.BucketForm"
+            }
+          },
+          "databases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseForm"
+            }
+          },
+          "processes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.ProcessForm"
+            }
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.FormVariable"
             }
           }
         }

@@ -14,11 +14,12 @@ import (
 
 func TestOrganizations(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/organizations", r.URL.Path)
+		assert.Equal(t, "/v2/organizations", r.URL.Path)
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = w.Write([]byte(`{"organizations":[
-			{"id":"01a1c844-7e5a-7607-bb8a-58485a1fd1c8","name":"NomadVisa","personal":false,"current":false},
-			{"id":"01a1c844-7e5a-7607-bb8a-58485a1fd1c9","name":"Personal organization","personal":true,"current":true}]}`))
+			{"id":"01a1c844-7e5a-7607-bb8a-58485a1fd1c8","name":"NomadVisa","personal_user_id":"00000000-0000-0000-0000-000000000000"},
+			{"id":"01a1c844-7e5a-7607-bb8a-58485a1fd1c9","name":"Personal organization","personal_user_id":"0cd08ebd-05ba-47fd-94a3-bde09504fc20"}],
+			"current_organization_id":"01a1c844-7e5a-7607-bb8a-58485a1fd1c9"}`))
 	}))
 	defer srv.Close()
 	source, err := New(srv.URL, srv.Client())
