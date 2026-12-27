@@ -17,9 +17,7 @@ import (
 	dependencyregistrarhttp "github.com/TraumTech/paas-cli/internal/adapters/dependency_registrar_http"
 	dockerloginexec "github.com/TraumTech/paas-cli/internal/adapters/docker_login_exec"
 	formreaderfile "github.com/TraumTech/paas-cli/internal/adapters/form_reader_file"
-	logcollectorinstallerk8s "github.com/TraumTech/paas-cli/internal/adapters/log_collector_installer_k8s"
 	manifestreaderfile "github.com/TraumTech/paas-cli/internal/adapters/manifest_reader_file"
-	metricscollectorinstallerk8s "github.com/TraumTech/paas-cli/internal/adapters/metrics_collector_installer_k8s"
 	oauthclienthydra "github.com/TraumTech/paas-cli/internal/adapters/oauth_client_hydra"
 	organizationchoicefile "github.com/TraumTech/paas-cli/internal/adapters/organization_choice_file"
 	organizationdirectoryhttp "github.com/TraumTech/paas-cli/internal/adapters/organization_directory_http"
@@ -42,8 +40,6 @@ import (
 	authwhoamicommandcli "github.com/TraumTech/paas-cli/internal/controllers/auth_whoami_command_cli"
 	buildpublishcommandcli "github.com/TraumTech/paas-cli/internal/controllers/build_publish_command_cli"
 	checkcommandcli "github.com/TraumTech/paas-cli/internal/controllers/check_command_cli"
-	clusterlogsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_logs_install_command_cli"
-	clustermetricsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_metrics_install_command_cli"
 	dependencyregistercommandcli "github.com/TraumTech/paas-cli/internal/controllers/dependency_register_command_cli"
 	initcommandcli "github.com/TraumTech/paas-cli/internal/controllers/init_command_cli"
 	organizationlistcommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_list_command_cli"
@@ -200,13 +196,6 @@ func Run(ctx context.Context, args []string) error {
 	}
 	registerDependency := dependencyregistercommandcli.New(usecases.NewRegisterDependency(manifests, resolver, candidates, registrar))
 
-	installLogCollector := clusterlogsinstallcommandcli.New(
-		usecases.NewInstallLogCollector(logcollectorinstallerk8s.New()),
-	)
-	installMetricsCollector := clustermetricsinstallcommandcli.New(
-		usecases.NewInstallMetricsCollector(metricscollectorinstallerk8s.New()),
-	)
-
 	organizations, err := organizationdirectoryhttp.New(baseURL, plainClient)
 	if err != nil {
 		return err
@@ -264,22 +253,6 @@ func Run(ctx context.Context, args []string) error {
 				Usage: "dependencies of consumer versions on producer contracts",
 				Commands: []*cli.Command{
 					registerDependency.CLICommand(),
-				},
-			},
-			{
-				Name:  "clusters",
-				Usage: "platform clusters: log and metrics collectors",
-				Commands: []*cli.Command{
-					{
-						Name:     "logs",
-						Usage:    "service output of a cluster on the platform",
-						Commands: []*cli.Command{installLogCollector.CLICommand()},
-					},
-					{
-						Name:     "metrics",
-						Usage:    "service metrics of a cluster on the platform",
-						Commands: []*cli.Command{installMetricsCollector.CLICommand()},
-					},
 				},
 			},
 			{
