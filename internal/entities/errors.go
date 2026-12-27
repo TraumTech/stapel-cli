@@ -50,31 +50,6 @@ var (
 	ErrNoSession      = newDomainError("not signed in — run `stapel auth login`")
 	ErrSessionExpired = newDomainError("the sign-in has expired or was revoked — sign in again: `stapel auth login`")
 
-	ErrCancelled           = newDomainError("cancelled — nothing was changed in the cluster")
-	ErrEmptyClusterName    = newDomainError("specify the cluster name: --name")
-	ErrNoKubeContext       = newDomainError("could not determine the cluster: kubeconfig has no active context")
-	ErrClusterAccessDenied = newDomainError("your access is not enough to grant permissions to the platform — cluster administrator access is required")
-	// Топология — заявление владельца (CLS-03).
-	ErrUnknownClusterTopology = newDomainError("cluster topology must be one of: zonal, regional")
-
-	// Установка оператора СУБД в подключённый кластер (DB-05).
-	ErrEmptyEngine         = newDomainError("specify the database type: --engine")
-	ErrUnknownEngine       = newDomainError("the platform does not support a database of this type")
-	ErrClusterNotConnected = newDomainError("this cluster is not connected to the platform — run stapel clusters connect first")
-	// Кластер назван явно (DB-10), но такого имени среди подключённых нет.
-	ErrNamedClusterNotConnected = newDomainError("there is no cluster with this name among those connected to the platform")
-	ErrOperatorInstallDenied    = newDomainError("your access is not enough to install the operator — cluster administrator access is required")
-	ErrOperatorNotReady         = newDomainError("the operator is installed but did not come up in the allotted time — check its pods in the cluster")
-	ErrOperatorManifestBroken   = newDomainError("the operator manifest received from the platform cannot be parsed")
-
-	// Сборщик вывода сервисов в кластере приложений (TRA-559).
-	ErrEmptyLogKey                   = newDomainError("specify the log ingestion key: --key-file or the STAPEL_LOGS_KEY variable")
-	ErrLogCollectorInstallDenied     = newDomainError("your access is not enough to install the log collector — cluster administrator access is required")
-	ErrLogCollectorNotReady          = newDomainError("the log collector is installed but did not come up in the allotted time — check the pods in namespace stapel-logs")
-	ErrEmptyMetricsKey               = newDomainError("specify the metrics ingestion key: --key-file or the STAPEL_METRICS_KEY variable")
-	ErrMetricsCollectorInstallDenied = newDomainError("your access is not enough to install the metrics collector — cluster administrator access is required")
-	ErrMetricsCollectorNotReady      = newDomainError("the metrics collector is installed but did not come up in the allotted time — check the pods in namespace stapel-metrics")
-
 	ErrLoginRequired = newDomainError("the platform requires sign-in: run `stapel auth login` or set an access token in STAPEL_API_TOKEN")
 	ErrTokenRejected = newDomainError("the token from STAPEL_API_TOKEN was rejected by the platform — it is revoked, expired or wrong")
 	// ErrCITokenRejected — токен запуска GitHub Actions (TRA-485) платформа не

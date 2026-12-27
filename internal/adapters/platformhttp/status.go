@@ -6,9 +6,7 @@ import (
 )
 
 // StatusError переводит неуспешный ответ платформы. Текст из тела полезнее
-// кода: платформа уже сформулировала, что именно не так и где чинить — при
-// подключении кластера она отвечает «сертификат не сошёлся» или «прав не
-// хватает», а не просто «400».
+// кода: платформа уже сформулировала, что именно не так и где чинить.
 func StatusError(statusCode int, status string, body []byte) error {
 	if detail := errorDetail(body); detail != "" {
 		return fmt.Errorf("the platform rejected the request: %s", detail)
