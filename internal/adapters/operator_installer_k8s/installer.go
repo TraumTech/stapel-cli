@@ -1,8 +1,7 @@
-// Package operatorinstallerk8s — выходной адаптер: применяет манифест
-// оператора СУБД в кластере владельца его же доступом и выдаёт учётной записи
-// платформы право из оператора (DB-05).
+// Package operatorinstallerk8s — выходной адаптер: применяет манифест в
+// кластере доступом оператора платформы.
 //
-// Манифест применяется server-side apply, как в кластере платформы: повтор
+// Манифест применяется server-side apply: повтор
 // приводит объекты к манифесту, а не задваивает. CRD применяются раньше
 // остального и дожидаются готовности — иначе объекты их типов не примутся.
 package operatorinstallerk8s
@@ -12,12 +11,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"sort"
 	"strings"
 	"time"
 
-	appsv1 "k8s.io/api/apps/v1"
-	rbacv1 "k8s.io/api/rbac/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -27,7 +23,6 @@ import (
 	"k8s.io/client-go/discovery"
 	"k8s.io/client-go/discovery/cached/memory"
 	"k8s.io/client-go/dynamic"
-	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/restmapper"
 
@@ -39,21 +34,12 @@ import (
 const (
 	// fieldManager — от чьего имени применяются объекты; виден в managedFields.
 	fieldManager = "paas-cli"
-	// Учётная запись платформы в кластере: её заводит оператор манифестом
-	// кластера (stapel-infra).
-	accountNamespace = "kube-system"
-	accountName      = "paas-platform"
-	// rolePrefix — роль и привязка под оператор именуются по типу СУБД:
-	// paas-platform-postgres, отдельно от основной роли платформы.
-	rolePrefix = "paas-platform-"
+	crdKind      = "CustomResourceDefinition"
+	jobKind      = "Job"
 
-	crdKind = "CustomResourceDefinition"
-	jobKind = "Job"
-
-	crdWaitTimeout      = 60 * time.Second
-	deleteWaitTimeout   = 60 * time.Second
-	operatorWaitTimeout = 3 * time.Minute
-	pollInterval        = 2 * time.Second
+	crdWaitTimeout    = 60 * time.Second
+	deleteWaitTimeout = 60 * time.Second
+	pollInterval      = 2 * time.Second
 )
 
 var crdGVR = schema.GroupVersionResource{Group: "apiextensions.k8s.io", Version: "v1", Resource: "customresourcedefinitions"}
@@ -61,12 +47,6 @@ var crdGVR = schema.GroupVersionResource{Group: "apiextensions.k8s.io", Version:
 type Installer struct{}
 
 func New() *Installer { return &Installer{} }
-
-var _ usecases.OperatorInstaller = (*Installer)(nil)
-
-func (i *Installer) AccountName() string {
-	return fmt.Sprintf("%s/%s", accountNamespace, accountName)
-}
 
 func (i *Installer) Target(kubeconfigPath, contextName string) (*usecases.ClusterTarget, error) {
 	config, raw, err := kubeconfig.Load(kubeconfigPath, contextName)
@@ -92,42 +72,6 @@ func (i *Installer) Objects(manifest string) ([]entities.ManifestObject, error) 
 	return out, nil
 }
 
-func (i *Installer) Install(
-	ctx context.Context,
-	kubeconfigPath, contextName string,
-	op *entities.DatabaseOperator,
-) (*entities.OperatorInstallReport, error) {
-	objects, err := parse(op.Manifest)
-	if err != nil {
-		return nil, err
-	}
-	config, _, err := kubeconfig.Load(kubeconfigPath, contextName)
-	if err != nil {
-		return nil, err
-	}
-	c, err := newClients(config)
-	if err != nil {
-		return nil, err
-	}
-
-	report, err := c.applyAll(ctx, objects)
-	if err != nil {
-		return nil, err
-	}
-
-	if err := c.waitDeployment(ctx, op.Namespace, op.Deployment); err != nil {
-		return nil, err
-	}
-
-	// Право платформе — после оператора: пока CRD нет, оно бессмысленно.
-	grants, err := c.grant(ctx, op)
-	if err != nil {
-		return nil, err
-	}
-	report.Changes = append(report.Changes, grants...)
-	return report, nil
-}
-
 // Apply приводит кластер к манифесту и говорит, что изменилось: общий путь
 // для всего, что CLI ставит в кластер доступом владельца.
 func (i *Installer) Apply(ctx context.Context, kubeconfigPath, contextName, manifest string) (*entities.OperatorInstallReport, error) {
@@ -148,16 +92,11 @@ func (i *Installer) Apply(ctx context.Context, kubeconfigPath, contextName, mani
 
 type clients struct {
 	dynamic dynamic.Interface
-	typed   kubernetes.Interface
 	mapper  *restmapper.DeferredDiscoveryRESTMapper
 }
 
 func newClients(config *rest.Config) (*clients, error) {
 	dyn, err := dynamic.NewForConfig(config)
-	if err != nil {
-		return nil, fmt.Errorf("connect to the cluster: %w", err)
-	}
-	typed, err := kubernetes.NewForConfig(config)
 	if err != nil {
 		return nil, fmt.Errorf("connect to the cluster: %w", err)
 	}
@@ -167,7 +106,6 @@ func newClients(config *rest.Config) (*clients, error) {
 	}
 	return &clients{
 		dynamic: dyn,
-		typed:   typed,
 		mapper:  restmapper.NewDeferredDiscoveryRESTMapper(memory.NewMemCacheClient(disc)),
 	}, nil
 }
@@ -293,76 +231,6 @@ func (c *clients) waitEstablished(ctx context.Context, crds []*unstructured.Unst
 	return nil
 }
 
-func (c *clients) waitDeployment(ctx context.Context, namespace, name string) error {
-	deadline := time.Now().Add(operatorWaitTimeout)
-	for {
-		d, err := c.typed.AppsV1().Deployments(namespace).Get(ctx, name, metav1.GetOptions{})
-		if err != nil && !apierrors.IsNotFound(err) {
-			return wrapAccess(err, "read the operator status")
-		}
-		if err == nil && deploymentReady(d) {
-			return nil
-		}
-		if time.Now().After(deadline) {
-			return entities.ErrOperatorNotReady
-		}
-		if err := sleep(ctx, pollInterval); err != nil {
-			return err
-		}
-	}
-}
-
-// grant выдаёт учётной записи платформы право из оператора: своя роль и
-// привязка на тип СУБД, приводятся к тому, что платформа просит сейчас.
-func (c *clients) grant(ctx context.Context, op *entities.DatabaseOperator) ([]entities.ObjectChange, error) {
-	name := rolePrefix + op.Engine
-	role := &rbacv1.ClusterRole{
-		ObjectMeta: metav1.ObjectMeta{Name: name},
-		Rules:      toPolicyRules(op.Rules),
-	}
-	roleChange := entities.ObjectChange{ManifestObject: entities.ManifestObject{Kind: "ClusterRole", Name: name}}
-	existing, err := c.typed.RbacV1().ClusterRoles().Get(ctx, name, metav1.GetOptions{})
-	switch {
-	case apierrors.IsNotFound(err):
-		if _, err := c.typed.RbacV1().ClusterRoles().Create(ctx, role, metav1.CreateOptions{}); err != nil {
-			return nil, wrapAccess(err, "grant the permission to the platform")
-		}
-		roleChange.Change = entities.ChangeCreated
-	case err != nil:
-		return nil, wrapAccess(err, "read the platform permission")
-	default:
-		roleChange.Change = entities.ChangeUnchanged
-		if !equalRules(existing.Rules, role.Rules) {
-			existing.Rules = role.Rules
-			if _, err := c.typed.RbacV1().ClusterRoles().Update(ctx, existing, metav1.UpdateOptions{}); err != nil {
-				return nil, wrapAccess(err, "update the platform permission")
-			}
-			roleChange.Change = entities.ChangeUpdated
-		}
-	}
-
-	binding := &rbacv1.ClusterRoleBinding{
-		ObjectMeta: metav1.ObjectMeta{Name: name},
-		RoleRef:    rbacv1.RoleRef{APIGroup: rbacv1.GroupName, Kind: "ClusterRole", Name: name},
-		Subjects: []rbacv1.Subject{{
-			Kind:      rbacv1.ServiceAccountKind,
-			Name:      accountName,
-			Namespace: accountNamespace,
-		}},
-	}
-	bindingChange := entities.ObjectChange{ManifestObject: entities.ManifestObject{Kind: "ClusterRoleBinding", Name: name}, Change: entities.ChangeCreated}
-	_, err = c.typed.RbacV1().ClusterRoleBindings().Create(ctx, binding, metav1.CreateOptions{})
-	switch {
-	case apierrors.IsAlreadyExists(err):
-		bindingChange.Change = entities.ChangeUnchanged
-	case err != nil:
-		return nil, wrapAccess(err, "bind the permission to the platform service account")
-	}
-	return []entities.ObjectChange{roleChange, bindingChange}, nil
-}
-
-// parse разбирает многодокументный YAML в объекты; пустые документы
-// пропускаются. Объект без kind или имени — сломанный манифест.
 func parse(manifest string) ([]*unstructured.Unstructured, error) {
 	decoder := utilyaml.NewYAMLOrJSONDecoder(strings.NewReader(manifest), 4096)
 	var objects []*unstructured.Unstructured
@@ -418,51 +286,6 @@ func conditionTrue(obj *unstructured.Unstructured, conditionType string) bool {
 		}
 	}
 	return false
-}
-
-func deploymentReady(d *appsv1.Deployment) bool {
-	want := int32(1)
-	if d.Spec.Replicas != nil {
-		want = *d.Spec.Replicas
-	}
-	return d.Status.ObservedGeneration >= d.Generation &&
-		d.Status.UpdatedReplicas == want &&
-		d.Status.AvailableReplicas == want
-}
-
-func toPolicyRules(rules []entities.AccessRule) []rbacv1.PolicyRule {
-	out := make([]rbacv1.PolicyRule, 0, len(rules))
-	for _, rule := range rules {
-		out = append(out, rbacv1.PolicyRule{APIGroups: rule.APIGroups, Resources: rule.Resources, Verbs: rule.Verbs})
-	}
-	return out
-}
-
-func equalRules(a, b []rbacv1.PolicyRule) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := range a {
-		if !equalSet(a[i].APIGroups, b[i].APIGroups) || !equalSet(a[i].Resources, b[i].Resources) || !equalSet(a[i].Verbs, b[i].Verbs) {
-			return false
-		}
-	}
-	return true
-}
-
-func equalSet(a, b []string) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	x, y := append([]string(nil), a...), append([]string(nil), b...)
-	sort.Strings(x)
-	sort.Strings(y)
-	for i := range x {
-		if x[i] != y[i] {
-			return false
-		}
-	}
-	return true
 }
 
 func sleep(ctx context.Context, d time.Duration) error {
