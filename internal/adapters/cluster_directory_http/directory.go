@@ -1,12 +1,10 @@
-// Package clusterdirectoryhttp — выходной адаптер: подключённые кластеры
-// организации.
+// Package clusterdirectoryhttp — выходной адаптер: кластеры платформы.
 package clusterdirectoryhttp
 
 import (
 	"context"
 	"fmt"
 	"net/http"
-	"strings"
 
 	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
 	"github.com/TraumTech/paas-cli/internal/entities"
@@ -25,7 +23,7 @@ func New(baseURL string, httpClient *http.Client) (*Directory, error) {
 	return &Directory{client: client}, nil
 }
 
-func (d *Directory) ListClusters(ctx context.Context) ([]entities.ConnectedCluster, error) {
+func (d *Directory) ListClusters(ctx context.Context) ([]entities.PlatformCluster, error) {
 	resp, err := d.client.ListClustersWithResponse(ctx)
 	if err != nil {
 		return nil, platformhttp.RequestError(err)
@@ -34,22 +32,19 @@ func (d *Directory) ListClusters(ctx context.Context) ([]entities.ConnectedClust
 		return nil, platformhttp.StatusError(resp.StatusCode(), resp.Status(), resp.Body)
 	}
 	listed := platformapiv2.Value(resp.JSON200.Clusters)
-	clusters := make([]entities.ConnectedCluster, 0, len(listed))
+	clusters := make([]entities.PlatformCluster, 0, len(listed))
 	for _, c := range listed {
 		clusters = append(clusters, FromContract(c))
 	}
 	return clusters, nil
 }
 
-// FromContract переводит кластер из сообщения домена доставки: перечисления
-// приходят именами с префиксом, связь подтверждена, если есть её время.
-func FromContract(c platformapiv2.TraumtechPaasWorkloadsV1Cluster) entities.ConnectedCluster {
-	topology := strings.ToLower(strings.TrimPrefix(string(platformapiv2.Value(c.Topology)), "CLUSTER_TOPOLOGY_"))
-	return entities.ConnectedCluster{
+// FromContract переводит кластер из сообщения домена доставки: связь
+// подтверждена, если есть её время.
+func FromContract(c platformapiv2.TraumtechPaasWorkloadsV1Cluster) entities.PlatformCluster {
+	return entities.PlatformCluster{
 		ID:        platformapiv2.Value(c.Id),
 		Name:      platformapiv2.Value(c.Name),
-		Endpoint:  platformapiv2.Value(c.Endpoint),
 		Connected: platformapiv2.Value(c.LastContactAt) != "",
-		Topology:  entities.ClusterTopology(topology),
 	}
 }

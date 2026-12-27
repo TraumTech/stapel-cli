@@ -15,15 +15,15 @@ type InstallOperatorInput struct {
 	Context string
 	// Kubeconfig — путь к файлу; пусто означает обычное разрешение.
 	Kubeconfig string
-	// Cluster — имя подключённого кластера (DB-10). Пусто — кластер
-	// определяется совпадением адреса из kubeconfig с адресом подключения.
+	// Cluster — имя кластера на платформе. Пусто — единственный кластер
+	// платформы; когда их несколько, имя обязательно.
 	Cluster string
 }
 
-// InstallOperatorPlan — что команда собирается сделать в кластере владельца.
+// InstallOperatorPlan — что команда собирается сделать в кластере.
 type InstallOperatorPlan struct {
 	Endpoint string
-	// ClusterName — под каким именем кластер подключён к платформе.
+	// ClusterName — имя кластера на платформе.
 	ClusterName string
 	Operator    entities.DatabaseOperator
 	Objects     []entities.ManifestObject
@@ -49,12 +49,8 @@ func NewInstallOperator(o DatabaseOperatorSource, c ClusterDirectory, i Operator
 	return &InstallOperatorUseCase{operators: o, clusters: c, installer: i}
 }
 
-// Execute ставит оператор СУБД в подключённый кластер доступом владельца.
-// Платформе её доступ не передаётся: команда пользуется им только чтобы
-// применить манифест и выдать учётной записи платформы одно узкое право.
-//
-// Кластер должен быть подключён — иначе ставить оператор не для кого: право
-// достаётся учётной записи, которую заводит подключение.
+// Execute ставит оператор СУБД в кластер платформы доступом оператора:
+// применяет манифест и выдаёт учётной записи платформы одно узкое право.
 func (uc *InstallOperatorUseCase) Execute(
 	ctx context.Context,
 	input InstallOperatorInput,
@@ -73,7 +69,7 @@ func (uc *InstallOperatorUseCase) Execute(
 	if err != nil {
 		return nil, err
 	}
-	cluster, err := uc.connectedCluster(ctx, target.Endpoint, input.Cluster)
+	cluster, err := uc.platformCluster(ctx, input.Cluster)
 	if err != nil {
 		return nil, err
 	}
@@ -104,29 +100,24 @@ func (uc *InstallOperatorUseCase) Execute(
 	return &InstallOperatorResult{ClusterName: cluster.Name, Report: *report}, nil
 }
 
-// connectedCluster выбирает подключение, учётной записи которого достанется
-// право. Назван явно — ищем по имени (DB-10): адрес, по которому до кластера
-// дотягивается платформа, и адрес в kubeconfig владельца — разные вещи, и
-// совпадение адресов остаётся лишь умолчанием для случая, когда они совпадают.
-func (uc *InstallOperatorUseCase) connectedCluster(ctx context.Context, endpoint, name string) (*entities.ConnectedCluster, error) {
+// platformCluster выбирает кластер по имени: адрес из kubeconfig оператора
+// платформе неизвестен, сверять его не с чем.
+func (uc *InstallOperatorUseCase) platformCluster(ctx context.Context, name string) (*entities.PlatformCluster, error) {
 	clusters, err := uc.clusters.ListClusters(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("get the list of clusters: %w", err)
 	}
 	name = strings.TrimSpace(name)
-	for _, cluster := range clusters {
-		if name != "" {
-			if cluster.Name == name {
-				return &cluster, nil
-			}
-			continue
+	if name == "" {
+		if len(clusters) == 1 {
+			return &clusters[0], nil
 		}
-		if strings.TrimRight(cluster.Endpoint, "/") == strings.TrimRight(endpoint, "/") {
+		return nil, entities.ErrClusterNameRequired
+	}
+	for _, cluster := range clusters {
+		if cluster.Name == name {
 			return &cluster, nil
 		}
 	}
-	if name != "" {
-		return nil, fmt.Errorf("%w: %q", entities.ErrNamedClusterNotConnected, name)
-	}
-	return nil, entities.ErrClusterNotConnected
+	return nil, fmt.Errorf("%w: %q", entities.ErrUnknownCluster, name)
 }

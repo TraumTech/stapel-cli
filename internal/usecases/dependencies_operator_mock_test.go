@@ -81,10 +81,10 @@ func (m *MockClusterDirectory) EXPECT() *MockClusterDirectoryMockRecorder {
 }
 
 // ListClusters mocks base method.
-func (m *MockClusterDirectory) ListClusters(ctx context.Context) ([]entities.ConnectedCluster, error) {
+func (m *MockClusterDirectory) ListClusters(ctx context.Context) ([]entities.PlatformCluster, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListClusters", ctx)
-	ret0, _ := ret[0].([]entities.ConnectedCluster)
+	ret0, _ := ret[0].([]entities.PlatformCluster)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }

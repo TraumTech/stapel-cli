@@ -9,15 +9,15 @@ import (
 //go:generate go run go.uber.org/mock/mockgen@latest -destination=dependencies_operator_mock_test.go -package=usecases github.com/TraumTech/paas-cli/internal/usecases DatabaseOperatorSource,ClusterDirectory,OperatorInstaller
 
 // DatabaseOperatorSource — оператор СУБД от платформы: манифест и право,
-// которое ей нужно после установки. Не зашито в CLI по той же причине, что и
-// права подключения кластера: обновление оператора — дело платформы.
+// которое ей нужно после установки. Не зашито в CLI: обновление оператора —
+// дело платформы.
 type DatabaseOperatorSource interface {
 	Operator(ctx context.Context, engine string) (*entities.DatabaseOperator, error)
 }
 
-// ClusterDirectory — подключённые кластеры организации.
+// ClusterDirectory — кластеры платформы.
 type ClusterDirectory interface {
-	ListClusters(ctx context.Context) ([]entities.ConnectedCluster, error)
+	ListClusters(ctx context.Context) ([]entities.PlatformCluster, error)
 }
 
 // OperatorInstaller применяет манифест оператора локальным доступом владельца

@@ -31,7 +31,6 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/restmapper"
 
-	clusterprovisionerk8s "github.com/TraumTech/paas-cli/internal/adapters/cluster_provisioner_k8s"
 	"github.com/TraumTech/paas-cli/internal/adapters/kubeconfig"
 	"github.com/TraumTech/paas-cli/internal/entities"
 	"github.com/TraumTech/paas-cli/internal/usecases"
@@ -40,9 +39,12 @@ import (
 const (
 	// fieldManager — от чьего имени применяются объекты; виден в managedFields.
 	fieldManager = "paas-cli"
+	// Учётная запись платформы в кластере: её заводит оператор манифестом
+	// кластера (stapel-infra).
+	accountNamespace = "kube-system"
+	accountName      = "paas-platform"
 	// rolePrefix — роль и привязка под оператор именуются по типу СУБД:
-	// paas-platform-postgres. Отдельно от роли подключения (paas-platform):
-	// ту переписывает clusters connect, и право под оператор она бы стёрла.
+	// paas-platform-postgres, отдельно от основной роли платформы.
 	rolePrefix = "paas-platform-"
 
 	crdKind = "CustomResourceDefinition"
@@ -63,7 +65,7 @@ func New() *Installer { return &Installer{} }
 var _ usecases.OperatorInstaller = (*Installer)(nil)
 
 func (i *Installer) AccountName() string {
-	return fmt.Sprintf("%s/%s", clusterprovisionerk8s.Namespace, clusterprovisionerk8s.ServiceAccountName)
+	return fmt.Sprintf("%s/%s", accountNamespace, accountName)
 }
 
 func (i *Installer) Target(kubeconfigPath, contextName string) (*usecases.ClusterTarget, error) {
@@ -344,8 +346,8 @@ func (c *clients) grant(ctx context.Context, op *entities.DatabaseOperator) ([]e
 		RoleRef:    rbacv1.RoleRef{APIGroup: rbacv1.GroupName, Kind: "ClusterRole", Name: name},
 		Subjects: []rbacv1.Subject{{
 			Kind:      rbacv1.ServiceAccountKind,
-			Name:      clusterprovisionerk8s.ServiceAccountName,
-			Namespace: clusterprovisionerk8s.Namespace,
+			Name:      accountName,
+			Namespace: accountNamespace,
 		}},
 	}
 	bindingChange := entities.ObjectChange{ManifestObject: entities.ManifestObject{Kind: "ClusterRoleBinding", Name: name}, Change: entities.ChangeCreated}

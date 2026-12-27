@@ -33,7 +33,7 @@ func newInstallFixture(t *testing.T) *installFixture {
 var (
 	cnpg = &entities.DatabaseOperator{Engine: "postgres", Name: "CloudNativePG", Version: "1.30.0", Manifest: "kind: Namespace\n",
 		Rules: []entities.AccessRule{{APIGroups: []string{"postgresql.cnpg.io"}, Resources: []string{"clusters"}, Verbs: []string{"create"}}}}
-	connected = []entities.ConnectedCluster{{Name: "yc-dev", Endpoint: "https://c/"}}
+	connected = []entities.PlatformCluster{{Name: "eu"}}
 	objects   = []entities.ManifestObject{{Kind: "Namespace", Name: "cnpg-system"}}
 )
 
@@ -62,10 +62,10 @@ func TestInstallOperator(t *testing.T) {
 	})
 
 	require.NoError(t, err)
-	assert.Equal(t, "yc-dev", result.ClusterName)
+	assert.Equal(t, "eu", result.ClusterName)
 	assert.Equal(t, *report, result.Report)
 	// План — из того, что отдала платформа и что нашлось в манифесте.
-	assert.Equal(t, "yc-dev", shown.ClusterName)
+	assert.Equal(t, "eu", shown.ClusterName)
 	assert.Equal(t, cnpg.Rules, shown.Operator.Rules)
 	assert.Equal(t, objects, shown.Objects)
 }
@@ -86,22 +86,20 @@ func TestInstallOperatorRefused(t *testing.T) {
 	assert.ErrorIs(t, err, entities.ErrCancelled)
 }
 
-// Оператор ставится только в подключённый кластер: право достаётся учётной
-// записи, которую заводит подключение, — без него ставить не для кого.
-func TestInstallOperatorRequiresConnectedCluster(t *testing.T) {
+// Кластеров несколько, а имя не названо — команда не угадывает, куда ставить.
+func TestInstallOperatorRequiresClusterNameAmongSeveral(t *testing.T) {
 	f := newInstallFixture(t)
 	ctx := context.Background()
 	f.operators.EXPECT().Operator(ctx, "postgres").Return(cnpg, nil)
-	f.installer.EXPECT().Target("", "").Return(&ClusterTarget{Endpoint: "https://other"}, nil)
-	f.clusters.EXPECT().ListClusters(ctx).Return(connected, nil)
+	f.installer.EXPECT().Target("", "").Return(&ClusterTarget{Endpoint: "https://c"}, nil)
+	f.clusters.EXPECT().ListClusters(ctx).Return([]entities.PlatformCluster{{Name: "eu"}, {Name: "us"}}, nil)
 
 	_, err := f.uc.Execute(ctx, InstallOperatorInput{Engine: "postgres"}, agreeInstall)
 
-	assert.ErrorIs(t, err, entities.ErrClusterNotConnected)
+	assert.ErrorIs(t, err, entities.ErrClusterNameRequired)
 }
 
-// DB-10: кластер назван явно — адрес из kubeconfig с адресом подключения не
-// сверяется, потому что путь владельца в кластер и путь платформы разные.
+// Кластер назван явно — выбирается по имени на платформе.
 func TestInstallOperatorUsesNamedCluster(t *testing.T) {
 	f := newInstallFixture(t)
 	ctx := context.Background()
@@ -115,20 +113,20 @@ func TestInstallOperatorUsesNamedCluster(t *testing.T) {
 	f.installer.EXPECT().Install(ctx, "", "", cnpg).Return(report, nil)
 
 	var shown InstallOperatorPlan
-	result, err := f.uc.Execute(ctx, InstallOperatorInput{Engine: "s3", Cluster: "yc-dev"}, func(plan InstallOperatorPlan) (bool, error) {
+	result, err := f.uc.Execute(ctx, InstallOperatorInput{Engine: "s3", Cluster: "eu"}, func(plan InstallOperatorPlan) (bool, error) {
 		shown = plan
 		return true, nil
 	})
 
 	require.NoError(t, err)
-	assert.Equal(t, "yc-dev", result.ClusterName)
+	assert.Equal(t, "eu", result.ClusterName)
 	// Предпросмотр называет и имя на платформе, и адрес, куда ставим: расхождение
 	// видно до подтверждения.
-	assert.Equal(t, "yc-dev", shown.ClusterName)
+	assert.Equal(t, "eu", shown.ClusterName)
 	assert.Equal(t, "https://127.0.0.1:54321", shown.Endpoint)
 }
 
-// Названного кластера нет среди подключённых — отказ называет искомое имя, в
+// Названного кластера на платформе нет — отказ называет искомое имя, в
 // кластер ничего не применяется.
 func TestInstallOperatorNamedClusterNotConnected(t *testing.T) {
 	f := newInstallFixture(t)
@@ -139,7 +137,7 @@ func TestInstallOperatorNamedClusterNotConnected(t *testing.T) {
 
 	_, err := f.uc.Execute(ctx, InstallOperatorInput{Engine: "postgres", Cluster: "paas-local"}, agreeInstall)
 
-	assert.ErrorIs(t, err, entities.ErrNamedClusterNotConnected)
+	assert.ErrorIs(t, err, entities.ErrUnknownCluster)
 	assert.Contains(t, err.Error(), "paas-local")
 }
 

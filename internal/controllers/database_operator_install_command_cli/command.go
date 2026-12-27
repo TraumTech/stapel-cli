@@ -26,7 +26,7 @@ func New(install OperatorInstaller) *Command {
 func (c *Command) CLICommand() *cli.Command {
 	return &cli.Command{
 		Name:  "install",
-		Usage: "install a database or object storage operator into a connected cluster using your access",
+		Usage: "install a database or object storage operator into a platform cluster using your access",
 		Description: "Applies the operator manifest received from the platform and grants the platform\n" +
 			"service account permission to create resources of this type. Your personal access\n" +
 			"is not passed to the platform. Running again updates the operator to the current version.",
@@ -38,7 +38,7 @@ func (c *Command) CLICommand() *cli.Command {
 			},
 			&cli.StringFlag{
 				Name:  "cluster",
-				Usage: "name of the connected cluster; by default determined from the kubeconfig address",
+				Usage: "cluster name on the platform; may be omitted when the platform has a single cluster",
 			},
 			&cli.StringFlag{
 				Name:  "context",

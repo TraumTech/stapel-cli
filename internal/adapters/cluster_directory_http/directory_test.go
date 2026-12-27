@@ -16,8 +16,8 @@ func TestListClustersReadsSecondAPIVersion(t *testing.T) {
 		require.Equal(t, "/v2/organizations/current/clusters", r.URL.Path)
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = w.Write([]byte(`{"clusters":[
-			{"id":"c1","name":"eu","endpoint":"https://a","last_contact_at":"2026-12-22T02:33:25Z","topology":"CLUSTER_TOPOLOGY_REGIONAL"},
-			{"id":"c2","name":"silent","endpoint":"https://b","last_contact_at":"","topology":"CLUSTER_TOPOLOGY_ZONAL"}]}`))
+			{"id":"c1","name":"eu","last_contact_at":"2026-12-22T02:33:25Z","topology":"CLUSTER_TOPOLOGY_REGIONAL"},
+			{"id":"c2","name":"silent","last_contact_at":"","topology":"CLUSTER_TOPOLOGY_ZONAL"}]}`))
 	}))
 	defer server.Close()
 
@@ -27,8 +27,8 @@ func TestListClustersReadsSecondAPIVersion(t *testing.T) {
 	clusters, err := directory.ListClusters(context.Background())
 
 	require.NoError(t, err)
-	require.Equal(t, []entities.ConnectedCluster{
-		{ID: "c1", Name: "eu", Endpoint: "https://a", Connected: true, Topology: entities.ClusterTopologyRegional},
-		{ID: "c2", Name: "silent", Endpoint: "https://b", Connected: false, Topology: entities.ClusterTopologyZonal},
+	require.Equal(t, []entities.PlatformCluster{
+		{ID: "c1", Name: "eu", Connected: true},
+		{ID: "c2", Name: "silent", Connected: false},
 	}, clusters)
 }

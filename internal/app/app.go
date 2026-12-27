@@ -14,10 +14,7 @@ import (
 	browserauthorizerlocal "github.com/TraumTech/paas-cli/internal/adapters/browser_authorizer_local"
 	candidatereaderfile "github.com/TraumTech/paas-cli/internal/adapters/candidate_reader_file"
 	citokengithub "github.com/TraumTech/paas-cli/internal/adapters/ci_token_github"
-	clusteraccesshttp "github.com/TraumTech/paas-cli/internal/adapters/cluster_access_http"
 	clusterdirectoryhttp "github.com/TraumTech/paas-cli/internal/adapters/cluster_directory_http"
-	clusterprovisionerk8s "github.com/TraumTech/paas-cli/internal/adapters/cluster_provisioner_k8s"
-	clusterregistrarhttp "github.com/TraumTech/paas-cli/internal/adapters/cluster_registrar_http"
 	databaseoperatorhttp "github.com/TraumTech/paas-cli/internal/adapters/database_operator_http"
 	dependencyregistrarhttp "github.com/TraumTech/paas-cli/internal/adapters/dependency_registrar_http"
 	dockerloginexec "github.com/TraumTech/paas-cli/internal/adapters/docker_login_exec"
@@ -48,7 +45,6 @@ import (
 	authwhoamicommandcli "github.com/TraumTech/paas-cli/internal/controllers/auth_whoami_command_cli"
 	buildpublishcommandcli "github.com/TraumTech/paas-cli/internal/controllers/build_publish_command_cli"
 	checkcommandcli "github.com/TraumTech/paas-cli/internal/controllers/check_command_cli"
-	clusterconnectcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_connect_command_cli"
 	clusterlogsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_logs_install_command_cli"
 	clustermetricsinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/cluster_metrics_install_command_cli"
 	databaseoperatorinstallcommandcli "github.com/TraumTech/paas-cli/internal/controllers/database_operator_install_command_cli"
@@ -208,22 +204,10 @@ func Run(ctx context.Context, args []string) error {
 	}
 	registerDependency := dependencyregistercommandcli.New(usecases.NewRegisterDependency(manifests, resolver, candidates, registrar))
 
-	clusterAccess, err := clusteraccesshttp.New(baseURL, client)
-	if err != nil {
-		return err
-	}
-	clusterRegistrar, err := clusterregistrarhttp.New(baseURL, client)
-	if err != nil {
-		return err
-	}
 	clusterDirectory, err := clusterdirectoryhttp.New(baseURL, client)
 	if err != nil {
 		return err
 	}
-	connectCluster := clusterconnectcommandcli.New(
-		usecases.NewConnectCluster(clusterAccess, clusterprovisionerk8s.New(), clusterRegistrar, clusterDirectory),
-	)
-
 	installLogCollector := clusterlogsinstallcommandcli.New(
 		usecases.NewInstallLogCollector(logcollectorinstallerk8s.New()),
 	)
@@ -300,9 +284,8 @@ func Run(ctx context.Context, args []string) error {
 			},
 			{
 				Name:  "clusters",
-				Usage: "connect Kubernetes clusters of the organization",
+				Usage: "platform clusters: log and metrics collectors",
 				Commands: []*cli.Command{
-					connectCluster.CLICommand(),
 					{
 						Name:     "logs",
 						Usage:    "service output of a cluster on the platform",
@@ -321,7 +304,7 @@ func Run(ctx context.Context, args []string) error {
 				Commands: []*cli.Command{
 					{
 						Name:     "operators",
-						Usage:    "database operators in connected clusters",
+						Usage:    "database operators in platform clusters",
 						Commands: []*cli.Command{installOperator.CLICommand()},
 					},
 				},
