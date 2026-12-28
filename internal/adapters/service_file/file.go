@@ -16,8 +16,10 @@ type File struct {
 	Databases []Database `toml:"databases"`
 	// Buckets — потребности в бакетах (OBJ-06): [[buckets]].
 	Buckets []Bucket `toml:"buckets"`
-	// Env — секции [env.default] и [env.<окружение>] (DEP-14/15).
-	Env map[string]Environment `toml:"env" key:"environment"`
+	// Variables — переменные, объявленные в манифесте: [variables].
+	Variables map[string]string `toml:"variables"`
+	// Replicas — число реплик, объявленное в манифесте; 0 — не задано.
+	Replicas int `toml:"replicas"`
 }
 
 type Service struct {
@@ -39,25 +41,8 @@ type Dependency struct {
 	Attributes []string `toml:"attributes"`
 }
 
-// Environment — одна секция [env.*].
-type Environment struct {
-	Variables map[string]string `toml:"variables"`
-	// Replicas 0 — секция числа реплик не задаёт.
-	Replicas int `toml:"replicas"`
-	// Databases — [env.<окружение>.databases.<имя>]: окружение переопределяет
-	// только СУБД для объявленной базы.
-	Databases map[string]DatabaseOverride `toml:"databases"`
-	// Buckets — [env.<окружение>.buckets.<имя>]: хранилище и/или размер.
-	Buckets map[string]BucketOverride `toml:"buckets"`
-}
-
 type Bucket struct {
 	Name   string `toml:"name"`
-	Server string `toml:"server"`
-	Size   string `toml:"size"`
-}
-
-type BucketOverride struct {
 	Server string `toml:"server"`
 	Size   string `toml:"size"`
 }
@@ -70,10 +55,6 @@ type Database struct {
 	Server string `toml:"server"`
 	// variable — переменная с доступом; пусто — умолчание платформы из имени.
 	Variable string `toml:"variable"`
-}
-
-type DatabaseOverride struct {
-	Server string `toml:"server"`
 }
 
 type Process struct {

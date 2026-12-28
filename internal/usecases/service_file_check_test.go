@@ -61,8 +61,7 @@ var checkedManifest = &entities.Manifest{Service: &entities.ManifestService{Name
 func TestCheckServiceFile_NotSignedInSkipsPlatform(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes:    []entities.ProcessForm{{Name: "svc", Zone: "nowhere"}},
-		Environments: map[string]entities.EnvironmentValues{"staging": {}},
+		Processes: []entities.ProcessForm{{Name: "svc", Zone: "nowhere"}},
 	})
 
 	result, err := f.run(false)
@@ -77,12 +76,11 @@ func TestCheckServiceFile_NotSignedInSkipsPlatform(t *testing.T) {
 func TestCheckServiceFile_AllReferencesExist(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes:    []entities.ProcessForm{{Name: "svc", Zone: "main"}},
-		Databases:    []entities.DatabaseForm{{Name: "main", Server: "pg"}},
-		Environments: map[string]entities.EnvironmentValues{"default": {}, "prod": {}},
+		Processes: []entities.ProcessForm{{Name: "svc", Zone: "main"}},
+		Databases: []entities.DatabaseForm{{Name: "main", Server: "pg"}},
 	})
 	f.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"svc"}).Return(map[string]string{"svc": "id"}, nil)
-	f.inventory.inventory = entities.Inventory{Environments: []string{"prod"}, Zones: []string{"main"}, Servers: []string{"pg"}}
+	f.inventory.inventory = entities.Inventory{Zones: []string{"main"}, Servers: []string{"pg"}}
 
 	result, err := f.run(true)
 
@@ -101,12 +99,9 @@ func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 		}},
 		Databases: []entities.DatabaseForm{{Name: "main", Server: "pg"}},
 		Buckets:   []entities.BucketForm{{Name: "files", Server: "s3"}},
-		Environments: map[string]entities.EnvironmentValues{
-			"staging": {Databases: map[string]entities.DatabaseOverride{"main": {Server: "pg-staging"}}},
-		},
 	})
 	f.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"svc"}).Return(map[string]string{}, nil)
-	f.inventory.inventory = entities.Inventory{Environments: []string{"prod"}, Zones: []string{"main"}, Servers: []string{"pg"}}
+	f.inventory.inventory = entities.Inventory{Zones: []string{"main"}, Servers: []string{"pg"}}
 
 	result, err := f.run(true)
 
@@ -117,10 +112,8 @@ func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 	}
 	assert.Equal(t, []string{
 		"service svc (name in [service]) — not found in the organization; services are created at https://stapel.sh",
-		"environment staging (section [env.staging]) — not found in the organization; environments are created at https://stapel.sh/clusters",
 		`domain zone inner (zone of port entry "admin" of process "svc") — not found in the organization; zones are created at https://stapel.sh/domains`,
 		`database server or storage s3 (server of bucket "files") — not found in the organization; database servers and storages are connected at https://stapel.sh/databases`,
-		"database server or storage pg-staging (server in [env.staging.databases.main]) — not found in the organization; database servers and storages are connected at https://stapel.sh/databases",
 	}, lines)
 }
 

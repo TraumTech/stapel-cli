@@ -28,16 +28,13 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 	return &Source{client: client}, nil
 }
 
-func (s *Source) PublishVersion(ctx context.Context, serviceID, environment, commitRevision, branch, image string, form *entities.VersionForm) (*entities.Version, error) {
+func (s *Source) PublishVersion(ctx context.Context, serviceID, commitRevision, branch, image string, form *entities.VersionForm) (*entities.Version, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
 		return nil, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 
 	body := platformapi.PublishVersionJSONRequestBody{CommitRevision: commitRevision}
-	if environment != "" {
-		body.Environment = &environment
-	}
 	if branch != "" {
 		body.Branch = &branch
 	}
@@ -74,8 +71,6 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 		return nil
 	}
 	out := &platformapi.VersionFormBody{Processes: make([]platformapi.ProcessFormBody, 0, len(form.Processes))}
-	// Значения уже разрешены под окружение версии (DEP-14/15): платформа
-	// получает готовый набор, а не правило слияния.
 	if len(form.Variables) > 0 {
 		variables := make([]platformapi.FormVariableBody, 0, len(form.Variables))
 		for _, v := range form.Variables {
@@ -87,6 +82,8 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 		replicas := int64(form.Replicas)
 		out.Replicas = &replicas
 	}
+	out.Databases = databasesToAPI(form.Databases)
+	out.Buckets = bucketsToAPI(form.Buckets)
 	for _, p := range form.Processes {
 		body := platformapi.ProcessFormBody{Name: p.Name}
 		if p.Listen != 0 {
@@ -133,7 +130,6 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 func mapVersion(v *platformapi.VersionResponse) *entities.Version {
 	return &entities.Version{
 		ID:             v.Id.String(),
-		Environment:    string(v.Environment),
 		Number:         int(v.Number),
 		CommitRevision: v.CommitRevision,
 		Branch:         derefString(v.Branch),
@@ -149,8 +145,8 @@ func derefString(v *string) string {
 	return *v
 }
 
-// PublishBuild фиксирует сборку ветки (DEP-18): окружения в запросе нет, форма
-// едет со всеми секциями — сливает их выкатка.
+// PublishBuild фиксирует сборку ветки (DEP-18): форма едет объявленными
+// значениями как есть.
 func (s *Source) PublishBuild(ctx context.Context, serviceID string, in entities.BuildRequest) (*entities.Build, error) {
 	id, err := uuid.Parse(serviceID)
 	if err != nil {
@@ -201,8 +197,8 @@ func (s *Source) PublishBuild(ctx context.Context, serviceID string, in entities
 	}, nil
 }
 
-// buildFormToAPI переносит объявление формы как есть: секции окружений едут
-// неразрешёнными, потому что окружение выбирает выкатка.
+// buildFormToAPI переносит объявление формы как есть — с верхнеуровневыми
+// переменными, репликами, базами и бакетами.
 func buildFormToAPI(form *entities.FormDeclaration) *platformapi.BuildFormBody {
 	if form == nil {
 		return nil
@@ -249,103 +245,60 @@ func buildFormToAPI(form *entities.FormDeclaration) *platformapi.BuildFormBody {
 	}
 
 	// Базы (DB-03) — в порядке объявления: он и так детерминирован файлом.
-	if len(form.Databases) > 0 {
-		databases := make([]platformapi.DatabaseFormBody, 0, len(form.Databases))
-		for _, d := range form.Databases {
-			database := platformapi.DatabaseFormBody{
-				Name:   d.Name,
-				Engine: platformapi.DatabaseFormBodyEngine(d.Engine),
-				Server: d.Server,
-			}
-			if d.Variable != "" {
-				variable := d.Variable
-				database.Variable = &variable
-			}
-			databases = append(databases, database)
-		}
-		out.Databases = &databases
-	}
+	out.Databases = databasesToAPI(form.Databases)
 	// Бакеты (OBJ-06) — тоже в порядке объявления.
-	if len(form.Buckets) > 0 {
-		buckets := make([]platformapi.BucketFormBody, 0, len(form.Buckets))
-		for _, b := range form.Buckets {
-			buckets = append(buckets, platformapi.BucketFormBody{Name: b.Name, Server: b.Server, Size: b.Size})
-		}
-		out.Buckets = &buckets
-	}
+	out.Buckets = bucketsToAPI(form.Buckets)
 
-	// Порядок секций детерминирован: одна и та же ревизия не должна публиковать
-	// форму по-разному от запуска к запуску.
-	names := make([]string, 0, len(form.Environments))
-	for name := range form.Environments {
-		names = append(names, name)
+	// Порядок переменных детерминирован: одна и та же ревизия не должна
+	// публиковать форму по-разному от запуска к запуску.
+	if len(form.Variables) > 0 {
+		variables := make([]platformapi.FormVariableBody, 0, len(form.Variables))
+		for _, name := range sortedKeys(form.Variables) {
+			variables = append(variables, platformapi.FormVariableBody{Name: name, Value: form.Variables[name]})
+		}
+		out.Variables = &variables
 	}
-	sort.Strings(names)
-	environments := make([]platformapi.FormEnvironmentBody, 0, len(names))
-	for _, name := range names {
-		values := form.Environments[name]
-		section := platformapi.FormEnvironmentBody{Name: name}
-		if values.Replicas != 0 {
-			replicas := int64(values.Replicas)
-			section.Replicas = &replicas
-		}
-		variables := make([]platformapi.FormVariableBody, 0, len(values.Variables))
-		for _, varName := range sortedKeys(values.Variables) {
-			variables = append(variables, platformapi.FormVariableBody{Name: varName, Value: values.Variables[varName]})
-		}
-		if len(variables) > 0 {
-			section.Variables = &variables
-		}
-		if len(values.Databases) > 0 {
-			overrides := make([]platformapi.DatabaseOverrideBody, 0, len(values.Databases))
-			for _, database := range sortedOverrideKeys(values.Databases) {
-				overrides = append(overrides, platformapi.DatabaseOverrideBody{Name: database, Server: values.Databases[database].Server})
-			}
-			section.Databases = &overrides
-		}
-		if len(values.Buckets) > 0 {
-			overrides := make([]platformapi.BucketOverrideBody, 0, len(values.Buckets))
-			for _, bucket := range sortedBucketOverrideKeys(values.Buckets) {
-				override := platformapi.BucketOverrideBody{Name: bucket}
-				if server := values.Buckets[bucket].Server; server != "" {
-					override.Server = &server
-				}
-				if size := values.Buckets[bucket].Size; size != "" {
-					override.Size = &size
-				}
-				overrides = append(overrides, override)
-			}
-			section.Buckets = &overrides
-		}
-		environments = append(environments, section)
-	}
-	if len(environments) > 0 {
-		out.Environments = &environments
+	if form.Replicas != 0 {
+		replicas := int64(form.Replicas)
+		out.Replicas = &replicas
 	}
 	return out
+}
+
+func databasesToAPI(in []entities.DatabaseForm) *[]platformapi.DatabaseFormBody {
+	if len(in) == 0 {
+		return nil
+	}
+	databases := make([]platformapi.DatabaseFormBody, 0, len(in))
+	for _, d := range in {
+		database := platformapi.DatabaseFormBody{
+			Name:   d.Name,
+			Engine: platformapi.DatabaseFormBodyEngine(d.Engine),
+			Server: d.Server,
+		}
+		if d.Variable != "" {
+			variable := d.Variable
+			database.Variable = &variable
+		}
+		databases = append(databases, database)
+	}
+	return &databases
+}
+
+func bucketsToAPI(in []entities.BucketForm) *[]platformapi.BucketFormBody {
+	if len(in) == 0 {
+		return nil
+	}
+	buckets := make([]platformapi.BucketFormBody, 0, len(in))
+	for _, b := range in {
+		buckets = append(buckets, platformapi.BucketFormBody{Name: b.Name, Server: b.Server, Size: b.Size})
+	}
+	return &buckets
 }
 
 func sortedKeys(values map[string]string) []string {
 	names := make([]string, 0, len(values))
 	for name := range values {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	return names
-}
-
-func sortedBucketOverrideKeys(overrides map[string]entities.BucketOverride) []string {
-	names := make([]string, 0, len(overrides))
-	for name := range overrides {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	return names
-}
-
-func sortedOverrideKeys(overrides map[string]entities.DatabaseOverride) []string {
-	names := make([]string, 0, len(overrides))
-	for name := range overrides {
 		names = append(names, name)
 	}
 	sort.Strings(names)

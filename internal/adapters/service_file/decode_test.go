@@ -18,26 +18,36 @@ func unknownKeys(t *testing.T, source string) []UnknownKey {
 
 // TRA-554/AC-1, AC-2: незнакомый ключ — ошибка с ключом, строкой и подсказкой.
 func TestDecodeUnknownKeyNamesLineAndSuggestion(t *testing.T) {
-	source := "[[processes]]\nname = \"server\"\n\n[env.prod]\nreplica = 2\n"
+	source := "replica = 2\n\n[[processes]]\nname = \"server\"\n"
 
 	_, err := Decode("stapel.toml", []byte(source))
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "line 5: env.prod.replica — did you mean replicas")
+	assert.Contains(t, err.Error(), "line 1: replica — did you mean replicas")
 	assert.Equal(t, []UnknownKey{
-		{Line: 5, Key: "env.prod.replica", Hint: "did you mean replicas"},
+		{Line: 1, Key: "replica", Hint: "did you mean replicas"},
 	}, unknownKeys(t, source))
 }
 
 // TRA-554/AC-3: незнакомая секция названа один раз, со своей строкой.
 func TestDecodeUnknownSection(t *testing.T) {
-	source := "[env.prod.variable]\nA = \"1\"\nB = \"2\"\n"
+	source := "[[variable]]\nA = \"1\"\nB = \"2\"\n"
 
 	_, err := Decode("stapel.toml", []byte(source))
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "line 1: section [env.prod.variable] — did you mean variables")
+	assert.Contains(t, err.Error(), "line 1: section [variable] — did you mean variables")
 	assert.Len(t, unknownKeys(t, source), 1)
+}
+
+// Секции окружений удалены из формата: файл с [env.*] отклоняется как незнакомый.
+func TestDecodeRejectsEnvironmentSection(t *testing.T) {
+	source := "[[processes]]\nname = \"server\"\n\n[env.prod]\nreplicas = 2\n"
+
+	_, err := Decode("stapel.toml", []byte(source))
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "section [env.prod]")
 }
 
 // TRA-554/AC-4: перечислены все незнакомые ключи, по порядку строк.
@@ -59,16 +69,21 @@ enabled = true
 	assert.Equal(t, []UnknownKey{
 		{Line: 1, Key: "servise", Hint: "did you mean service"},
 		{Line: 4, Key: "processes.lisen", Hint: "did you mean listen"},
-		{Line: 5, Key: "processes.replicas", Hint: "key replicas is set in [env.<environment>]"},
+		{Line: 5, Key: "processes.replicas", Hint: "key replicas is set in the file root"},
 		{Line: 6, Key: "processes.bogus", Hint: "allowed keys here: name, listen, command, cpu, memory, zone, prefix, ports, streaming, routes, access, cors, aliases"},
 		{Line: 9, Key: "processes.routes.prot", Hint: "did you mean port"},
-		{Line: 11, Key: "metrics", Section: true, Hint: "allowed keys here: service, protocols, destination, dependencies, processes, databases, buckets, env"},
+		{Line: 11, Key: "metrics", Section: true, Hint: "allowed keys here: service, protocols, destination, dependencies, processes, databases, buckets, variables, replicas"},
 	}, keys)
 }
 
-// Свободные имена — переменные, порты, имена окружений и баз — не ключи формата.
+// Свободные имена — переменные, порты, имена баз — не ключи формата.
 func TestDecodeAcceptsFreeNames(t *testing.T) {
 	file, err := Decode("stapel.toml", []byte(`
+replicas = 2
+
+[variables]
+ANY_NAME = "v"
+
 [service]
 name = "svc"
 
@@ -78,25 +93,20 @@ listen = 8080
 
 [processes.ports]
 anything = 9000
-
-[env.staging-2.variables]
-ANY_NAME = "v"
-
-[env.staging-2.databases.whatever]
-server = "main"
 `))
 
 	require.NoError(t, err)
 	assert.Equal(t, "svc", file.Service.Name)
+	assert.Equal(t, 2, file.Replicas)
+	assert.Equal(t, map[string]string{"ANY_NAME": "v"}, file.Variables)
 	assert.Equal(t, map[string]int{"anything": 9000}, file.Processes[0].Ports)
-	assert.Equal(t, "v", file.Env["staging-2"].Variables["ANY_NAME"])
 }
 
 func TestDecodeWrongValueType(t *testing.T) {
 	for source, want := range map[string]string{
 		"[[processes]]\nlisten = \"8080\"\n":   "stapel.toml: line 2: processes.listen — expected an integer",
 		"[[processes]]\ncommand = \"./app\"\n": "stapel.toml: line 2: processes.command — expected a list of strings",
-		"[env.prod.variables]\nA = 1\n":        "stapel.toml: line 2: env.prod.variables.A — expected a quoted string",
+		"[variables]\nA = 1\n":                 "stapel.toml: line 2: variables.A — expected a quoted string",
 		"processes = 1\n":                      "stapel.toml: line 1: processes — expected a list of sections [[...]]",
 	} {
 		_, err := Decode("stapel.toml", []byte(source))

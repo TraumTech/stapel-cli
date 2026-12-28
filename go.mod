@@ -8,7 +8,7 @@ require (
 	github.com/TraumTech/stapel-go/observability/otel v0.4.0
 	github.com/TraumTech/stapel-go/observability/zerolog v0.4.0
 	github.com/google/uuid v1.6.0
-	github.com/oapi-codegen/runtime v1.4.1
+	github.com/oapi-codegen/runtime v1.10.1
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v3 v3.10.0

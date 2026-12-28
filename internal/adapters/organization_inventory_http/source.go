@@ -1,6 +1,6 @@
 // Package organizationinventoryhttp — выходной адаптер: что заведено в
-// организации (окружения, доменные зоны, СУБД и хранилища) для сверки файла
-// сервиса (TRA-556). Только чтение.
+// организации (доменные зоны, СУБД и хранилища) для сверки файла сервиса
+// (TRA-556). Только чтение.
 package organizationinventoryhttp
 
 import (
@@ -27,17 +27,6 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 
 func (s *Source) Inventory(ctx context.Context) (*entities.Inventory, error) {
 	inventory := &entities.Inventory{}
-
-	environments, err := s.v2.ListEnvironmentsWithResponse(ctx)
-	if err != nil {
-		return nil, platformhttp.RequestError(err)
-	}
-	if environments.StatusCode() != http.StatusOK || environments.JSON200 == nil {
-		return nil, platformhttp.StatusError(environments.StatusCode(), environments.Status(), environments.Body)
-	}
-	for _, e := range platformapiv2.Value(environments.JSON200.Environments) {
-		inventory.Environments = append(inventory.Environments, platformapiv2.Value(e.Name))
-	}
 
 	zones, err := s.v2.ListDomainZonesWithResponse(ctx)
 	if err != nil {

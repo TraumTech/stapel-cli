@@ -158,7 +158,7 @@
     "/v2/organizations/current/clusters": {
       "get": {
         "operationId": "list-clusters",
-        "summary": "Platform clusters and the environment the organization placed in each",
+        "summary": "Platform clusters",
         "tags": [
           "clusters"
         ],
@@ -203,40 +203,6 @@
                 }
               }
             }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/database-servers/{id}/environment": {
-      "delete": {
-        "operationId": "unassign-database-server-environment",
-        "summary": "Unassign a database server from an environment",
-        "tags": [
-          "databases"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
           },
           "default": {
             "description": "Error",
@@ -363,24 +329,16 @@
         }
       }
     },
-    "/v2/organizations/current/domain-zones/{slug}/hosts/{environment}": {
+    "/v2/organizations/current/domain-zones/{slug}/host": {
       "put": {
         "operationId": "set-domain-zone-host",
-        "summary": "Set the base host of a zone in an environment",
+        "summary": "Set the base host of a zone",
         "tags": [
           "domain-zones"
         ],
         "parameters": [
           {
             "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
             "in": "path",
             "required": true,
             "schema": {
@@ -428,7 +386,7 @@
       },
       "delete": {
         "operationId": "delete-domain-zone-host",
-        "summary": "Remove the base host of a zone in an environment",
+        "summary": "Remove the base host of a zone",
         "tags": [
           "domain-zones"
         ],
@@ -440,569 +398,11 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
           "204": {
             "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments": {
-      "get": {
-        "operationId": "list-environments",
-        "summary": "Organization environments",
-        "tags": [
-          "environments"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ListEnvironmentsResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "operationId": "create-environment",
-        "summary": "Create an organization environment",
-        "tags": [
-          "environments"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "production": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.CreateEnvironmentResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}": {
-      "delete": {
-        "operationId": "delete-environment",
-        "summary": "Delete an empty organization environment",
-        "tags": [
-          "environments"
-        ],
-        "parameters": [
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}/cluster": {
-      "put": {
-        "operationId": "assign-environment-cluster",
-        "summary": "Place an environment in a cluster",
-        "tags": [
-          "clusters"
-        ],
-        "parameters": [
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "cluster_id": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.AssignEnvironmentResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "operationId": "unassign-environment-cluster",
-        "summary": "Remove an environment from its cluster",
-        "tags": [
-          "clusters"
-        ],
-        "parameters": [
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}/services/{service_id}/config": {
-      "get": {
-        "operationId": "get-service-config",
-        "summary": "Environment values for a service",
-        "tags": [
-          "service-config"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.GetServiceConfigResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas": {
-      "put": {
-        "operationId": "set-service-replicas",
-        "summary": "Set the number of service replicas in an environment",
-        "tags": [
-          "service-config"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "replicas": {
-                    "type": "integer",
-                    "format": "int32"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetServiceReplicasResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name}": {
-      "put": {
-        "operationId": "put-service-secret",
-        "summary": "Save a service secret value; it is never returned",
-        "tags": [
-          "service-config"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "value": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.PutServiceSecretResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "operationId": "delete-service-secret",
-        "summary": "Remove a service secret value",
-        "tags": [
-          "service-config"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}/services/{service_id}/config/variables": {
-      "put": {
-        "operationId": "set-service-variables",
-        "summary": "Replace the whole set of service environment variables",
-        "tags": [
-          "service-config"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "variables": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceVariable"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetServiceVariablesResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/environments/{environment}/services/{service_id}/databases": {
-      "get": {
-        "operationId": "list-service-databases",
-        "summary": "Databases of a service in an environment",
-        "tags": [
-          "databases"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_databases.v1.ListDatabasesResponse"
-                }
-              }
-            }
           },
           "default": {
             "description": "Error",
@@ -1360,26 +760,16 @@
             }
           }
         }
-      }
-    },
-    "/v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment}": {
+      },
       "put": {
         "operationId": "set-auto-deploy-rule",
-        "summary": "Deploy builds of a branch to an environment automatically",
+        "summary": "Deploy builds of a branch automatically",
         "tags": [
           "auto-deploy"
         ],
         "parameters": [
           {
             "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
             "in": "path",
             "required": true,
             "schema": {
@@ -1434,14 +824,6 @@
         "parameters": [
           {
             "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
             "in": "path",
             "required": true,
             "schema": {
@@ -1505,6 +887,308 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/traumtech.paas_services.v1.ListBuildsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/config": {
+      "get": {
+        "operationId": "get-service-config",
+        "summary": "Values for a service",
+        "tags": [
+          "service-config"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.GetServiceConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/config/replicas": {
+      "put": {
+        "operationId": "set-service-replicas",
+        "summary": "Set the number of service replicas",
+        "tags": [
+          "service-config"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "replicas": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetServiceReplicasResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/config/secrets/{name}": {
+      "put": {
+        "operationId": "put-service-secret",
+        "summary": "Save a service secret value; it is never returned",
+        "tags": [
+          "service-config"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.PutServiceSecretResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete-service-secret",
+        "summary": "Remove a service secret value",
+        "tags": [
+          "service-config"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/config/variables": {
+      "put": {
+        "operationId": "set-service-variables",
+        "summary": "Replace the whole set of service variables",
+        "tags": [
+          "service-config"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "variables": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceVariable"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetServiceVariablesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/current/services/{service_id}/databases": {
+      "get": {
+        "operationId": "list-service-databases",
+        "summary": "Databases of a service",
+        "tags": [
+          "databases"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_databases.v1.ListDatabasesResponse"
                 }
               }
             }
@@ -1818,9 +1502,6 @@
                   "commit_revision": {
                     "type": "string"
                   },
-                  "environment_name": {
-                    "type": "string"
-                  },
                   "form": {
                     "$ref": "#/components/schemas/traumtech.paas_services.v1.VersionForm"
                   },
@@ -1874,13 +1555,6 @@
           },
           {
             "name": "cursor",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1990,18 +1664,6 @@
           "db_name": {
             "type": "string"
           },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
-            "type": "string"
-          },
           "id": {
             "type": "string"
           },
@@ -2070,18 +1732,6 @@
               "ENGINE_POSTGRES",
               "ENGINE_S3"
             ]
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
-            "type": "string"
           },
           "host": {
             "type": "string"
@@ -2330,9 +1980,6 @@
           "branch": {
             "type": "string"
           },
-          "environment": {
-            "type": "string"
-          },
           "last_outcome": {
             "$ref": "#/components/schemas/traumtech.paas_services.v1.AutoDeployOutcome"
           },
@@ -2354,20 +2001,6 @@
             "type": "string"
           },
           "variable_prefix": {
-            "type": "string"
-          }
-        }
-      },
-      "traumtech.paas_services.v1.BucketOverride": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "server": {
-            "type": "string"
-          },
-          "size": {
             "type": "string"
           }
         }
@@ -2451,16 +2084,20 @@
               "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseForm"
             }
           },
-          "environments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.FormEnvironment"
-            }
-          },
           "processes": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_services.v1.ProcessForm"
+            }
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.FormVariable"
             }
           }
         }
@@ -2487,47 +2124,6 @@
           },
           "variable": {
             "type": "string"
-          }
-        }
-      },
-      "traumtech.paas_services.v1.DatabaseOverride": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "server": {
-            "type": "string"
-          }
-        }
-      },
-      "traumtech.paas_services.v1.FormEnvironment": {
-        "type": "object",
-        "properties": {
-          "buckets": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.BucketOverride"
-            }
-          },
-          "databases": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseOverride"
-            }
-          },
-          "name": {
-            "type": "string"
-          },
-          "replicas": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "variables": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.FormVariable"
-            }
           }
         }
       },
@@ -2836,18 +2432,6 @@
           "commit_revision": {
             "type": "string"
           },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
-            "type": "string"
-          },
           "form": {
             "$ref": "#/components/schemas/traumtech.paas_services.v1.VersionForm"
           },
@@ -2899,30 +2483,10 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.AssignEnvironmentResponse": {
-        "type": "object",
-        "properties": {
-          "cluster": {
-            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.Cluster"
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.Cluster": {
         "type": "object",
         "properties": {
           "created_at": {
-            "type": "string"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
             "type": "string"
           },
           "id": {
@@ -2959,31 +2523,11 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.CreateEnvironmentResponse": {
-        "type": "object",
-        "properties": {
-          "environment": {
-            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.OrganizationEnvironment"
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.DeclaredRoute": {
         "type": "object",
         "properties": {
           "alias": {
             "type": "boolean"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
-            "type": "string"
           },
           "host": {
             "type": "string"
@@ -3011,42 +2555,16 @@
       "traumtech.paas_workloads.v1.DomainZone": {
         "type": "object",
         "properties": {
-          "created_at": {
+          "base_host": {
             "type": "string"
           },
-          "hosts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZoneHost"
-            }
+          "created_at": {
+            "type": "string"
           },
           "name": {
             "type": "string"
           },
           "slug": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.DomainZoneHost": {
-        "type": "object",
-        "properties": {
-          "base_host": {
-            "type": "string"
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
             "type": "string"
           },
           "updated_at": {
@@ -3104,17 +2622,6 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.ListEnvironmentsResponse": {
-        "type": "object",
-        "properties": {
-          "environments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.OrganizationEnvironment"
-            }
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.ListServiceRoutesResponse": {
         "type": "object",
         "properties": {
@@ -3132,20 +2639,6 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.OrganizationEnvironment": {
-        "type": "object",
-        "properties": {
-          "created_at": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "production": {
-            "type": "boolean"
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.PutServiceSecretResponse": {
         "type": "object",
         "properties": {
@@ -3157,18 +2650,6 @@
       "traumtech.paas_workloads.v1.ServiceAddress": {
         "type": "object",
         "properties": {
-          "environment": {
-            "type": "string",
-            "enum": [
-              "ENVIRONMENT_UNSPECIFIED",
-              "ENVIRONMENT_DEV",
-              "ENVIRONMENT_STAGE",
-              "ENVIRONMENT_PROD"
-            ]
-          },
-          "environment_name": {
-            "type": "string"
-          },
           "host": {
             "type": "string"
           }

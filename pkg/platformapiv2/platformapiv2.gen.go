@@ -17,30 +17,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// Defines values for TraumtechPaasDatabasesV1DatabaseEnvironment.
-const (
-	TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTDEV         TraumtechPaasDatabasesV1DatabaseEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTPROD        TraumtechPaasDatabasesV1DatabaseEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTSTAGE       TraumtechPaasDatabasesV1DatabaseEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasDatabasesV1DatabaseEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasDatabasesV1DatabaseEnvironment enum.
-func (e TraumtechPaasDatabasesV1DatabaseEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasDatabasesV1DatabaseEnvironmentENVIRONMENTUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for TraumtechPaasDatabasesV1ServerEngine.
 const (
 	ENGINEPOSTGRES    TraumtechPaasDatabasesV1ServerEngine = "ENGINE_POSTGRES"
@@ -56,30 +32,6 @@ func (e TraumtechPaasDatabasesV1ServerEngine) Valid() bool {
 	case ENGINES3:
 		return true
 	case ENGINEUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TraumtechPaasDatabasesV1ServerEnvironment.
-const (
-	TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTDEV         TraumtechPaasDatabasesV1ServerEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTPROD        TraumtechPaasDatabasesV1ServerEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTSTAGE       TraumtechPaasDatabasesV1ServerEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasDatabasesV1ServerEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasDatabasesV1ServerEnvironment enum.
-func (e TraumtechPaasDatabasesV1ServerEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasDatabasesV1ServerEnvironmentENVIRONMENTUNSPECIFIED:
 		return true
 	default:
 		return false
@@ -155,54 +107,6 @@ func (e TraumtechPaasServicesV1AutoDeployOutcomeStatus) Valid() bool {
 	}
 }
 
-// Defines values for TraumtechPaasServicesV1VersionEnvironment.
-const (
-	TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTDEV         TraumtechPaasServicesV1VersionEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTPROD        TraumtechPaasServicesV1VersionEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTSTAGE       TraumtechPaasServicesV1VersionEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasServicesV1VersionEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasServicesV1VersionEnvironment enum.
-func (e TraumtechPaasServicesV1VersionEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasServicesV1VersionEnvironmentENVIRONMENTUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TraumtechPaasWorkloadsV1ClusterEnvironment.
-const (
-	TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTDEV         TraumtechPaasWorkloadsV1ClusterEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTPROD        TraumtechPaasWorkloadsV1ClusterEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTSTAGE       TraumtechPaasWorkloadsV1ClusterEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasWorkloadsV1ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasWorkloadsV1ClusterEnvironment enum.
-func (e TraumtechPaasWorkloadsV1ClusterEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasWorkloadsV1ClusterEnvironmentENVIRONMENTUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for TraumtechPaasWorkloadsV1ClusterKind.
 const (
 	CONNECTIONKINDCREDENTIAL  TraumtechPaasWorkloadsV1ClusterKind = "CONNECTION_KIND_CREDENTIAL"
@@ -242,78 +146,6 @@ func (e TraumtechPaasWorkloadsV1ClusterTopology) Valid() bool {
 	}
 }
 
-// Defines values for TraumtechPaasWorkloadsV1DeclaredRouteEnvironment.
-const (
-	TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTDEV         TraumtechPaasWorkloadsV1DeclaredRouteEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTPROD        TraumtechPaasWorkloadsV1DeclaredRouteEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTSTAGE       TraumtechPaasWorkloadsV1DeclaredRouteEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasWorkloadsV1DeclaredRouteEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasWorkloadsV1DeclaredRouteEnvironment enum.
-func (e TraumtechPaasWorkloadsV1DeclaredRouteEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasWorkloadsV1DeclaredRouteEnvironmentENVIRONMENTUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TraumtechPaasWorkloadsV1DomainZoneHostEnvironment.
-const (
-	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTDEV         TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTPROD        TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTSTAGE       TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasWorkloadsV1DomainZoneHostEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasWorkloadsV1DomainZoneHostEnvironment enum.
-func (e TraumtechPaasWorkloadsV1DomainZoneHostEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasWorkloadsV1DomainZoneHostEnvironmentENVIRONMENTUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TraumtechPaasWorkloadsV1ServiceAddressEnvironment.
-const (
-	TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTDEV         TraumtechPaasWorkloadsV1ServiceAddressEnvironment = "ENVIRONMENT_DEV"
-	TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTPROD        TraumtechPaasWorkloadsV1ServiceAddressEnvironment = "ENVIRONMENT_PROD"
-	TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTSTAGE       TraumtechPaasWorkloadsV1ServiceAddressEnvironment = "ENVIRONMENT_STAGE"
-	TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTUNSPECIFIED TraumtechPaasWorkloadsV1ServiceAddressEnvironment = "ENVIRONMENT_UNSPECIFIED"
-)
-
-// Valid indicates whether the value is a known member of the TraumtechPaasWorkloadsV1ServiceAddressEnvironment enum.
-func (e TraumtechPaasWorkloadsV1ServiceAddressEnvironment) Valid() bool {
-	switch e {
-	case TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTDEV:
-		return true
-	case TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTPROD:
-		return true
-	case TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTSTAGE:
-		return true
-	case TraumtechPaasWorkloadsV1ServiceAddressEnvironmentENVIRONMENTUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
 // Apiv2ServiceResponse defines model for apiv2.ServiceResponse.
 type Apiv2ServiceResponse struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -343,21 +175,16 @@ type CompositionProblemDetails struct {
 
 // TraumtechPaasDatabasesV1Database defines model for traumtech.paas_databases.v1.Database.
 type TraumtechPaasDatabasesV1Database struct {
-	CreatedAt       *string                                      `json:"created_at,omitempty"`
-	DbName          *string                                      `json:"db_name,omitempty"`
-	Environment     *TraumtechPaasDatabasesV1DatabaseEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                      `json:"environment_name,omitempty"`
-	Id              *string                                      `json:"id,omitempty"`
-	Name            *string                                      `json:"name,omitempty"`
-	OrganizationId  *string                                      `json:"organization_id,omitempty"`
-	RoleName        *string                                      `json:"role_name,omitempty"`
-	ServerId        *string                                      `json:"server_id,omitempty"`
-	ServerName      *string                                      `json:"server_name,omitempty"`
-	ServiceName     *string                                      `json:"service_name,omitempty"`
+	CreatedAt      *string `json:"created_at,omitempty"`
+	DbName         *string `json:"db_name,omitempty"`
+	Id             *string `json:"id,omitempty"`
+	Name           *string `json:"name,omitempty"`
+	OrganizationId *string `json:"organization_id,omitempty"`
+	RoleName       *string `json:"role_name,omitempty"`
+	ServerId       *string `json:"server_id,omitempty"`
+	ServerName     *string `json:"server_name,omitempty"`
+	ServiceName    *string `json:"service_name,omitempty"`
 }
-
-// TraumtechPaasDatabasesV1DatabaseEnvironment defines model for TraumtechPaasDatabasesV1Database.Environment.
-type TraumtechPaasDatabasesV1DatabaseEnvironment string
 
 // TraumtechPaasDatabasesV1ListDatabasesResponse defines model for traumtech.paas_databases.v1.ListDatabasesResponse.
 type TraumtechPaasDatabasesV1ListDatabasesResponse struct {
@@ -371,33 +198,28 @@ type TraumtechPaasDatabasesV1ListServersResponse struct {
 
 // TraumtechPaasDatabasesV1Server defines model for traumtech.paas_databases.v1.Server.
 type TraumtechPaasDatabasesV1Server struct {
-	CapacityBytes   *string                                    `json:"capacity_bytes,omitempty"`
-	ClusterId       *string                                    `json:"cluster_id,omitempty"`
-	CreatedAt       *string                                    `json:"created_at,omitempty"`
-	Database        *string                                    `json:"database,omitempty"`
-	Engine          *TraumtechPaasDatabasesV1ServerEngine      `json:"engine,omitempty"`
-	Environment     *TraumtechPaasDatabasesV1ServerEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                    `json:"environment_name,omitempty"`
-	Host            *string                                    `json:"host,omitempty"`
-	Id              *string                                    `json:"id,omitempty"`
-	Kind            *TraumtechPaasDatabasesV1ServerKind        `json:"kind,omitempty"`
-	LastContactAt   *string                                    `json:"last_contact_at,omitempty"`
-	Metrics         *TraumtechPaasDatabasesV1ServerMetrics     `json:"metrics,omitempty"`
-	Name            *string                                    `json:"name,omitempty"`
-	OperatorManaged *bool                                      `json:"operator_managed,omitempty"`
-	OrganizationId  *string                                    `json:"organization_id,omitempty"`
-	OwnerService    *string                                    `json:"owner_service,omitempty"`
-	Port            *int32                                     `json:"port,omitempty"`
-	SslMode         *TraumtechPaasDatabasesV1ServerSslMode     `json:"ssl_mode,omitempty"`
-	Username        *string                                    `json:"username,omitempty"`
-	WithoutBackups  *bool                                      `json:"without_backups,omitempty"`
+	CapacityBytes   *string                                `json:"capacity_bytes,omitempty"`
+	ClusterId       *string                                `json:"cluster_id,omitempty"`
+	CreatedAt       *string                                `json:"created_at,omitempty"`
+	Database        *string                                `json:"database,omitempty"`
+	Engine          *TraumtechPaasDatabasesV1ServerEngine  `json:"engine,omitempty"`
+	Host            *string                                `json:"host,omitempty"`
+	Id              *string                                `json:"id,omitempty"`
+	Kind            *TraumtechPaasDatabasesV1ServerKind    `json:"kind,omitempty"`
+	LastContactAt   *string                                `json:"last_contact_at,omitempty"`
+	Metrics         *TraumtechPaasDatabasesV1ServerMetrics `json:"metrics,omitempty"`
+	Name            *string                                `json:"name,omitempty"`
+	OperatorManaged *bool                                  `json:"operator_managed,omitempty"`
+	OrganizationId  *string                                `json:"organization_id,omitempty"`
+	OwnerService    *string                                `json:"owner_service,omitempty"`
+	Port            *int32                                 `json:"port,omitempty"`
+	SslMode         *TraumtechPaasDatabasesV1ServerSslMode `json:"ssl_mode,omitempty"`
+	Username        *string                                `json:"username,omitempty"`
+	WithoutBackups  *bool                                  `json:"without_backups,omitempty"`
 }
 
 // TraumtechPaasDatabasesV1ServerEngine defines model for TraumtechPaasDatabasesV1Server.Engine.
 type TraumtechPaasDatabasesV1ServerEngine string
-
-// TraumtechPaasDatabasesV1ServerEnvironment defines model for TraumtechPaasDatabasesV1Server.Environment.
-type TraumtechPaasDatabasesV1ServerEnvironment string
 
 // TraumtechPaasDatabasesV1ServerKind defines model for TraumtechPaasDatabasesV1Server.Kind.
 type TraumtechPaasDatabasesV1ServerKind string
@@ -495,7 +317,6 @@ type TraumtechPaasServicesV1AutoDeployOutcomeStatus string
 // TraumtechPaasServicesV1AutoDeployRule defines model for traumtech.paas_services.v1.AutoDeployRule.
 type TraumtechPaasServicesV1AutoDeployRule struct {
 	Branch      *string                                   `json:"branch,omitempty"`
-	Environment *string                                   `json:"environment,omitempty"`
 	LastOutcome *TraumtechPaasServicesV1AutoDeployOutcome `json:"last_outcome,omitempty"`
 	ServiceId   *string                                   `json:"service_id,omitempty"`
 }
@@ -506,13 +327,6 @@ type TraumtechPaasServicesV1BucketForm struct {
 	Server         *string `json:"server,omitempty"`
 	Size           *string `json:"size,omitempty"`
 	VariablePrefix *string `json:"variable_prefix,omitempty"`
-}
-
-// TraumtechPaasServicesV1BucketOverride defines model for traumtech.paas_services.v1.BucketOverride.
-type TraumtechPaasServicesV1BucketOverride struct {
-	Name   *string `json:"name,omitempty"`
-	Server *string `json:"server,omitempty"`
-	Size   *string `json:"size,omitempty"`
 }
 
 // TraumtechPaasServicesV1Build defines model for traumtech.paas_services.v1.Build.
@@ -540,10 +354,11 @@ type TraumtechPaasServicesV1BuildDependency struct {
 
 // TraumtechPaasServicesV1BuildForm defines model for traumtech.paas_services.v1.BuildForm.
 type TraumtechPaasServicesV1BuildForm struct {
-	Buckets      *[]TraumtechPaasServicesV1BucketForm      `json:"buckets,omitempty"`
-	Databases    *[]TraumtechPaasServicesV1DatabaseForm    `json:"databases,omitempty"`
-	Environments *[]TraumtechPaasServicesV1FormEnvironment `json:"environments,omitempty"`
-	Processes    *[]TraumtechPaasServicesV1ProcessForm     `json:"processes,omitempty"`
+	Buckets   *[]TraumtechPaasServicesV1BucketForm   `json:"buckets,omitempty"`
+	Databases *[]TraumtechPaasServicesV1DatabaseForm `json:"databases,omitempty"`
+	Processes *[]TraumtechPaasServicesV1ProcessForm  `json:"processes,omitempty"`
+	Replicas  *int32                                 `json:"replicas,omitempty"`
+	Variables *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
 }
 
 // TraumtechPaasServicesV1CreateOrganizationResponse defines model for traumtech.paas_services.v1.CreateOrganizationResponse.
@@ -557,21 +372,6 @@ type TraumtechPaasServicesV1DatabaseForm struct {
 	Name     *string `json:"name,omitempty"`
 	Server   *string `json:"server,omitempty"`
 	Variable *string `json:"variable,omitempty"`
-}
-
-// TraumtechPaasServicesV1DatabaseOverride defines model for traumtech.paas_services.v1.DatabaseOverride.
-type TraumtechPaasServicesV1DatabaseOverride struct {
-	Name   *string `json:"name,omitempty"`
-	Server *string `json:"server,omitempty"`
-}
-
-// TraumtechPaasServicesV1FormEnvironment defines model for traumtech.paas_services.v1.FormEnvironment.
-type TraumtechPaasServicesV1FormEnvironment struct {
-	Buckets   *[]TraumtechPaasServicesV1BucketOverride   `json:"buckets,omitempty"`
-	Databases *[]TraumtechPaasServicesV1DatabaseOverride `json:"databases,omitempty"`
-	Name      *string                                    `json:"name,omitempty"`
-	Replicas  *int32                                     `json:"replicas,omitempty"`
-	Variables *[]TraumtechPaasServicesV1FormVariable     `json:"variables,omitempty"`
 }
 
 // TraumtechPaasServicesV1FormVariable defines model for traumtech.paas_services.v1.FormVariable.
@@ -698,20 +498,15 @@ type TraumtechPaasServicesV1SetAutoDeployRuleResponse struct {
 
 // TraumtechPaasServicesV1Version defines model for traumtech.paas_services.v1.Version.
 type TraumtechPaasServicesV1Version struct {
-	Branch          *string                                    `json:"branch,omitempty"`
-	BuildId         *string                                    `json:"build_id,omitempty"`
-	CommitRevision  *string                                    `json:"commit_revision,omitempty"`
-	Environment     *TraumtechPaasServicesV1VersionEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                    `json:"environment_name,omitempty"`
-	Form            *TraumtechPaasServicesV1VersionForm        `json:"form,omitempty"`
-	Id              *string                                    `json:"id,omitempty"`
-	Image           *string                                    `json:"image,omitempty"`
-	Number          *int32                                     `json:"number,omitempty"`
-	ServiceId       *string                                    `json:"service_id,omitempty"`
+	Branch         *string                             `json:"branch,omitempty"`
+	BuildId        *string                             `json:"build_id,omitempty"`
+	CommitRevision *string                             `json:"commit_revision,omitempty"`
+	Form           *TraumtechPaasServicesV1VersionForm `json:"form,omitempty"`
+	Id             *string                             `json:"id,omitempty"`
+	Image          *string                             `json:"image,omitempty"`
+	Number         *int32                              `json:"number,omitempty"`
+	ServiceId      *string                             `json:"service_id,omitempty"`
 }
-
-// TraumtechPaasServicesV1VersionEnvironment defines model for TraumtechPaasServicesV1Version.Environment.
-type TraumtechPaasServicesV1VersionEnvironment string
 
 // TraumtechPaasServicesV1VersionForm defines model for traumtech.paas_services.v1.VersionForm.
 type TraumtechPaasServicesV1VersionForm struct {
@@ -722,25 +517,15 @@ type TraumtechPaasServicesV1VersionForm struct {
 	Variables *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
 }
 
-// TraumtechPaasWorkloadsV1AssignEnvironmentResponse defines model for traumtech.paas_workloads.v1.AssignEnvironmentResponse.
-type TraumtechPaasWorkloadsV1AssignEnvironmentResponse struct {
-	Cluster *TraumtechPaasWorkloadsV1Cluster `json:"cluster,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1Cluster defines model for traumtech.paas_workloads.v1.Cluster.
 type TraumtechPaasWorkloadsV1Cluster struct {
-	CreatedAt       *string                                     `json:"created_at,omitempty"`
-	Environment     *TraumtechPaasWorkloadsV1ClusterEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                     `json:"environment_name,omitempty"`
-	Id              *string                                     `json:"id,omitempty"`
-	Kind            *TraumtechPaasWorkloadsV1ClusterKind        `json:"kind,omitempty"`
-	LastContactAt   *string                                     `json:"last_contact_at,omitempty"`
-	Name            *string                                     `json:"name,omitempty"`
-	Topology        *TraumtechPaasWorkloadsV1ClusterTopology    `json:"topology,omitempty"`
+	CreatedAt     *string                                  `json:"created_at,omitempty"`
+	Id            *string                                  `json:"id,omitempty"`
+	Kind          *TraumtechPaasWorkloadsV1ClusterKind     `json:"kind,omitempty"`
+	LastContactAt *string                                  `json:"last_contact_at,omitempty"`
+	Name          *string                                  `json:"name,omitempty"`
+	Topology      *TraumtechPaasWorkloadsV1ClusterTopology `json:"topology,omitempty"`
 }
-
-// TraumtechPaasWorkloadsV1ClusterEnvironment defines model for TraumtechPaasWorkloadsV1Cluster.Environment.
-type TraumtechPaasWorkloadsV1ClusterEnvironment string
 
 // TraumtechPaasWorkloadsV1ClusterKind defines model for TraumtechPaasWorkloadsV1Cluster.Kind.
 type TraumtechPaasWorkloadsV1ClusterKind string
@@ -753,47 +538,26 @@ type TraumtechPaasWorkloadsV1CreateDomainZoneResponse struct {
 	Zone *TraumtechPaasWorkloadsV1DomainZone `json:"zone,omitempty"`
 }
 
-// TraumtechPaasWorkloadsV1CreateEnvironmentResponse defines model for traumtech.paas_workloads.v1.CreateEnvironmentResponse.
-type TraumtechPaasWorkloadsV1CreateEnvironmentResponse struct {
-	Environment *TraumtechPaasWorkloadsV1OrganizationEnvironment `json:"environment,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1DeclaredRoute defines model for traumtech.paas_workloads.v1.DeclaredRoute.
 type TraumtechPaasWorkloadsV1DeclaredRoute struct {
-	Alias           *bool                                             `json:"alias,omitempty"`
-	Environment     *TraumtechPaasWorkloadsV1DeclaredRouteEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                           `json:"environment_name,omitempty"`
-	Host            *string                                           `json:"host,omitempty"`
-	PortName        *string                                           `json:"port_name,omitempty"`
-	Prefix          *string                                           `json:"prefix,omitempty"`
-	ProcessName     *string                                           `json:"process_name,omitempty"`
-	ServiceName     *string                                           `json:"service_name,omitempty"`
-	UpdatedAt       *string                                           `json:"updated_at,omitempty"`
-	ZoneSlug        *string                                           `json:"zone_slug,omitempty"`
+	Alias       *bool   `json:"alias,omitempty"`
+	Host        *string `json:"host,omitempty"`
+	PortName    *string `json:"port_name,omitempty"`
+	Prefix      *string `json:"prefix,omitempty"`
+	ProcessName *string `json:"process_name,omitempty"`
+	ServiceName *string `json:"service_name,omitempty"`
+	UpdatedAt   *string `json:"updated_at,omitempty"`
+	ZoneSlug    *string `json:"zone_slug,omitempty"`
 }
-
-// TraumtechPaasWorkloadsV1DeclaredRouteEnvironment defines model for TraumtechPaasWorkloadsV1DeclaredRoute.Environment.
-type TraumtechPaasWorkloadsV1DeclaredRouteEnvironment string
 
 // TraumtechPaasWorkloadsV1DomainZone defines model for traumtech.paas_workloads.v1.DomainZone.
 type TraumtechPaasWorkloadsV1DomainZone struct {
-	CreatedAt *string                                   `json:"created_at,omitempty"`
-	Hosts     *[]TraumtechPaasWorkloadsV1DomainZoneHost `json:"hosts,omitempty"`
-	Name      *string                                   `json:"name,omitempty"`
-	Slug      *string                                   `json:"slug,omitempty"`
-	UpdatedAt *string                                   `json:"updated_at,omitempty"`
+	BaseHost  *string `json:"base_host,omitempty"`
+	CreatedAt *string `json:"created_at,omitempty"`
+	Name      *string `json:"name,omitempty"`
+	Slug      *string `json:"slug,omitempty"`
+	UpdatedAt *string `json:"updated_at,omitempty"`
 }
-
-// TraumtechPaasWorkloadsV1DomainZoneHost defines model for traumtech.paas_workloads.v1.DomainZoneHost.
-type TraumtechPaasWorkloadsV1DomainZoneHost struct {
-	BaseHost        *string                                            `json:"base_host,omitempty"`
-	Environment     *TraumtechPaasWorkloadsV1DomainZoneHostEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                            `json:"environment_name,omitempty"`
-	UpdatedAt       *string                                            `json:"updated_at,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1DomainZoneHostEnvironment defines model for TraumtechPaasWorkloadsV1DomainZoneHost.Environment.
-type TraumtechPaasWorkloadsV1DomainZoneHostEnvironment string
 
 // TraumtechPaasWorkloadsV1GetServiceConfigResponse defines model for traumtech.paas_workloads.v1.GetServiceConfigResponse.
 type TraumtechPaasWorkloadsV1GetServiceConfigResponse struct {
@@ -817,22 +581,10 @@ type TraumtechPaasWorkloadsV1ListDomainZonesResponse struct {
 	Zones *[]TraumtechPaasWorkloadsV1DomainZone `json:"zones,omitempty"`
 }
 
-// TraumtechPaasWorkloadsV1ListEnvironmentsResponse defines model for traumtech.paas_workloads.v1.ListEnvironmentsResponse.
-type TraumtechPaasWorkloadsV1ListEnvironmentsResponse struct {
-	Environments *[]TraumtechPaasWorkloadsV1OrganizationEnvironment `json:"environments,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1ListServiceRoutesResponse defines model for traumtech.paas_workloads.v1.ListServiceRoutesResponse.
 type TraumtechPaasWorkloadsV1ListServiceRoutesResponse struct {
 	Declared *[]TraumtechPaasWorkloadsV1DeclaredRoute `json:"declared,omitempty"`
 	Routes   *[]TraumtechPaasWorkloadsV1ServiceRoute  `json:"routes,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1OrganizationEnvironment defines model for traumtech.paas_workloads.v1.OrganizationEnvironment.
-type TraumtechPaasWorkloadsV1OrganizationEnvironment struct {
-	CreatedAt  *string `json:"created_at,omitempty"`
-	Name       *string `json:"name,omitempty"`
-	Production *bool   `json:"production,omitempty"`
 }
 
 // TraumtechPaasWorkloadsV1PutServiceSecretResponse defines model for traumtech.paas_workloads.v1.PutServiceSecretResponse.
@@ -842,13 +594,8 @@ type TraumtechPaasWorkloadsV1PutServiceSecretResponse struct {
 
 // TraumtechPaasWorkloadsV1ServiceAddress defines model for traumtech.paas_workloads.v1.ServiceAddress.
 type TraumtechPaasWorkloadsV1ServiceAddress struct {
-	Environment     *TraumtechPaasWorkloadsV1ServiceAddressEnvironment `json:"environment,omitempty"`
-	EnvironmentName *string                                            `json:"environment_name,omitempty"`
-	Host            *string                                            `json:"host,omitempty"`
+	Host *string `json:"host,omitempty"`
 }
-
-// TraumtechPaasWorkloadsV1ServiceAddressEnvironment defines model for TraumtechPaasWorkloadsV1ServiceAddress.Environment.
-type TraumtechPaasWorkloadsV1ServiceAddressEnvironment string
 
 // TraumtechPaasWorkloadsV1ServiceConfig defines model for traumtech.paas_workloads.v1.ServiceConfig.
 type TraumtechPaasWorkloadsV1ServiceConfig struct {
@@ -920,32 +667,6 @@ type SetDomainZoneHostJSONBody struct {
 	BaseHost *string `json:"base_host,omitempty"`
 }
 
-// CreateEnvironmentJSONBody defines parameters for CreateEnvironment.
-type CreateEnvironmentJSONBody struct {
-	Name       *string `json:"name,omitempty"`
-	Production *bool   `json:"production,omitempty"`
-}
-
-// AssignEnvironmentClusterJSONBody defines parameters for AssignEnvironmentCluster.
-type AssignEnvironmentClusterJSONBody struct {
-	ClusterId *string `json:"cluster_id,omitempty"`
-}
-
-// SetServiceReplicasJSONBody defines parameters for SetServiceReplicas.
-type SetServiceReplicasJSONBody struct {
-	Replicas *int32 `json:"replicas,omitempty"`
-}
-
-// PutServiceSecretJSONBody defines parameters for PutServiceSecret.
-type PutServiceSecretJSONBody struct {
-	Value *string `json:"value,omitempty"`
-}
-
-// SetServiceVariablesJSONBody defines parameters for SetServiceVariables.
-type SetServiceVariablesJSONBody struct {
-	Variables *[]TraumtechPaasWorkloadsV1ServiceVariable `json:"variables,omitempty"`
-}
-
 // CreateScmConnectionJSONBody defines parameters for CreateScmConnection.
 type CreateScmConnectionJSONBody struct {
 	Code           *string `json:"code,omitempty"`
@@ -969,6 +690,21 @@ type ListBuildsParams struct {
 	Limit  *int32  `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// SetServiceReplicasJSONBody defines parameters for SetServiceReplicas.
+type SetServiceReplicasJSONBody struct {
+	Replicas *int32 `json:"replicas,omitempty"`
+}
+
+// PutServiceSecretJSONBody defines parameters for PutServiceSecret.
+type PutServiceSecretJSONBody struct {
+	Value *string `json:"value,omitempty"`
+}
+
+// SetServiceVariablesJSONBody defines parameters for SetServiceVariables.
+type SetServiceVariablesJSONBody struct {
+	Variables *[]TraumtechPaasWorkloadsV1ServiceVariable `json:"variables,omitempty"`
+}
+
 // AdoptServiceRepositoryJSONBody defines parameters for AdoptServiceRepository.
 type AdoptServiceRepositoryJSONBody struct {
 	RepoName *string `json:"repo_name,omitempty"`
@@ -982,17 +718,15 @@ type SetServiceRouteJSONBody struct {
 
 // PublishVersionJSONBody defines parameters for PublishVersion.
 type PublishVersionJSONBody struct {
-	Branch          *string                             `json:"branch,omitempty"`
-	CommitRevision  *string                             `json:"commit_revision,omitempty"`
-	EnvironmentName *string                             `json:"environment_name,omitempty"`
-	Form            *TraumtechPaasServicesV1VersionForm `json:"form,omitempty"`
-	Image           *string                             `json:"image,omitempty"`
+	Branch         *string                             `json:"branch,omitempty"`
+	CommitRevision *string                             `json:"commit_revision,omitempty"`
+	Form           *TraumtechPaasServicesV1VersionForm `json:"form,omitempty"`
+	Image          *string                             `json:"image,omitempty"`
 }
 
 // ListVersionsPageParams defines parameters for ListVersionsPage.
 type ListVersionsPageParams struct {
-	Cursor      *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Environment *string `form:"environment,omitempty" json:"environment,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
 // CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
@@ -1007,11 +741,14 @@ type CreateDomainZoneJSONRequestBody CreateDomainZoneJSONBody
 // SetDomainZoneHostJSONRequestBody defines body for SetDomainZoneHost for application/json ContentType.
 type SetDomainZoneHostJSONRequestBody SetDomainZoneHostJSONBody
 
-// CreateEnvironmentJSONRequestBody defines body for CreateEnvironment for application/json ContentType.
-type CreateEnvironmentJSONRequestBody CreateEnvironmentJSONBody
+// CreateScmConnectionJSONRequestBody defines body for CreateScmConnection for application/json ContentType.
+type CreateScmConnectionJSONRequestBody CreateScmConnectionJSONBody
 
-// AssignEnvironmentClusterJSONRequestBody defines body for AssignEnvironmentCluster for application/json ContentType.
-type AssignEnvironmentClusterJSONRequestBody AssignEnvironmentClusterJSONBody
+// RenameServiceJSONRequestBody defines body for RenameService for application/json ContentType.
+type RenameServiceJSONRequestBody RenameServiceJSONBody
+
+// SetAutoDeployRuleJSONRequestBody defines body for SetAutoDeployRule for application/json ContentType.
+type SetAutoDeployRuleJSONRequestBody SetAutoDeployRuleJSONBody
 
 // SetServiceReplicasJSONRequestBody defines body for SetServiceReplicas for application/json ContentType.
 type SetServiceReplicasJSONRequestBody SetServiceReplicasJSONBody
@@ -1021,15 +758,6 @@ type PutServiceSecretJSONRequestBody PutServiceSecretJSONBody
 
 // SetServiceVariablesJSONRequestBody defines body for SetServiceVariables for application/json ContentType.
 type SetServiceVariablesJSONRequestBody SetServiceVariablesJSONBody
-
-// CreateScmConnectionJSONRequestBody defines body for CreateScmConnection for application/json ContentType.
-type CreateScmConnectionJSONRequestBody CreateScmConnectionJSONBody
-
-// RenameServiceJSONRequestBody defines body for RenameService for application/json ContentType.
-type RenameServiceJSONRequestBody RenameServiceJSONBody
-
-// SetAutoDeployRuleJSONRequestBody defines body for SetAutoDeployRule for application/json ContentType.
-type SetAutoDeployRuleJSONRequestBody SetAutoDeployRuleJSONBody
 
 // AdoptServiceRepositoryJSONRequestBody defines body for AdoptServiceRepository for application/json ContentType.
 type AdoptServiceRepositoryJSONRequestBody AdoptServiceRepositoryJSONBody
@@ -1152,7 +880,7 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
 	RenameCurrentOrganization(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListClusters Platform clusters and the environment the organization placed in each
+	// ListClusters Platform clusters
 	//
 	// Corresponds with GET /v2/organizations/current/clusters (the `ListClusters` operationId).
 	ListClusters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1161,11 +889,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
 	ListDatabaseServers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UnassignDatabaseServerEnvironment Unassign a database server from an environment
-	//
-	// Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
-	UnassignDatabaseServerEnvironment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDomainZones Organization domain zones
 	//
@@ -1191,124 +914,24 @@ type ClientInterface interface {
 	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
 	DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteDomainZoneHost Remove the base host of a zone in an environment
+	// DeleteDomainZoneHost Remove the base host of a zone
 	//
-	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
-	DeleteDomainZoneHost(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+	DeleteDomainZoneHost(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetDomainZoneHostWithBody Set the base host of a zone in an environment
+	// SetDomainZoneHostWithBody Set the base host of a zone
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHostWithBody(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHostWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetDomainZoneHost Set the base host of a zone in an environment
+	// SetDomainZoneHost Set the base host of a zone
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHost(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListEnvironments Organization environments
-	//
-	// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
-	ListEnvironments(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateEnvironmentWithBody Create an organization environment
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-	CreateEnvironmentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateEnvironment Create an organization environment
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-	CreateEnvironment(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteEnvironment Delete an empty organization environment
-	//
-	// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
-	DeleteEnvironment(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UnassignEnvironmentCluster Remove an environment from its cluster
-	//
-	// Corresponds with DELETE /v2/organizations/current/environments/{environment}/cluster (the `UnassignEnvironmentCluster` operationId).
-	UnassignEnvironmentCluster(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AssignEnvironmentClusterWithBody Place an environment in a cluster
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-	AssignEnvironmentClusterWithBody(ctx context.Context, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AssignEnvironmentCluster Place an environment in a cluster
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-	AssignEnvironmentCluster(ctx context.Context, environment string, body AssignEnvironmentClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetServiceConfig Environment values for a service
-	//
-	// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/config (the `GetServiceConfig` operationId).
-	GetServiceConfig(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetServiceReplicasWithBody Set the number of service replicas in an environment
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-	SetServiceReplicasWithBody(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetServiceReplicas Set the number of service replicas in an environment
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-	SetServiceReplicas(ctx context.Context, environment string, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteServiceSecret Remove a service secret value
-	//
-	// Corresponds with DELETE /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
-	DeleteServiceSecret(ctx context.Context, environment string, serviceId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PutServiceSecretWithBody Save a service secret value; it is never returned
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-	PutServiceSecretWithBody(ctx context.Context, environment string, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PutServiceSecret Save a service secret value; it is never returned
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-	PutServiceSecret(ctx context.Context, environment string, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetServiceVariablesWithBody Replace the whole set of service environment variables
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-	SetServiceVariablesWithBody(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetServiceVariables Replace the whole set of service environment variables
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-	SetServiceVariables(ctx context.Context, environment string, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListServiceDatabases Databases of a service in an environment
-	//
-	// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/databases (the `ListServiceDatabases` operationId).
-	ListServiceDatabases(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHost(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListScmConnections Organization connections to code hostings
 	//
@@ -1368,34 +991,91 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
 	RenameService(ctx context.Context, serviceId string, body RenameServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteAutoDeployRule Remove an auto-deploy rule
+	//
+	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+	DeleteAutoDeployRule(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAutoDeployRules Auto-deploy rules of a service
 	//
 	// Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
 	ListAutoDeployRules(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteAutoDeployRule Remove an auto-deploy rule
-	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `DeleteAutoDeployRule` operationId).
-	DeleteAutoDeployRule(ctx context.Context, serviceId string, environment string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetAutoDeployRuleWithBody Deploy builds of a branch to an environment automatically
+	// SetAutoDeployRuleWithBody Deploy builds of a branch automatically
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-	SetAutoDeployRuleWithBody(ctx context.Context, serviceId string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	SetAutoDeployRuleWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetAutoDeployRule Deploy builds of a branch to an environment automatically
+	// SetAutoDeployRule Deploy builds of a branch automatically
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-	SetAutoDeployRule(ctx context.Context, serviceId string, environment string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	SetAutoDeployRule(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListBuilds Builds of a service, newest first
 	//
 	// Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
 	ListBuilds(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetServiceConfig Values for a service
+	//
+	// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+	GetServiceConfig(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetServiceReplicasWithBody Set the number of service replicas
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	SetServiceReplicasWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetServiceReplicas Set the number of service replicas
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	SetServiceReplicas(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteServiceSecret Remove a service secret value
+	//
+	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+	DeleteServiceSecret(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutServiceSecretWithBody Save a service secret value; it is never returned
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	PutServiceSecretWithBody(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutServiceSecret Save a service secret value; it is never returned
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	PutServiceSecret(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetServiceVariablesWithBody Replace the whole set of service variables
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	SetServiceVariablesWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetServiceVariables Replace the whole set of service variables
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	SetServiceVariables(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListServiceDatabases Databases of a service
+	//
+	// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+	ListServiceDatabases(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdoptServiceRepositoryWithBody Link an existing repository of the connection to a service without one
 	//
@@ -1563,7 +1243,7 @@ func (c *Client) RenameCurrentOrganization(ctx context.Context, body RenameCurre
 	return c.Client.Do(req)
 }
 
-// ListClusters Platform clusters and the environment the organization placed in each
+// ListClusters Platform clusters
 //
 // Corresponds with GET /v2/organizations/current/clusters (the `ListClusters` operationId).
 func (c *Client) ListClusters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1583,21 +1263,6 @@ func (c *Client) ListClusters(ctx context.Context, reqEditors ...RequestEditorFn
 // Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
 func (c *Client) ListDatabaseServers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDatabaseServersRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UnassignDatabaseServerEnvironment Unassign a database server from an environment
-//
-// Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
-func (c *Client) UnassignDatabaseServerEnvironment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnassignDatabaseServerEnvironmentRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -1672,11 +1337,11 @@ func (c *Client) DeleteDomainZone(ctx context.Context, slug string, reqEditors .
 	return c.Client.Do(req)
 }
 
-// DeleteDomainZoneHost Remove the base host of a zone in an environment
+// DeleteDomainZoneHost Remove the base host of a zone
 //
-// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
-func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDomainZoneHostRequest(c.Server, slug, environment)
+// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDomainZoneHostRequest(c.Server, slug)
 	if err != nil {
 		return nil, err
 	}
@@ -1687,13 +1352,13 @@ func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, environm
 	return c.Client.Do(req)
 }
 
-// SetDomainZoneHostWithBody Set the base host of a zone in an environment
+// SetDomainZoneHostWithBody Set the base host of a zone
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetDomainZoneHostRequestWithBody(c.Server, slug, environment, contentType, body)
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDomainZoneHostRequestWithBody(c.Server, slug, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1704,273 +1369,13 @@ func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, env
 	return c.Client.Do(req)
 }
 
-// SetDomainZoneHost Set the base host of a zone in an environment
+// SetDomainZoneHost Set the base host of a zone
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-func (c *Client) SetDomainZoneHost(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetDomainZoneHostRequest(c.Server, slug, environment, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListEnvironments Organization environments
-//
-// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
-func (c *Client) ListEnvironments(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListEnvironmentsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateEnvironmentWithBody Create an organization environment
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-func (c *Client) CreateEnvironmentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateEnvironmentRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateEnvironment Create an organization environment
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-func (c *Client) CreateEnvironment(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateEnvironmentRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteEnvironment Delete an empty organization environment
-//
-// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
-func (c *Client) DeleteEnvironment(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteEnvironmentRequest(c.Server, environment)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UnassignEnvironmentCluster Remove an environment from its cluster
-//
-// Corresponds with DELETE /v2/organizations/current/environments/{environment}/cluster (the `UnassignEnvironmentCluster` operationId).
-func (c *Client) UnassignEnvironmentCluster(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnassignEnvironmentClusterRequest(c.Server, environment)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AssignEnvironmentClusterWithBody Place an environment in a cluster
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-func (c *Client) AssignEnvironmentClusterWithBody(ctx context.Context, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssignEnvironmentClusterRequestWithBody(c.Server, environment, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AssignEnvironmentCluster Place an environment in a cluster
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-func (c *Client) AssignEnvironmentCluster(ctx context.Context, environment string, body AssignEnvironmentClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssignEnvironmentClusterRequest(c.Server, environment, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetServiceConfig Environment values for a service
-//
-// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/config (the `GetServiceConfig` operationId).
-func (c *Client) GetServiceConfig(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetServiceConfigRequest(c.Server, environment, serviceId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetServiceReplicasWithBody Set the number of service replicas in an environment
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-func (c *Client) SetServiceReplicasWithBody(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetServiceReplicasRequestWithBody(c.Server, environment, serviceId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetServiceReplicas Set the number of service replicas in an environment
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-func (c *Client) SetServiceReplicas(ctx context.Context, environment string, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetServiceReplicasRequest(c.Server, environment, serviceId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteServiceSecret Remove a service secret value
-//
-// Corresponds with DELETE /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
-func (c *Client) DeleteServiceSecret(ctx context.Context, environment string, serviceId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteServiceSecretRequest(c.Server, environment, serviceId, name)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PutServiceSecretWithBody Save a service secret value; it is never returned
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-func (c *Client) PutServiceSecretWithBody(ctx context.Context, environment string, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutServiceSecretRequestWithBody(c.Server, environment, serviceId, name, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PutServiceSecret Save a service secret value; it is never returned
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-func (c *Client) PutServiceSecret(ctx context.Context, environment string, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutServiceSecretRequest(c.Server, environment, serviceId, name, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetServiceVariablesWithBody Replace the whole set of service environment variables
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-func (c *Client) SetServiceVariablesWithBody(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetServiceVariablesRequestWithBody(c.Server, environment, serviceId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetServiceVariables Replace the whole set of service environment variables
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-func (c *Client) SetServiceVariables(ctx context.Context, environment string, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetServiceVariablesRequest(c.Server, environment, serviceId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListServiceDatabases Databases of a service in an environment
-//
-// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/databases (the `ListServiceDatabases` operationId).
-func (c *Client) ListServiceDatabases(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListServiceDatabasesRequest(c.Server, environment, serviceId)
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+func (c *Client) SetDomainZoneHost(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetDomainZoneHostRequest(c.Server, slug, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2139,6 +1544,21 @@ func (c *Client) RenameService(ctx context.Context, serviceId string, body Renam
 	return c.Client.Do(req)
 }
 
+// DeleteAutoDeployRule Remove an auto-deploy rule
+//
+// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+func (c *Client) DeleteAutoDeployRule(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAutoDeployRuleRequest(c.Server, serviceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListAutoDeployRules Auto-deploy rules of a service
 //
 // Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
@@ -2154,28 +1574,13 @@ func (c *Client) ListAutoDeployRules(ctx context.Context, serviceId string, reqE
 	return c.Client.Do(req)
 }
 
-// DeleteAutoDeployRule Remove an auto-deploy rule
-//
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `DeleteAutoDeployRule` operationId).
-func (c *Client) DeleteAutoDeployRule(ctx context.Context, serviceId string, environment string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAutoDeployRuleRequest(c.Server, serviceId, environment)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetAutoDeployRuleWithBody Deploy builds of a branch to an environment automatically
+// SetAutoDeployRuleWithBody Deploy builds of a branch automatically
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-func (c *Client) SetAutoDeployRuleWithBody(ctx context.Context, serviceId string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetAutoDeployRuleRequestWithBody(c.Server, serviceId, environment, contentType, body)
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+func (c *Client) SetAutoDeployRuleWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAutoDeployRuleRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2186,13 +1591,13 @@ func (c *Client) SetAutoDeployRuleWithBody(ctx context.Context, serviceId string
 	return c.Client.Do(req)
 }
 
-// SetAutoDeployRule Deploy builds of a branch to an environment automatically
+// SetAutoDeployRule Deploy builds of a branch automatically
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-func (c *Client) SetAutoDeployRule(ctx context.Context, serviceId string, environment string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetAutoDeployRuleRequest(c.Server, serviceId, environment, body)
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+func (c *Client) SetAutoDeployRule(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAutoDeployRuleRequest(c.Server, serviceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2208,6 +1613,153 @@ func (c *Client) SetAutoDeployRule(ctx context.Context, serviceId string, enviro
 // Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
 func (c *Client) ListBuilds(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListBuildsRequest(c.Server, serviceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetServiceConfig Values for a service
+//
+// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+func (c *Client) GetServiceConfig(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetServiceConfigRequest(c.Server, serviceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetServiceReplicasWithBody Set the number of service replicas
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+func (c *Client) SetServiceReplicasWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetServiceReplicasRequestWithBody(c.Server, serviceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetServiceReplicas Set the number of service replicas
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+func (c *Client) SetServiceReplicas(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetServiceReplicasRequest(c.Server, serviceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteServiceSecret Remove a service secret value
+//
+// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+func (c *Client) DeleteServiceSecret(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteServiceSecretRequest(c.Server, serviceId, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutServiceSecretWithBody Save a service secret value; it is never returned
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+func (c *Client) PutServiceSecretWithBody(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutServiceSecretRequestWithBody(c.Server, serviceId, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutServiceSecret Save a service secret value; it is never returned
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+func (c *Client) PutServiceSecret(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutServiceSecretRequest(c.Server, serviceId, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetServiceVariablesWithBody Replace the whole set of service variables
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+func (c *Client) SetServiceVariablesWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetServiceVariablesRequestWithBody(c.Server, serviceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetServiceVariables Replace the whole set of service variables
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+func (c *Client) SetServiceVariables(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetServiceVariablesRequest(c.Server, serviceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListServiceDatabases Databases of a service
+//
+// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+func (c *Client) ListServiceDatabases(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListServiceDatabasesRequest(c.Server, serviceId)
 	if err != nil {
 		return nil, err
 	}
@@ -2583,40 +2135,6 @@ func NewListDatabaseServersRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewUnassignDatabaseServerEnvironmentRequest constructs an http.Request for the UnassignDatabaseServerEnvironment method
-func NewUnassignDatabaseServerEnvironmentRequest(server string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/database-servers/%s/environment", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewListDomainZonesRequest constructs an http.Request for the ListDomainZones method
 func NewListDomainZonesRequest(server string) (*http.Request, error) {
 	var err error
@@ -2719,7 +2237,7 @@ func NewDeleteDomainZoneRequest(server string, slug string) (*http.Request, erro
 }
 
 // NewDeleteDomainZoneHostRequest constructs an http.Request for the DeleteDomainZoneHost method
-func NewDeleteDomainZoneHostRequest(server string, slug string, environment string) (*http.Request, error) {
+func NewDeleteDomainZoneHostRequest(server string, slug string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2729,19 +2247,12 @@ func NewDeleteDomainZoneHostRequest(server string, slug string, environment stri
 		return nil, err
 	}
 
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/hosts/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/host", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2760,18 +2271,18 @@ func NewDeleteDomainZoneHostRequest(server string, slug string, environment stri
 }
 
 // NewSetDomainZoneHostRequest calls the generic SetDomainZoneHost builder with application/json body
-func NewSetDomainZoneHostRequest(server string, slug string, environment string, body SetDomainZoneHostJSONRequestBody) (*http.Request, error) {
+func NewSetDomainZoneHostRequest(server string, slug string, body SetDomainZoneHostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewSetDomainZoneHostRequestWithBody(server, slug, environment, "application/json", bodyReader)
+	return NewSetDomainZoneHostRequestWithBody(server, slug, "application/json", bodyReader)
 }
 
 // NewSetDomainZoneHostRequestWithBody constructs an http.Request for the SetDomainZoneHost method, with any body, and a specified content type
-func NewSetDomainZoneHostRequestWithBody(server string, slug string, environment string, contentType string, body io.Reader) (*http.Request, error) {
+func NewSetDomainZoneHostRequestWithBody(server string, slug string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2781,19 +2292,12 @@ func NewSetDomainZoneHostRequestWithBody(server string, slug string, environment
 		return nil, err
 	}
 
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/hosts/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/host", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2809,487 +2313,6 @@ func NewSetDomainZoneHostRequestWithBody(server string, slug string, environment
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListEnvironmentsRequest constructs an http.Request for the ListEnvironments method
-func NewListEnvironmentsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateEnvironmentRequest calls the generic CreateEnvironment builder with application/json body
-func NewCreateEnvironmentRequest(server string, body CreateEnvironmentJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateEnvironmentRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateEnvironmentRequestWithBody constructs an http.Request for the CreateEnvironment method, with any body, and a specified content type
-func NewCreateEnvironmentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteEnvironmentRequest constructs an http.Request for the DeleteEnvironment method
-func NewDeleteEnvironmentRequest(server string, environment string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUnassignEnvironmentClusterRequest constructs an http.Request for the UnassignEnvironmentCluster method
-func NewUnassignEnvironmentClusterRequest(server string, environment string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/cluster", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAssignEnvironmentClusterRequest calls the generic AssignEnvironmentCluster builder with application/json body
-func NewAssignEnvironmentClusterRequest(server string, environment string, body AssignEnvironmentClusterJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAssignEnvironmentClusterRequestWithBody(server, environment, "application/json", bodyReader)
-}
-
-// NewAssignEnvironmentClusterRequestWithBody constructs an http.Request for the AssignEnvironmentCluster method, with any body, and a specified content type
-func NewAssignEnvironmentClusterRequestWithBody(server string, environment string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/cluster", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetServiceConfigRequest constructs an http.Request for the GetServiceConfig method
-func NewGetServiceConfigRequest(server string, environment string, serviceId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/services/%s/config", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSetServiceReplicasRequest calls the generic SetServiceReplicas builder with application/json body
-func NewSetServiceReplicasRequest(server string, environment string, serviceId string, body SetServiceReplicasJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSetServiceReplicasRequestWithBody(server, environment, serviceId, "application/json", bodyReader)
-}
-
-// NewSetServiceReplicasRequestWithBody constructs an http.Request for the SetServiceReplicas method, with any body, and a specified content type
-func NewSetServiceReplicasRequestWithBody(server string, environment string, serviceId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/services/%s/config/replicas", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteServiceSecretRequest constructs an http.Request for the DeleteServiceSecret method
-func NewDeleteServiceSecretRequest(server string, environment string, serviceId string, name string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/services/%s/config/secrets/%s", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPutServiceSecretRequest calls the generic PutServiceSecret builder with application/json body
-func NewPutServiceSecretRequest(server string, environment string, serviceId string, name string, body PutServiceSecretJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPutServiceSecretRequestWithBody(server, environment, serviceId, name, "application/json", bodyReader)
-}
-
-// NewPutServiceSecretRequestWithBody constructs an http.Request for the PutServiceSecret method, with any body, and a specified content type
-func NewPutServiceSecretRequestWithBody(server string, environment string, serviceId string, name string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/services/%s/config/secrets/%s", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewSetServiceVariablesRequest calls the generic SetServiceVariables builder with application/json body
-func NewSetServiceVariablesRequest(server string, environment string, serviceId string, body SetServiceVariablesJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSetServiceVariablesRequestWithBody(server, environment, serviceId, "application/json", bodyReader)
-}
-
-// NewSetServiceVariablesRequestWithBody constructs an http.Request for the SetServiceVariables method, with any body, and a specified content type
-func NewSetServiceVariablesRequestWithBody(server string, environment string, serviceId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/services/%s/config/variables", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListServiceDatabasesRequest constructs an http.Request for the ListServiceDatabases method
-func NewListServiceDatabasesRequest(server string, environment string, serviceId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/environments/%s/services/%s/databases", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -3550,6 +2573,40 @@ func NewRenameServiceRequestWithBody(server string, serviceId string, contentTyp
 	return req, nil
 }
 
+// NewDeleteAutoDeployRuleRequest constructs an http.Request for the DeleteAutoDeployRule method
+func NewDeleteAutoDeployRuleRequest(server string, serviceId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListAutoDeployRulesRequest constructs an http.Request for the ListAutoDeployRules method
 func NewListAutoDeployRulesRequest(server string, serviceId string) (*http.Request, error) {
 	var err error
@@ -3584,60 +2641,19 @@ func NewListAutoDeployRulesRequest(server string, serviceId string) (*http.Reque
 	return req, nil
 }
 
-// NewDeleteAutoDeployRuleRequest constructs an http.Request for the DeleteAutoDeployRule method
-func NewDeleteAutoDeployRuleRequest(server string, serviceId string, environment string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewSetAutoDeployRuleRequest calls the generic SetAutoDeployRule builder with application/json body
-func NewSetAutoDeployRuleRequest(server string, serviceId string, environment string, body SetAutoDeployRuleJSONRequestBody) (*http.Request, error) {
+func NewSetAutoDeployRuleRequest(server string, serviceId string, body SetAutoDeployRuleJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewSetAutoDeployRuleRequestWithBody(server, serviceId, environment, "application/json", bodyReader)
+	return NewSetAutoDeployRuleRequestWithBody(server, serviceId, "application/json", bodyReader)
 }
 
 // NewSetAutoDeployRuleRequestWithBody constructs an http.Request for the SetAutoDeployRule method, with any body, and a specified content type
-func NewSetAutoDeployRuleRequestWithBody(server string, serviceId string, environment string, contentType string, body io.Reader) (*http.Request, error) {
+func NewSetAutoDeployRuleRequestWithBody(server string, serviceId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -3647,19 +2663,12 @@ func NewSetAutoDeployRuleRequestWithBody(server string, serviceId string, enviro
 		return nil, err
 	}
 
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environment", environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3742,6 +2751,263 @@ func NewListBuildsRequest(server string, serviceId string, params *ListBuildsPar
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetServiceConfigRequest constructs an http.Request for the GetServiceConfig method
+func NewGetServiceConfigRequest(server string, serviceId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetServiceReplicasRequest calls the generic SetServiceReplicas builder with application/json body
+func NewSetServiceReplicasRequest(server string, serviceId string, body SetServiceReplicasJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetServiceReplicasRequestWithBody(server, serviceId, "application/json", bodyReader)
+}
+
+// NewSetServiceReplicasRequestWithBody constructs an http.Request for the SetServiceReplicas method, with any body, and a specified content type
+func NewSetServiceReplicasRequestWithBody(server string, serviceId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/replicas", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteServiceSecretRequest constructs an http.Request for the DeleteServiceSecret method
+func NewDeleteServiceSecretRequest(server string, serviceId string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/secrets/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutServiceSecretRequest calls the generic PutServiceSecret builder with application/json body
+func NewPutServiceSecretRequest(server string, serviceId string, name string, body PutServiceSecretJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutServiceSecretRequestWithBody(server, serviceId, name, "application/json", bodyReader)
+}
+
+// NewPutServiceSecretRequestWithBody constructs an http.Request for the PutServiceSecret method, with any body, and a specified content type
+func NewPutServiceSecretRequestWithBody(server string, serviceId string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/secrets/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSetServiceVariablesRequest calls the generic SetServiceVariables builder with application/json body
+func NewSetServiceVariablesRequest(server string, serviceId string, body SetServiceVariablesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetServiceVariablesRequestWithBody(server, serviceId, "application/json", bodyReader)
+}
+
+// NewSetServiceVariablesRequestWithBody constructs an http.Request for the SetServiceVariables method, with any body, and a specified content type
+func NewSetServiceVariablesRequestWithBody(server string, serviceId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/variables", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListServiceDatabasesRequest constructs an http.Request for the ListServiceDatabases method
+func NewListServiceDatabasesRequest(server string, serviceId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/databases", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -4076,18 +3342,6 @@ func NewListVersionsPageRequest(server string, serviceId string, params *ListVer
 
 		}
 
-		if params.Environment != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environment", *params.Environment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -4188,7 +3442,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
 	RenameCurrentOrganizationWithResponse(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error)
 
-	// ListClustersWithResponse Platform clusters and the environment the organization placed in each
+	// ListClustersWithResponse Platform clusters
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -4201,13 +3455,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
 	ListDatabaseServersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDatabaseServersResponse, error)
-
-	// UnassignDatabaseServerEnvironmentWithResponse Unassign a database server from an environment
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
-	UnassignDatabaseServerEnvironmentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UnassignDatabaseServerEnvironmentResponse, error)
 
 	// ListDomainZonesWithResponse Organization domain zones
 	//
@@ -4237,138 +3484,26 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
 	DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error)
 
-	// DeleteDomainZoneHostWithResponse Remove the base host of a zone in an environment
+	// DeleteDomainZoneHostWithResponse Remove the base host of a zone
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
-	DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error)
+	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+	DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error)
 
-	// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone in an environment
+	// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
 
-	// SetDomainZoneHostWithResponse Set the base host of a zone in an environment
+	// SetDomainZoneHostWithResponse Set the base host of a zone
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
-
-	// ListEnvironmentsWithResponse Organization environments
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
-	ListEnvironmentsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListEnvironmentsResponse, error)
-
-	// CreateEnvironmentWithBodyWithResponse Create an organization environment
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-	CreateEnvironmentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error)
-
-	// CreateEnvironmentWithResponse Create an organization environment
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-	CreateEnvironmentWithResponse(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error)
-
-	// DeleteEnvironmentWithResponse Delete an empty organization environment
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
-	DeleteEnvironmentWithResponse(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error)
-
-	// UnassignEnvironmentClusterWithResponse Remove an environment from its cluster
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/organizations/current/environments/{environment}/cluster (the `UnassignEnvironmentCluster` operationId).
-	UnassignEnvironmentClusterWithResponse(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*UnassignEnvironmentClusterResponse, error)
-
-	// AssignEnvironmentClusterWithBodyWithResponse Place an environment in a cluster
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-	AssignEnvironmentClusterWithBodyWithResponse(ctx context.Context, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignEnvironmentClusterResponse, error)
-
-	// AssignEnvironmentClusterWithResponse Place an environment in a cluster
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-	AssignEnvironmentClusterWithResponse(ctx context.Context, environment string, body AssignEnvironmentClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignEnvironmentClusterResponse, error)
-
-	// GetServiceConfigWithResponse Environment values for a service
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/config (the `GetServiceConfig` operationId).
-	GetServiceConfigWithResponse(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceConfigResponse, error)
-
-	// SetServiceReplicasWithBodyWithResponse Set the number of service replicas in an environment
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-	SetServiceReplicasWithBodyWithResponse(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error)
-
-	// SetServiceReplicasWithResponse Set the number of service replicas in an environment
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-	SetServiceReplicasWithResponse(ctx context.Context, environment string, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error)
-
-	// DeleteServiceSecretWithResponse Remove a service secret value
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
-	DeleteServiceSecretWithResponse(ctx context.Context, environment string, serviceId string, name string, reqEditors ...RequestEditorFn) (*DeleteServiceSecretResponse, error)
-
-	// PutServiceSecretWithBodyWithResponse Save a service secret value; it is never returned
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-	PutServiceSecretWithBodyWithResponse(ctx context.Context, environment string, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error)
-
-	// PutServiceSecretWithResponse Save a service secret value; it is never returned
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-	PutServiceSecretWithResponse(ctx context.Context, environment string, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error)
-
-	// SetServiceVariablesWithBodyWithResponse Replace the whole set of service environment variables
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-	SetServiceVariablesWithBodyWithResponse(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error)
-
-	// SetServiceVariablesWithResponse Replace the whole set of service environment variables
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-	SetServiceVariablesWithResponse(ctx context.Context, environment string, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error)
-
-	// ListServiceDatabasesWithResponse Databases of a service in an environment
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/databases (the `ListServiceDatabases` operationId).
-	ListServiceDatabasesWithResponse(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceDatabasesResponse, error)
+	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	SetDomainZoneHostWithResponse(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
 
 	// ListScmConnectionsWithResponse Organization connections to code hostings
 	//
@@ -4440,6 +3575,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
 	RenameServiceWithResponse(ctx context.Context, serviceId string, body RenameServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameServiceResponse, error)
 
+	// DeleteAutoDeployRuleWithResponse Remove an auto-deploy rule
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+	DeleteAutoDeployRuleWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteAutoDeployRuleResponse, error)
+
 	// ListAutoDeployRulesWithResponse Auto-deploy rules of a service
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -4447,26 +3589,19 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
 	ListAutoDeployRulesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListAutoDeployRulesResponse, error)
 
-	// DeleteAutoDeployRuleWithResponse Remove an auto-deploy rule
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `DeleteAutoDeployRule` operationId).
-	DeleteAutoDeployRuleWithResponse(ctx context.Context, serviceId string, environment string, reqEditors ...RequestEditorFn) (*DeleteAutoDeployRuleResponse, error)
-
-	// SetAutoDeployRuleWithBodyWithResponse Deploy builds of a branch to an environment automatically
+	// SetAutoDeployRuleWithBodyWithResponse Deploy builds of a branch automatically
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-	SetAutoDeployRuleWithBodyWithResponse(ctx context.Context, serviceId string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error)
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	SetAutoDeployRuleWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error)
 
-	// SetAutoDeployRuleWithResponse Deploy builds of a branch to an environment automatically
+	// SetAutoDeployRuleWithResponse Deploy builds of a branch automatically
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-	SetAutoDeployRuleWithResponse(ctx context.Context, serviceId string, environment string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error)
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	SetAutoDeployRuleWithResponse(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error)
 
 	// ListBuildsWithResponse Builds of a service, newest first
 	//
@@ -4474,6 +3609,69 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
 	ListBuildsWithResponse(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*ListBuildsResponse, error)
+
+	// GetServiceConfigWithResponse Values for a service
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+	GetServiceConfigWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceConfigResponse, error)
+
+	// SetServiceReplicasWithBodyWithResponse Set the number of service replicas
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	SetServiceReplicasWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error)
+
+	// SetServiceReplicasWithResponse Set the number of service replicas
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	SetServiceReplicasWithResponse(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error)
+
+	// DeleteServiceSecretWithResponse Remove a service secret value
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+	DeleteServiceSecretWithResponse(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*DeleteServiceSecretResponse, error)
+
+	// PutServiceSecretWithBodyWithResponse Save a service secret value; it is never returned
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	PutServiceSecretWithBodyWithResponse(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error)
+
+	// PutServiceSecretWithResponse Save a service secret value; it is never returned
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	PutServiceSecretWithResponse(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error)
+
+	// SetServiceVariablesWithBodyWithResponse Replace the whole set of service variables
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	SetServiceVariablesWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error)
+
+	// SetServiceVariablesWithResponse Replace the whole set of service variables
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	SetServiceVariablesWithResponse(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error)
+
+	// ListServiceDatabasesWithResponse Databases of a service
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+	ListServiceDatabasesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceDatabasesResponse, error)
 
 	// AdoptServiceRepositoryWithBodyWithResponse Link an existing repository of the connection to a service without one
 	//
@@ -4841,47 +4039,6 @@ func (r ListDatabaseServersResponse) ContentType() string {
 	return ""
 }
 
-type UnassignDatabaseServerEnvironmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UnassignDatabaseServerEnvironmentResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r UnassignDatabaseServerEnvironmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UnassignDatabaseServerEnvironmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UnassignDatabaseServerEnvironmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UnassignDatabaseServerEnvironmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListDomainZonesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -5102,513 +4259,6 @@ func (r SetDomainZoneHostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SetDomainZoneHostResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListEnvironmentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1ListEnvironmentsResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListEnvironmentsResponse) GetJSON200() *TraumtechPaasWorkloadsV1ListEnvironmentsResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListEnvironmentsResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListEnvironmentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListEnvironmentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListEnvironmentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListEnvironmentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateEnvironmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *TraumtechPaasWorkloadsV1CreateEnvironmentResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateEnvironmentResponse) GetJSON201() *TraumtechPaasWorkloadsV1CreateEnvironmentResponse {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateEnvironmentResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateEnvironmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateEnvironmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateEnvironmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateEnvironmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteEnvironmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteEnvironmentResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteEnvironmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteEnvironmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteEnvironmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteEnvironmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UnassignEnvironmentClusterResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UnassignEnvironmentClusterResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r UnassignEnvironmentClusterResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UnassignEnvironmentClusterResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UnassignEnvironmentClusterResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UnassignEnvironmentClusterResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AssignEnvironmentClusterResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1AssignEnvironmentResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AssignEnvironmentClusterResponse) GetJSON200() *TraumtechPaasWorkloadsV1AssignEnvironmentResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r AssignEnvironmentClusterResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r AssignEnvironmentClusterResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AssignEnvironmentClusterResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AssignEnvironmentClusterResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AssignEnvironmentClusterResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetServiceConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1GetServiceConfigResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetServiceConfigResponse) GetJSON200() *TraumtechPaasWorkloadsV1GetServiceConfigResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetServiceConfigResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetServiceConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetServiceConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetServiceConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetServiceConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SetServiceReplicasResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1SetServiceReplicasResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SetServiceReplicasResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetServiceReplicasResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r SetServiceReplicasResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r SetServiceReplicasResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SetServiceReplicasResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SetServiceReplicasResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SetServiceReplicasResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteServiceSecretResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteServiceSecretResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteServiceSecretResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteServiceSecretResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteServiceSecretResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteServiceSecretResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PutServiceSecretResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1PutServiceSecretResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PutServiceSecretResponse) GetJSON200() *TraumtechPaasWorkloadsV1PutServiceSecretResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r PutServiceSecretResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PutServiceSecretResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PutServiceSecretResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PutServiceSecretResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PutServiceSecretResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SetServiceVariablesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1SetServiceVariablesResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SetServiceVariablesResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetServiceVariablesResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r SetServiceVariablesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r SetServiceVariablesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SetServiceVariablesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SetServiceVariablesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SetServiceVariablesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListServiceDatabasesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasDatabasesV1ListDatabasesResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListServiceDatabasesResponse) GetJSON200() *TraumtechPaasDatabasesV1ListDatabasesResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListServiceDatabasesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListServiceDatabasesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListServiceDatabasesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListServiceDatabasesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListServiceDatabasesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -5999,6 +4649,47 @@ func (r RenameServiceResponse) ContentType() string {
 	return ""
 }
 
+type DeleteAutoDeployRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteAutoDeployRuleResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAutoDeployRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAutoDeployRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAutoDeployRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAutoDeployRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListAutoDeployRulesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6041,47 +4732,6 @@ func (r ListAutoDeployRulesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListAutoDeployRulesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteAutoDeployRuleResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteAutoDeployRuleResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteAutoDeployRuleResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAutoDeployRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteAutoDeployRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteAutoDeployRuleResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6178,6 +4828,287 @@ func (r ListBuildsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListBuildsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetServiceConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1GetServiceConfigResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetServiceConfigResponse) GetJSON200() *TraumtechPaasWorkloadsV1GetServiceConfigResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetServiceConfigResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetServiceConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetServiceConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetServiceConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetServiceConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetServiceReplicasResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1SetServiceReplicasResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetServiceReplicasResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetServiceReplicasResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SetServiceReplicasResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SetServiceReplicasResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetServiceReplicasResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetServiceReplicasResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetServiceReplicasResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteServiceSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteServiceSecretResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteServiceSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteServiceSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteServiceSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteServiceSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutServiceSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1PutServiceSecretResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutServiceSecretResponse) GetJSON200() *TraumtechPaasWorkloadsV1PutServiceSecretResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PutServiceSecretResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutServiceSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutServiceSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutServiceSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutServiceSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetServiceVariablesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasWorkloadsV1SetServiceVariablesResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetServiceVariablesResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetServiceVariablesResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SetServiceVariablesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r SetServiceVariablesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetServiceVariablesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetServiceVariablesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetServiceVariablesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListServiceDatabasesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraumtechPaasDatabasesV1ListDatabasesResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *CompositionProblemDetails
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListServiceDatabasesResponse) GetJSON200() *TraumtechPaasDatabasesV1ListDatabasesResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListServiceDatabasesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListServiceDatabasesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListServiceDatabasesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListServiceDatabasesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListServiceDatabasesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6639,7 +5570,7 @@ func (c *ClientWithResponses) RenameCurrentOrganizationWithResponse(ctx context.
 	return ParseRenameCurrentOrganizationResponse(rsp)
 }
 
-// ListClustersWithResponse Platform clusters and the environment the organization placed in each
+// ListClustersWithResponse Platform clusters
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -6663,19 +5594,6 @@ func (c *ClientWithResponses) ListDatabaseServersWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseListDatabaseServersResponse(rsp)
-}
-
-// UnassignDatabaseServerEnvironmentWithResponse Unassign a database server from an environment
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/organizations/current/database-servers/{id}/environment (the `UnassignDatabaseServerEnvironment` operationId).
-func (c *ClientWithResponses) UnassignDatabaseServerEnvironmentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UnassignDatabaseServerEnvironmentResponse, error) {
-	rsp, err := c.UnassignDatabaseServerEnvironment(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnassignDatabaseServerEnvironmentResponse(rsp)
 }
 
 // ListDomainZonesWithResponse Organization domain zones
@@ -6730,251 +5648,43 @@ func (c *ClientWithResponses) DeleteDomainZoneWithResponse(ctx context.Context, 
 	return ParseDeleteDomainZoneResponse(rsp)
 }
 
-// DeleteDomainZoneHostWithResponse Remove the base host of a zone in an environment
+// DeleteDomainZoneHostWithResponse Remove the base host of a zone
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `DeleteDomainZoneHost` operationId).
-func (c *ClientWithResponses) DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error) {
-	rsp, err := c.DeleteDomainZoneHost(ctx, slug, environment, reqEditors...)
+// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+func (c *ClientWithResponses) DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error) {
+	rsp, err := c.DeleteDomainZoneHost(ctx, slug, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseDeleteDomainZoneHostResponse(rsp)
 }
 
-// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone in an environment
+// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-func (c *ClientWithResponses) SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
-	rsp, err := c.SetDomainZoneHostWithBody(ctx, slug, environment, contentType, body, reqEditors...)
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+func (c *ClientWithResponses) SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
+	rsp, err := c.SetDomainZoneHostWithBody(ctx, slug, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseSetDomainZoneHostResponse(rsp)
 }
 
-// SetDomainZoneHostWithResponse Set the base host of a zone in an environment
+// SetDomainZoneHostWithResponse Set the base host of a zone
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/hosts/{environment} (the `SetDomainZoneHost` operationId).
-func (c *ClientWithResponses) SetDomainZoneHostWithResponse(ctx context.Context, slug string, environment string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
-	rsp, err := c.SetDomainZoneHost(ctx, slug, environment, body, reqEditors...)
+// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+func (c *ClientWithResponses) SetDomainZoneHostWithResponse(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
+	rsp, err := c.SetDomainZoneHost(ctx, slug, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseSetDomainZoneHostResponse(rsp)
-}
-
-// ListEnvironmentsWithResponse Organization environments
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/organizations/current/environments (the `ListEnvironments` operationId).
-func (c *ClientWithResponses) ListEnvironmentsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListEnvironmentsResponse, error) {
-	rsp, err := c.ListEnvironments(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListEnvironmentsResponse(rsp)
-}
-
-// CreateEnvironmentWithBodyWithResponse Create an organization environment
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-func (c *ClientWithResponses) CreateEnvironmentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error) {
-	rsp, err := c.CreateEnvironmentWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateEnvironmentResponse(rsp)
-}
-
-// CreateEnvironmentWithResponse Create an organization environment
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/organizations/current/environments (the `CreateEnvironment` operationId).
-func (c *ClientWithResponses) CreateEnvironmentWithResponse(ctx context.Context, body CreateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEnvironmentResponse, error) {
-	rsp, err := c.CreateEnvironment(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateEnvironmentResponse(rsp)
-}
-
-// DeleteEnvironmentWithResponse Delete an empty organization environment
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/organizations/current/environments/{environment} (the `DeleteEnvironment` operationId).
-func (c *ClientWithResponses) DeleteEnvironmentWithResponse(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*DeleteEnvironmentResponse, error) {
-	rsp, err := c.DeleteEnvironment(ctx, environment, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteEnvironmentResponse(rsp)
-}
-
-// UnassignEnvironmentClusterWithResponse Remove an environment from its cluster
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/organizations/current/environments/{environment}/cluster (the `UnassignEnvironmentCluster` operationId).
-func (c *ClientWithResponses) UnassignEnvironmentClusterWithResponse(ctx context.Context, environment string, reqEditors ...RequestEditorFn) (*UnassignEnvironmentClusterResponse, error) {
-	rsp, err := c.UnassignEnvironmentCluster(ctx, environment, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnassignEnvironmentClusterResponse(rsp)
-}
-
-// AssignEnvironmentClusterWithBodyWithResponse Place an environment in a cluster
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-func (c *ClientWithResponses) AssignEnvironmentClusterWithBodyWithResponse(ctx context.Context, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignEnvironmentClusterResponse, error) {
-	rsp, err := c.AssignEnvironmentClusterWithBody(ctx, environment, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAssignEnvironmentClusterResponse(rsp)
-}
-
-// AssignEnvironmentClusterWithResponse Place an environment in a cluster
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/cluster (the `AssignEnvironmentCluster` operationId).
-func (c *ClientWithResponses) AssignEnvironmentClusterWithResponse(ctx context.Context, environment string, body AssignEnvironmentClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignEnvironmentClusterResponse, error) {
-	rsp, err := c.AssignEnvironmentCluster(ctx, environment, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAssignEnvironmentClusterResponse(rsp)
-}
-
-// GetServiceConfigWithResponse Environment values for a service
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/config (the `GetServiceConfig` operationId).
-func (c *ClientWithResponses) GetServiceConfigWithResponse(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceConfigResponse, error) {
-	rsp, err := c.GetServiceConfig(ctx, environment, serviceId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetServiceConfigResponse(rsp)
-}
-
-// SetServiceReplicasWithBodyWithResponse Set the number of service replicas in an environment
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-func (c *ClientWithResponses) SetServiceReplicasWithBodyWithResponse(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error) {
-	rsp, err := c.SetServiceReplicasWithBody(ctx, environment, serviceId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetServiceReplicasResponse(rsp)
-}
-
-// SetServiceReplicasWithResponse Set the number of service replicas in an environment
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
-func (c *ClientWithResponses) SetServiceReplicasWithResponse(ctx context.Context, environment string, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error) {
-	rsp, err := c.SetServiceReplicas(ctx, environment, serviceId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetServiceReplicasResponse(rsp)
-}
-
-// DeleteServiceSecretWithResponse Remove a service secret value
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
-func (c *ClientWithResponses) DeleteServiceSecretWithResponse(ctx context.Context, environment string, serviceId string, name string, reqEditors ...RequestEditorFn) (*DeleteServiceSecretResponse, error) {
-	rsp, err := c.DeleteServiceSecret(ctx, environment, serviceId, name, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteServiceSecretResponse(rsp)
-}
-
-// PutServiceSecretWithBodyWithResponse Save a service secret value; it is never returned
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-func (c *ClientWithResponses) PutServiceSecretWithBodyWithResponse(ctx context.Context, environment string, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error) {
-	rsp, err := c.PutServiceSecretWithBody(ctx, environment, serviceId, name, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePutServiceSecretResponse(rsp)
-}
-
-// PutServiceSecretWithResponse Save a service secret value; it is never returned
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
-func (c *ClientWithResponses) PutServiceSecretWithResponse(ctx context.Context, environment string, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error) {
-	rsp, err := c.PutServiceSecret(ctx, environment, serviceId, name, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePutServiceSecretResponse(rsp)
-}
-
-// SetServiceVariablesWithBodyWithResponse Replace the whole set of service environment variables
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-func (c *ClientWithResponses) SetServiceVariablesWithBodyWithResponse(ctx context.Context, environment string, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error) {
-	rsp, err := c.SetServiceVariablesWithBody(ctx, environment, serviceId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetServiceVariablesResponse(rsp)
-}
-
-// SetServiceVariablesWithResponse Replace the whole set of service environment variables
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/organizations/current/environments/{environment}/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
-func (c *ClientWithResponses) SetServiceVariablesWithResponse(ctx context.Context, environment string, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error) {
-	rsp, err := c.SetServiceVariables(ctx, environment, serviceId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetServiceVariablesResponse(rsp)
-}
-
-// ListServiceDatabasesWithResponse Databases of a service in an environment
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/organizations/current/environments/{environment}/services/{service_id}/databases (the `ListServiceDatabases` operationId).
-func (c *ClientWithResponses) ListServiceDatabasesWithResponse(ctx context.Context, environment string, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceDatabasesResponse, error) {
-	rsp, err := c.ListServiceDatabases(ctx, environment, serviceId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListServiceDatabasesResponse(rsp)
 }
 
 // ListScmConnectionsWithResponse Organization connections to code hostings
@@ -7107,6 +5817,19 @@ func (c *ClientWithResponses) RenameServiceWithResponse(ctx context.Context, ser
 	return ParseRenameServiceResponse(rsp)
 }
 
+// DeleteAutoDeployRuleWithResponse Remove an auto-deploy rule
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+func (c *ClientWithResponses) DeleteAutoDeployRuleWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteAutoDeployRuleResponse, error) {
+	rsp, err := c.DeleteAutoDeployRule(ctx, serviceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAutoDeployRuleResponse(rsp)
+}
+
 // ListAutoDeployRulesWithResponse Auto-deploy rules of a service
 //
 // Returns a wrapper object for the known response body format(s).
@@ -7120,39 +5843,26 @@ func (c *ClientWithResponses) ListAutoDeployRulesWithResponse(ctx context.Contex
 	return ParseListAutoDeployRulesResponse(rsp)
 }
 
-// DeleteAutoDeployRuleWithResponse Remove an auto-deploy rule
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `DeleteAutoDeployRule` operationId).
-func (c *ClientWithResponses) DeleteAutoDeployRuleWithResponse(ctx context.Context, serviceId string, environment string, reqEditors ...RequestEditorFn) (*DeleteAutoDeployRuleResponse, error) {
-	rsp, err := c.DeleteAutoDeployRule(ctx, serviceId, environment, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteAutoDeployRuleResponse(rsp)
-}
-
-// SetAutoDeployRuleWithBodyWithResponse Deploy builds of a branch to an environment automatically
+// SetAutoDeployRuleWithBodyWithResponse Deploy builds of a branch automatically
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-func (c *ClientWithResponses) SetAutoDeployRuleWithBodyWithResponse(ctx context.Context, serviceId string, environment string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error) {
-	rsp, err := c.SetAutoDeployRuleWithBody(ctx, serviceId, environment, contentType, body, reqEditors...)
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+func (c *ClientWithResponses) SetAutoDeployRuleWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error) {
+	rsp, err := c.SetAutoDeployRuleWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseSetAutoDeployRuleResponse(rsp)
 }
 
-// SetAutoDeployRuleWithResponse Deploy builds of a branch to an environment automatically
+// SetAutoDeployRuleWithResponse Deploy builds of a branch automatically
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules/{environment} (the `SetAutoDeployRule` operationId).
-func (c *ClientWithResponses) SetAutoDeployRuleWithResponse(ctx context.Context, serviceId string, environment string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error) {
-	rsp, err := c.SetAutoDeployRule(ctx, serviceId, environment, body, reqEditors...)
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+func (c *ClientWithResponses) SetAutoDeployRuleWithResponse(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error) {
+	rsp, err := c.SetAutoDeployRule(ctx, serviceId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -7170,6 +5880,123 @@ func (c *ClientWithResponses) ListBuildsWithResponse(ctx context.Context, servic
 		return nil, err
 	}
 	return ParseListBuildsResponse(rsp)
+}
+
+// GetServiceConfigWithResponse Values for a service
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+func (c *ClientWithResponses) GetServiceConfigWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceConfigResponse, error) {
+	rsp, err := c.GetServiceConfig(ctx, serviceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetServiceConfigResponse(rsp)
+}
+
+// SetServiceReplicasWithBodyWithResponse Set the number of service replicas
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+func (c *ClientWithResponses) SetServiceReplicasWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error) {
+	rsp, err := c.SetServiceReplicasWithBody(ctx, serviceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetServiceReplicasResponse(rsp)
+}
+
+// SetServiceReplicasWithResponse Set the number of service replicas
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+func (c *ClientWithResponses) SetServiceReplicasWithResponse(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error) {
+	rsp, err := c.SetServiceReplicas(ctx, serviceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetServiceReplicasResponse(rsp)
+}
+
+// DeleteServiceSecretWithResponse Remove a service secret value
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+func (c *ClientWithResponses) DeleteServiceSecretWithResponse(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*DeleteServiceSecretResponse, error) {
+	rsp, err := c.DeleteServiceSecret(ctx, serviceId, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteServiceSecretResponse(rsp)
+}
+
+// PutServiceSecretWithBodyWithResponse Save a service secret value; it is never returned
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+func (c *ClientWithResponses) PutServiceSecretWithBodyWithResponse(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error) {
+	rsp, err := c.PutServiceSecretWithBody(ctx, serviceId, name, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutServiceSecretResponse(rsp)
+}
+
+// PutServiceSecretWithResponse Save a service secret value; it is never returned
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+func (c *ClientWithResponses) PutServiceSecretWithResponse(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error) {
+	rsp, err := c.PutServiceSecret(ctx, serviceId, name, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutServiceSecretResponse(rsp)
+}
+
+// SetServiceVariablesWithBodyWithResponse Replace the whole set of service variables
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+func (c *ClientWithResponses) SetServiceVariablesWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error) {
+	rsp, err := c.SetServiceVariablesWithBody(ctx, serviceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetServiceVariablesResponse(rsp)
+}
+
+// SetServiceVariablesWithResponse Replace the whole set of service variables
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+func (c *ClientWithResponses) SetServiceVariablesWithResponse(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error) {
+	rsp, err := c.SetServiceVariables(ctx, serviceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetServiceVariablesResponse(rsp)
+}
+
+// ListServiceDatabasesWithResponse Databases of a service
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+func (c *ClientWithResponses) ListServiceDatabasesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceDatabasesResponse, error) {
+	rsp, err := c.ListServiceDatabases(ctx, serviceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListServiceDatabasesResponse(rsp)
 }
 
 // AdoptServiceRepositoryWithBodyWithResponse Link an existing repository of the connection to a service without one
@@ -7513,35 +6340,6 @@ func ParseListDatabaseServersResponse(rsp *http.Response) (*ListDatabaseServersR
 	return response, nil
 }
 
-// ParseUnassignDatabaseServerEnvironmentResponse parses an HTTP response from a UnassignDatabaseServerEnvironmentWithResponse call
-func ParseUnassignDatabaseServerEnvironmentResponse(rsp *http.Response) (*UnassignDatabaseServerEnvironmentResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UnassignDatabaseServerEnvironmentResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseListDomainZonesResponse parses an HTTP response from a ListDomainZonesWithResponse call
 func ParseListDomainZonesResponse(rsp *http.Response) (*ListDomainZonesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -7682,357 +6480,6 @@ func ParseSetDomainZoneHostResponse(rsp *http.Response) (*SetDomainZoneHostRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TraumtechPaasWorkloadsV1SetDomainZoneHostResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListEnvironmentsResponse parses an HTTP response from a ListEnvironmentsWithResponse call
-func ParseListEnvironmentsResponse(rsp *http.Response) (*ListEnvironmentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListEnvironmentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1ListEnvironmentsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateEnvironmentResponse parses an HTTP response from a CreateEnvironmentWithResponse call
-func ParseCreateEnvironmentResponse(rsp *http.Response) (*CreateEnvironmentResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateEnvironmentResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest TraumtechPaasWorkloadsV1CreateEnvironmentResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteEnvironmentResponse parses an HTTP response from a DeleteEnvironmentWithResponse call
-func ParseDeleteEnvironmentResponse(rsp *http.Response) (*DeleteEnvironmentResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteEnvironmentResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUnassignEnvironmentClusterResponse parses an HTTP response from a UnassignEnvironmentClusterWithResponse call
-func ParseUnassignEnvironmentClusterResponse(rsp *http.Response) (*UnassignEnvironmentClusterResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UnassignEnvironmentClusterResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAssignEnvironmentClusterResponse parses an HTTP response from a AssignEnvironmentClusterWithResponse call
-func ParseAssignEnvironmentClusterResponse(rsp *http.Response) (*AssignEnvironmentClusterResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AssignEnvironmentClusterResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1AssignEnvironmentResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetServiceConfigResponse parses an HTTP response from a GetServiceConfigWithResponse call
-func ParseGetServiceConfigResponse(rsp *http.Response) (*GetServiceConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetServiceConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1GetServiceConfigResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSetServiceReplicasResponse parses an HTTP response from a SetServiceReplicasWithResponse call
-func ParseSetServiceReplicasResponse(rsp *http.Response) (*SetServiceReplicasResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SetServiceReplicasResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1SetServiceReplicasResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteServiceSecretResponse parses an HTTP response from a DeleteServiceSecretWithResponse call
-func ParseDeleteServiceSecretResponse(rsp *http.Response) (*DeleteServiceSecretResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteServiceSecretResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePutServiceSecretResponse parses an HTTP response from a PutServiceSecretWithResponse call
-func ParsePutServiceSecretResponse(rsp *http.Response) (*PutServiceSecretResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PutServiceSecretResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1PutServiceSecretResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSetServiceVariablesResponse parses an HTTP response from a SetServiceVariablesWithResponse call
-func ParseSetServiceVariablesResponse(rsp *http.Response) (*SetServiceVariablesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SetServiceVariablesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1SetServiceVariablesResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListServiceDatabasesResponse parses an HTTP response from a ListServiceDatabasesWithResponse call
-func ParseListServiceDatabasesResponse(rsp *http.Response) (*ListServiceDatabasesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListServiceDatabasesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasDatabasesV1ListDatabasesResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -8314,6 +6761,35 @@ func ParseRenameServiceResponse(rsp *http.Response) (*RenameServiceResponse, err
 	return response, nil
 }
 
+// ParseDeleteAutoDeployRuleResponse parses an HTTP response from a DeleteAutoDeployRuleWithResponse call
+func ParseDeleteAutoDeployRuleResponse(rsp *http.Response) (*DeleteAutoDeployRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAutoDeployRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAutoDeployRulesResponse parses an HTTP response from a ListAutoDeployRulesWithResponse call
 func ParseListAutoDeployRulesResponse(rsp *http.Response) (*ListAutoDeployRulesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -8334,35 +6810,6 @@ func ParseListAutoDeployRulesResponse(rsp *http.Response) (*ListAutoDeployRulesR
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteAutoDeployRuleResponse parses an HTTP response from a DeleteAutoDeployRuleWithResponse call
-func ParseDeleteAutoDeployRuleResponse(rsp *http.Response) (*DeleteAutoDeployRuleResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteAutoDeployRuleResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest CompositionProblemDetails
@@ -8425,6 +6872,200 @@ func ParseListBuildsResponse(rsp *http.Response) (*ListBuildsResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TraumtechPaasServicesV1ListBuildsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetServiceConfigResponse parses an HTTP response from a GetServiceConfigWithResponse call
+func ParseGetServiceConfigResponse(rsp *http.Response) (*GetServiceConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetServiceConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1GetServiceConfigResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetServiceReplicasResponse parses an HTTP response from a SetServiceReplicasWithResponse call
+func ParseSetServiceReplicasResponse(rsp *http.Response) (*SetServiceReplicasResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetServiceReplicasResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1SetServiceReplicasResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteServiceSecretResponse parses an HTTP response from a DeleteServiceSecretWithResponse call
+func ParseDeleteServiceSecretResponse(rsp *http.Response) (*DeleteServiceSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteServiceSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutServiceSecretResponse parses an HTTP response from a PutServiceSecretWithResponse call
+func ParsePutServiceSecretResponse(rsp *http.Response) (*PutServiceSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutServiceSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1PutServiceSecretResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetServiceVariablesResponse parses an HTTP response from a SetServiceVariablesWithResponse call
+func ParseSetServiceVariablesResponse(rsp *http.Response) (*SetServiceVariablesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetServiceVariablesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasWorkloadsV1SetServiceVariablesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest CompositionProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListServiceDatabasesResponse parses an HTTP response from a ListServiceDatabasesWithResponse call
+func ParseListServiceDatabasesResponse(rsp *http.Response) (*ListServiceDatabasesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListServiceDatabasesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraumtechPaasDatabasesV1ListDatabasesResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

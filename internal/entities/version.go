@@ -1,36 +1,21 @@
 package entities
 
 import (
-	"regexp"
 	"sort"
 	"strings"
 	"time"
 )
 
-// Version — зафиксированная в реестре версия сервиса. Версия принадлежит
-// окружению (DEP-08): одна развёрнутая ревизия — одна версия окружения. CLI
-// публикует её из процесса выкатки и отдаёт ID следующему шагу (привязке
-// протокола к версии).
+// Version — зафиксированная в реестре версия сервиса. Нумерация версий сквозная
+// по сервису. CLI публикует её из процесса выкатки и отдаёт ID следующему шагу
+// (привязке протокола к версии).
 type Version struct {
 	ID             string
-	Environment    string
 	Number         int
 	CommitRevision string
 	// Branch — ветка сборки (DEP-17); пусто — публиковали без неё.
 	Branch    string
 	CreatedAt time.Time
-}
-
-var environmentNameRe = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
-
-// ValidateEnvironment отсекает имя окружения не по правилам платформы до
-// обращения к ней. Набор окружений заводит организация (DEP-27): есть ли
-// такое окружение, проверяет платформа.
-func ValidateEnvironment(environment string) error {
-	if len(environment) > 32 || !environmentNameRe.MatchString(environment) || environment == DefaultEnvironmentKey {
-		return ErrUnknownEnvironment
-	}
-	return nil
 }
 
 // VersionForm — форма сервиса из файла сервиса (DEP-02): набор процессов, из
@@ -39,13 +24,16 @@ func ValidateEnvironment(environment string) error {
 // собирает и передаёт.
 type VersionForm struct {
 	Processes []ProcessForm
-	// Variables/Replicas — значения, объявленные манифестом и уже разрешённые
-	// под окружение версии (DEP-14/15). Пусто и ноль — версия их не объявляет.
+	// Databases/Buckets — потребности в базах и бакетах, объявленные манифестом.
+	Databases []DatabaseForm
+	Buckets   []BucketForm
+	// Variables/Replicas — значения, объявленные манифестом (DEP-14/15).
+	// Пусто и ноль — версия их не объявляет.
 	Variables []FormVariable
 	Replicas  int
 }
 
-// FormVariable — объявленная переменная окружения; секретов среди них нет.
+// FormVariable — объявленная переменная; секретов среди них нет.
 type FormVariable struct {
 	Name  string
 	Value string
@@ -113,7 +101,7 @@ type RouteForm struct {
 	Aliases   []RouteAlias
 }
 
-// Build — сборка ветки на платформе (DEP-18): артефакт без окружения.
+// Build — сборка ветки на платформе (DEP-18): артефакт сборки.
 type Build struct {
 	ID             string
 	CommitRevision string
@@ -121,9 +109,8 @@ type Build struct {
 	CreatedAt      time.Time
 }
 
-// BuildRequest — что публикуем как сборку: ревизия, ветка, образ, форма со
-// всеми секциями окружений и контракт. Окружения здесь нет — его выбирает
-// выкатка, она же разрешает секции.
+// BuildRequest — что публикуем как сборку: ревизия, ветка, образ, форма и
+// контракт.
 type BuildRequest struct {
 	CommitRevision string
 	Branch         string
@@ -151,9 +138,6 @@ func (r BuildRequest) Validate() error {
 	if strings.TrimSpace(r.CommitRevision) == "" {
 		return ErrEmptyCommitRevision
 	}
-	if r.Form != nil {
-		return r.Form.Validate()
-	}
 	return nil
 }
 
@@ -171,11 +155,8 @@ func (r VersionRequest) Validate() error {
 	return nil
 }
 
-// FormDeclaration — форма, как она объявлена в файле сервиса: процессы и значения
-// по окружениям (DEP-14/15). Публикуется не она, а разрешённая под конкретное
-// окружение VersionForm — версия принадлежит окружению (DEP-08), поэтому
-// слияние делает публикующий, а платформа получает готовые значения и не
-// хранит правило слияния.
+// FormDeclaration — форма, как она объявлена в файле сервиса: процессы,
+// потребности в базах и бакетах, переменные и число реплик.
 type FormDeclaration struct {
 	Processes []ProcessForm
 	// Databases — потребности в базах (DB-03), как объявлены [[databases]].
@@ -183,34 +164,16 @@ type FormDeclaration struct {
 	Databases []DatabaseForm
 	// Buckets — потребности в бакетах (OBJ-06), как объявлены [[buckets]].
 	Buckets []BucketForm
-	// Environments — секции [env.*]: ключ DefaultEnvironmentKey несёт общие
-	// значения, остальные ключи — окружения платформы.
-	Environments map[string]EnvironmentValues
-}
-
-// EnvironmentValues — значения одной секции [env.*].
-type EnvironmentValues struct {
+	// Variables — переменные, объявленные в [variables].
 	Variables map[string]string
-	// Replicas 0 — секция числа реплик не задаёт.
+	// Replicas 0 — число реплик не задано.
 	Replicas int
-	// Databases — переопределения СУБД по имени базы
-	// ([env.<окружение>.databases.<имя>]).
-	Databases map[string]DatabaseOverride
-	// Buckets — переопределения хранилища и размера по имени бакета
-	// ([env.<окружение>.buckets.<имя>]).
-	Buckets map[string]BucketOverride
 }
 
 // BucketForm — потребность в бакете: имя внутри сервиса (пусто — default),
 // объектное хранилище организации и размер (5Gi).
 type BucketForm struct {
 	Name   string
-	Server string
-	Size   string
-}
-
-// BucketOverride — окружение меняет хранилище и/или размер одного бакета.
-type BucketOverride struct {
 	Server string
 	Size   string
 }
@@ -225,58 +188,25 @@ type DatabaseForm struct {
 	Variable string
 }
 
-// DatabaseOverride — окружение меняет только «где заводить» для одной базы.
-type DatabaseOverride struct {
-	Server string
-}
-
-// DefaultEnvironmentKey — секция общих значений: [env.default].
-const DefaultEnvironmentKey = "default"
-
-// Validate отсекает секции с именем не по правилам окружений до обращения к
-// платформе; секцию для окружения, которого нет у организации, отклонит
-// платформа при публикации.
-func (d *FormDeclaration) Validate() error {
-	for name := range d.Environments {
-		if name == DefaultEnvironmentKey {
-			continue
-		}
-		if err := ValidateEnvironment(name); err != nil {
-			return ErrUnknownFormEnvironment
-		}
-	}
-	return nil
-}
-
-// Resolve — форма для публикации в конкретное окружение: общие значения из
-// [env.default], поверх — [env.<окружение>]. Переменные сливаются по имени:
-// секция окружения перебивает одноимённое общее значение, остальные остаются.
-func (d *FormDeclaration) Resolve(environment string) *VersionForm {
-	form := &VersionForm{Processes: d.Processes}
-
-	merged := map[string]string{}
-	for _, key := range []string{DefaultEnvironmentKey, environment} {
-		values, ok := d.Environments[key]
-		if !ok {
-			continue
-		}
-		for name, value := range values.Variables {
-			merged[name] = value
-		}
-		if values.Replicas != 0 {
-			form.Replicas = values.Replicas
-		}
+// Resolve — форма для публикации версии: объявленные значения переносятся как
+// есть, без слияния и переопределений.
+func (d *FormDeclaration) Resolve() *VersionForm {
+	form := &VersionForm{
+		Processes: d.Processes,
+		Databases: d.Databases,
+		Buckets:   d.Buckets,
+		Replicas:  d.Replicas,
 	}
 
-	// Порядок детерминирован: иначе одна и та же ревизия публиковала бы разные
-	// формы от запуска к запуску.
-	names := make([]string, 0, len(merged))
-	for name := range merged {
+	// Порядок переменных детерминирован: иначе одна и та же ревизия публиковала
+	// бы разные формы от запуска к запуску.
+	names := make([]string, 0, len(d.Variables))
+	for name := range d.Variables {
 		names = append(names, name)
 	}
 	sort.Strings(names)
 	for _, name := range names {
-		form.Variables = append(form.Variables, FormVariable{Name: name, Value: merged[name]})
+		form.Variables = append(form.Variables, FormVariable{Name: name, Value: d.Variables[name]})
 	}
 	return form
 }

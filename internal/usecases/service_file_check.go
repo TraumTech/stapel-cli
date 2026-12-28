@@ -56,11 +56,6 @@ func (uc *CheckServiceFileUseCase) Execute(ctx context.Context, in CheckServiceF
 	if err != nil {
 		return nil, err
 	}
-	if declaration != nil {
-		if err := declaration.Validate(); err != nil {
-			return nil, err
-		}
-	}
 
 	result := &CheckServiceFileResult{Path: in.Path, Service: name}
 	// Контракт часто собирается в CI и в рабочей копии отсутствует — это

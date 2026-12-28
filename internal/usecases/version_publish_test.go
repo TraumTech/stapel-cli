@@ -38,7 +38,7 @@ func newPublishFixture(t *testing.T) *publishFixture {
 }
 
 func (f *publishFixture) input() PublishVersionInput {
-	return PublishVersionInput{CommitRevision: "abc123", Environment: "prod", ManifestPath: "protocols.toml", FormPath: "paas.toml"}
+	return PublishVersionInput{CommitRevision: "abc123", ManifestPath: "protocols.toml", FormPath: "paas.toml"}
 }
 
 func (f *publishFixture) expectResolved() {
@@ -53,7 +53,7 @@ func TestPublishVersionExecute_Success(t *testing.T) {
 	f.expectResolved()
 	// paas.toml отсутствует — публикация без формы, как раньше.
 	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(nil, nil)
-	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "prod", "abc123", "", "", nil).Return(version, nil)
+	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "abc123", "", "", nil).Return(version, nil)
 
 	got, err := f.uc.Execute(context.Background(), f.input())
 
@@ -69,8 +69,8 @@ func TestPublishVersionExecute_WithForm(t *testing.T) {
 
 	f.expectResolved()
 	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(declaration, nil)
-	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "prod", "abc123", "", "ghcr.io/traumtech/svc:sha",
-		declaration.Resolve("prod")).Return(version, nil)
+	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "abc123", "", "ghcr.io/traumtech/svc:sha",
+		declaration.Resolve()).Return(version, nil)
 
 	in := f.input()
 	in.Image = "ghcr.io/traumtech/svc:sha"
@@ -128,54 +128,37 @@ func TestPublishVersionExecute_SourceError(t *testing.T) {
 
 	f.expectResolved()
 	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(nil, nil)
-	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "prod", "abc123", "", "", nil).Return(nil, srcErr)
+	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "abc123", "", "", nil).Return(nil, srcErr)
 
 	_, err := f.uc.Execute(context.Background(), f.input())
 
 	assert.ErrorIs(t, err, srcErr)
 }
 
-// Имя окружения не по правилам отсекается до чтения манифеста и сети (DEP-08).
-func TestPublishVersionExecute_UnknownEnvironment(t *testing.T) {
-	f := newPublishFixture(t)
-	in := f.input()
-	in.Environment = "Q A"
-
-	_, err := f.uc.Execute(context.Background(), in)
-
-	assert.ErrorIs(t, err, entities.ErrUnknownEnvironment)
-}
-
-// Значения окружений разрешаются при публикации: версия принадлежит окружению,
-// поэтому платформа получает готовый набор, а не правило слияния (DEP-14/15).
-func TestPublishVersionExecute_ResolvesEnvironmentValues(t *testing.T) {
+// Верхнеуровневые значения формы едут с версией как объявлены, порядок
+// переменных детерминирован.
+func TestPublishVersionExecute_CarriesDeclaredValues(t *testing.T) {
 	f := newPublishFixture(t)
 	declaration := &entities.FormDeclaration{
 		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
-		Environments: map[string]entities.EnvironmentValues{
-			entities.DefaultEnvironmentKey: {
-				Variables: map[string]string{"LOG_LEVEL": "info", "REGION": "ru"},
-				Replicas:  1,
-			},
-			"prod": {
-				Variables: map[string]string{"LOG_LEVEL": "warn"},
-				Replicas:  2,
-			},
-		},
+		Databases: []entities.DatabaseForm{{Name: "main", Engine: "postgres"}},
+		Buckets:   []entities.BucketForm{{Name: "media", Server: "s3", Size: "5Gi"}},
+		Variables: map[string]string{"LOG_LEVEL": "warn", "REGION": "ru"},
+		Replicas:  2,
 	}
 	version := &entities.Version{ID: "ver-1", Number: 9, CommitRevision: "abc123"}
 
 	f.expectResolved()
 	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(declaration, nil)
-	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "prod", "abc123", "", "img", gomock.Any()).
-		DoAndReturn(func(_ context.Context, _, _, _, _, _ string, form *entities.VersionForm) (*entities.Version, error) {
-			// Переопределение перебивает одноимённое общее значение, остальные
-			// общие остаются; порядок детерминирован.
+	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "abc123", "", "img", gomock.Any()).
+		DoAndReturn(func(_ context.Context, _, _, _, _ string, form *entities.VersionForm) (*entities.Version, error) {
 			assert.Equal(t, []entities.FormVariable{
 				{Name: "LOG_LEVEL", Value: "warn"},
 				{Name: "REGION", Value: "ru"},
 			}, form.Variables)
 			assert.Equal(t, 2, form.Replicas)
+			assert.Equal(t, declaration.Databases, form.Databases)
+			assert.Equal(t, declaration.Buckets, form.Buckets)
 			return version, nil
 		})
 
@@ -186,32 +169,14 @@ func TestPublishVersionExecute_ResolvesEnvironmentValues(t *testing.T) {
 	require.NoError(t, err)
 }
 
-// Секция [env.<имя>] с именем, которым окружение быть не может, — ошибка;
-// молча никуда не доехать она не должна.
-func TestPublishVersionExecute_UnknownFormEnvironment(t *testing.T) {
-	f := newPublishFixture(t)
-
-	f.expectResolved()
-	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(&entities.FormDeclaration{
-		Processes:    []entities.ProcessForm{{Name: "server"}},
-		Environments: map[string]entities.EnvironmentValues{"Prod!": {Replicas: 2}},
-	}, nil)
-
-	in := f.input()
-	in.Image = "img"
-	_, err := f.uc.Execute(context.Background(), in)
-
-	assert.ErrorIs(t, err, entities.ErrUnknownFormEnvironment)
-}
-
 // Ветку сообщает пайплайн, а не сам CLI: в CI рабочая копия бывает detached,
 // и «текущая ветка» там врёт.
 func TestPublishVersionPassesBranch(t *testing.T) {
 	f := newPublishFixture(t)
-	version := &entities.Version{ID: "ver-1", Number: 1, Environment: "prod", Branch: "feature/x"}
+	version := &entities.Version{ID: "ver-1", Number: 1, Branch: "feature/x"}
 	f.expectResolved()
 	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(nil, nil)
-	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "prod", "abc123", "feature/x", "", nil).Return(version, nil)
+	f.publisher.EXPECT().PublishVersion(gomock.Any(), "svc", "abc123", "feature/x", "", nil).Return(version, nil)
 
 	in := f.input()
 	in.Branch = "feature/x"

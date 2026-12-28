@@ -41,17 +41,14 @@ func (f *buildFixture) expectResolved(manifest *entities.Manifest) {
 	f.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"paas-backend"}).Return(map[string]string{"paas-backend": "svc"}, nil)
 }
 
-// Секции окружений едут неразрешёнными: сливает их выкатка, когда окружение
-// выбрано (в отличие от публикации версии, где сливал публикующий).
-func TestPublishBuildKeepsEnvironmentSections(t *testing.T) {
+// Верхнеуровневые значения формы едут со сборкой как объявлены.
+func TestPublishBuildCarriesDeclaredValues(t *testing.T) {
 	f := newBuildFixture(t)
 	f.expectResolved(nameManifest())
 	declaration := &entities.FormDeclaration{
 		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
-		Environments: map[string]entities.EnvironmentValues{
-			entities.DefaultEnvironmentKey: {Variables: map[string]string{"LOG_LEVEL": "info"}},
-			"prod":                         {Replicas: 2},
-		},
+		Variables: map[string]string{"LOG_LEVEL": "info"},
+		Replicas:  2,
 	}
 	f.forms.EXPECT().Read(gomock.Any(), "paas.toml").Return(declaration, nil)
 

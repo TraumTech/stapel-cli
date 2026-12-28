@@ -3,25 +3,23 @@ package entities
 import (
 	"fmt"
 	"slices"
-	"sort"
 )
 
 // PlatformUIURL — интерфейс платформы: туда ведут подсказки «где завести».
 const PlatformUIURL = "https://stapel.sh"
 
 // Inventory — что заведено в организации из того, на что ссылается файл
-// сервиса: окружения, доменные зоны, СУБД и хранилища (TRA-556).
+// сервиса: доменные зоны, СУБД и хранилища (TRA-556).
 type Inventory struct {
-	Environments []string
-	Zones        []string
-	Servers      []string
+	Zones   []string
+	Servers []string
 }
 
 // MissingReference — файл сервиса ссылается на то, чего в организации нет.
 type MissingReference struct {
-	// What — чего нет: «окружение staging».
+	// What — чего нет: «domain zone main».
 	What string
-	// Where — где в файле на это ссылаются: «секция [env.staging]».
+	// Where — где в файле на это ссылаются: «zone of process "web"».
 	Where string
 	// Remedy — где это завести.
 	Remedy string
@@ -32,26 +30,9 @@ func (m MissingReference) String() string {
 }
 
 // MissingReferences сверяет ссылки формы с заведённым в организации. Порядок —
-// как в файле: окружения, зоны процессов, СУБД баз, хранилища бакетов.
+// как в файле: зоны процессов, СУБД баз, хранилища бакетов.
 func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingReference {
 	var missing []MissingReference
-
-	environments := make([]string, 0, len(d.Environments))
-	for name := range d.Environments {
-		if name != DefaultEnvironmentKey {
-			environments = append(environments, name)
-		}
-	}
-	sort.Strings(environments)
-	for _, name := range environments {
-		if !slices.Contains(inventory.Environments, name) {
-			missing = append(missing, MissingReference{
-				What:   "environment " + name,
-				Where:  fmt.Sprintf("section [env.%s]", name),
-				Remedy: "environments are created at " + PlatformUIURL + "/clusters",
-			})
-		}
-	}
 
 	zone := func(name, where string) {
 		if name == "" || slices.Contains(inventory.Zones, name) {
@@ -92,23 +73,5 @@ func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingRefere
 	for _, b := range d.Buckets {
 		server(b.Server, fmt.Sprintf("server of bucket %q", b.Name))
 	}
-	for _, environment := range append([]string{DefaultEnvironmentKey}, environments...) {
-		values := d.Environments[environment]
-		for _, name := range sortedKeys(values.Databases) {
-			server(values.Databases[name].Server, fmt.Sprintf("server in [env.%s.databases.%s]", environment, name))
-		}
-		for _, name := range sortedKeys(values.Buckets) {
-			server(values.Buckets[name].Server, fmt.Sprintf("server in [env.%s.buckets.%s]", environment, name))
-		}
-	}
 	return missing
-}
-
-func sortedKeys[V any](m map[string]V) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
-	return keys
 }

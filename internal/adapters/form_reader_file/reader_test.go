@@ -74,8 +74,8 @@ func TestReadFormManifestWithoutProcesses(t *testing.T) {
 	assert.Nil(t, form)
 }
 
-// Объявление баз (DB-03) читается как есть: список [[databases]] и
-// переопределение СУБД в секции окружения; правила — у платформы.
+// Объявление баз (DB-03) читается как есть: список [[databases]]; правила — у
+// платформы.
 func TestReadFormDatabases(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
@@ -94,9 +94,6 @@ name = "reports"
 engine = "postgres"
 server = "paas-postgres"
 variable = "REPORTS_DSN"
-
-[env.dev.databases.main]
-server = "dev-pg"
 `), 0o600))
 
 	declaration, err := New().Read(context.Background(), path)
@@ -107,11 +104,10 @@ server = "dev-pg"
 		{Name: "main", Engine: "postgres", Server: "paas-postgres"},
 		{Name: "reports", Engine: "postgres", Server: "paas-postgres", Variable: "REPORTS_DSN"},
 	}, declaration.Databases)
-	assert.Equal(t, map[string]entities.DatabaseOverride{"main": {Server: "dev-pg"}}, declaration.Environments["dev"].Databases)
 }
 
 // Объявление бакетов (OBJ-06) читается как есть: безымянный бакет остаётся
-// с пустым именем, переопределение может менять только размер.
+// с пустым именем.
 func TestReadFormBuckets(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
@@ -128,13 +124,6 @@ size = "20Gi"
 name = "media"
 server = "prod-s3"
 size = "5Gi"
-
-[env.dev.buckets.default]
-server = "dev-s3"
-size = "1Gi"
-
-[env.dev.buckets.media]
-size = "1Gi"
 `), 0o600))
 
 	declaration, err := New().Read(context.Background(), path)
@@ -145,52 +134,37 @@ size = "1Gi"
 		{Server: "prod-s3", Size: "20Gi"},
 		{Name: "media", Server: "prod-s3", Size: "5Gi"},
 	}, declaration.Buckets)
-	assert.Equal(t, map[string]entities.BucketOverride{
-		"default": {Server: "dev-s3", Size: "1Gi"},
-		"media":   {Size: "1Gi"},
-	}, declaration.Environments["dev"].Buckets)
 }
 
-// Секции [env.default] и [env.<окружение>] читаются как объявлены: разрешает
-// их use case, зная окружение публикуемой версии (DEP-14/15).
-func TestReadFormEnvironmentSections(t *testing.T) {
+// Верхнеуровневые replicas и [variables] читаются как объявлены (DEP-14/15).
+func TestReadFormVariablesAndReplicas(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
+replicas = 2
+
+[variables]
+LOG_LEVEL = "warn"
+REGION = "ru"
+
 [[processes]]
 name = "server"
 listen = 9090
-
-[env.default]
-replicas = 1
-
-[env.default.variables]
-LOG_LEVEL = "info"
-
-[env.prod]
-replicas = 2
-
-[env.prod.variables]
-LOG_LEVEL = "warn"
 `), 0o600))
 
 	declaration, err := New().Read(context.Background(), path)
 
 	require.NoError(t, err)
 	require.NotNil(t, declaration)
-	assert.Equal(t, entities.EnvironmentValues{
-		Variables: map[string]string{"LOG_LEVEL": "info"},
-		Replicas:  1,
-	}, declaration.Environments[entities.DefaultEnvironmentKey])
+	assert.Equal(t, map[string]string{"LOG_LEVEL": "warn", "REGION": "ru"}, declaration.Variables)
+	assert.Equal(t, 2, declaration.Replicas)
 
-	form := declaration.Resolve("prod")
-	assert.Equal(t, []entities.FormVariable{{Name: "LOG_LEVEL", Value: "warn"}}, form.Variables)
+	form := declaration.Resolve()
+	assert.Equal(t, []entities.FormVariable{
+		{Name: "LOG_LEVEL", Value: "warn"},
+		{Name: "REGION", Value: "ru"},
+	}, form.Variables)
 	assert.Equal(t, 2, form.Replicas)
-
-	// Окружение без своей секции получает только общие значения.
-	dev := declaration.Resolve("dev")
-	assert.Equal(t, []entities.FormVariable{{Name: "LOG_LEVEL", Value: "info"}}, dev.Variables)
-	assert.Equal(t, 1, dev.Replicas)
 }
 
 // Дополнительные входы на внутренние порты и потоковость (TRA-509).
@@ -390,10 +364,10 @@ func TestReadFormNoServiceFile(t *testing.T) {
 // TRA-554/AC-1: незнакомый ключ формы — ошибка чтения, а не молчаливый пропуск.
 func TestReadFormUnknownKey(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "paas.toml")
-	require.NoError(t, os.WriteFile(path, []byte("[[processes]]\nname = \"server\"\n\n[env.prod]\nreplica = 2\n"), 0o644))
+	require.NoError(t, os.WriteFile(path, []byte("[[processes]]\nname = \"server\"\nreplicas = 2\n"), 0o644))
 
 	_, err := New().Read(context.Background(), path)
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "line 5: env.prod.replica — did you mean replicas")
+	assert.Contains(t, err.Error(), "line 3: processes.replicas — key replicas is set in the file root")
 }

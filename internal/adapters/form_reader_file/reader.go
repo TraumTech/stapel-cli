@@ -99,27 +99,12 @@ func (r *Reader) Read(_ context.Context, path string) (*entities.FormDeclaration
 	for _, b := range file.Buckets {
 		declaration.Buckets = append(declaration.Buckets, entities.BucketForm{Name: b.Name, Server: b.Server, Size: b.Size})
 	}
-	for name, values := range file.Env {
-		if declaration.Environments == nil {
-			declaration.Environments = make(map[string]entities.EnvironmentValues, len(file.Env))
+	if len(file.Variables) > 0 {
+		declaration.Variables = make(map[string]string, len(file.Variables))
+		for name, value := range file.Variables {
+			declaration.Variables[name] = value
 		}
-		section := entities.EnvironmentValues{
-			Variables: values.Variables,
-			Replicas:  values.Replicas,
-		}
-		for database, override := range values.Databases {
-			if section.Databases == nil {
-				section.Databases = make(map[string]entities.DatabaseOverride, len(values.Databases))
-			}
-			section.Databases[database] = entities.DatabaseOverride{Server: override.Server}
-		}
-		for bucket, override := range values.Buckets {
-			if section.Buckets == nil {
-				section.Buckets = make(map[string]entities.BucketOverride, len(values.Buckets))
-			}
-			section.Buckets[bucket] = entities.BucketOverride{Server: override.Server, Size: override.Size}
-		}
-		declaration.Environments[name] = section
 	}
+	declaration.Replicas = file.Replicas
 	return declaration, nil
 }

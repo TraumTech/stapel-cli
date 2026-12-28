@@ -181,7 +181,7 @@ func tags(t reflect.Type) []string {
 }
 
 // homes — для каждого известного ключа секции, где он задаётся:
-// replicas → [env.<окружение>].
+// replicas → корень файла.
 var homes = func() func() map[string][]string {
 	var index map[string][]string
 	return func() map[string][]string {

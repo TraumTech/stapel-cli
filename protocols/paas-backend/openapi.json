@@ -1,36 +1,170 @@
 {
   "components": {
     "schemas": {
-      "AccessRuleResponse": {
+      "AdoptServiceRepositoryInputBody": {
         "additionalProperties": false,
         "properties": {
-          "api_groups": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "comment": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/AdoptServiceRepositoryInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
             "type": "string"
           },
-          "resources": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
+          "repo_name": {
+            "description": "Name of an existing repository in the connected organization; with several connections — owner/name, to choose which of them to search (REPO-11)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_name"
+        ],
+        "type": "object"
+      },
+      "AutoDeployOutcomeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
           },
-          "verbs": {
+          "commit_revision": {
+            "description": "Revision the rule triggered on",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Reason for the failure or rejection",
+            "type": "string"
+          },
+          "status": {
+            "description": "deployed — the cluster accepted the deployment; failed — the deployment did not happen; rejected — the build was not accepted at publication",
+            "enum": [
+              "deployed",
+              "failed",
+              "rejected"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "commit_revision",
+          "status",
+          "at"
+        ],
+        "type": "object"
+      },
+      "AutoDeployRuleResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/AutoDeployRuleResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "branch": {
+            "description": "Branch whose builds are deployed",
+            "type": "string"
+          },
+          "last_outcome": {
+            "$ref": "#/components/schemas/AutoDeployOutcomeResponse",
+            "description": "Outcome of the last trigger; absent until the rule has triggered"
+          }
+        },
+        "required": [
+          "branch"
+        ],
+        "type": "object"
+      },
+      "AutoDeployRulesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/AutoDeployRulesResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "rules": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/AutoDeployRuleResponse"
             },
             "type": "array"
           }
         },
         "required": [
-          "api_groups",
-          "resources",
-          "verbs",
-          "comment"
+          "rules"
+        ],
+        "type": "object"
+      },
+      "AutoDeploymentResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "description": "Reason for the failure",
+            "type": "string"
+          },
+          "status": {
+            "description": "deployed — the cluster accepted the deployment; failed — the deployment did not happen",
+            "enum": [
+              "deployed",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "BranchResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "is_default": {
+            "description": "Default branch of the repository",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Branch name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "is_default"
+        ],
+        "type": "object"
+      },
+      "BranchesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/BranchesResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "branches": {
+            "items": {
+              "$ref": "#/components/schemas/BranchResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "branches"
         ],
         "type": "object"
       },
@@ -38,19 +172,19 @@
         "additionalProperties": false,
         "properties": {
           "name": {
-            "description": "Имя бакета внутри сервиса (kebab-case); пустая строка — безымянный бакет, канонизируется платформой в default",
+            "description": "Bucket name within the service (kebab-case); an empty string — the unnamed bucket, canonicalized by the platform to default",
             "type": "string"
           },
           "server": {
-            "description": "Имя объектного хранилища организации, где заводить бакет",
+            "description": "Name of the organization object storage to create the bucket in",
             "type": "string"
           },
           "size": {
-            "description": "Сколько места бакет занимает в хранилище, в единицах Kubernetes (5Gi; Mi, Gi или Ti)",
+            "description": "How much space the bucket takes in the storage, in Kubernetes units (5Gi; Mi, Gi or Ti)",
             "type": "string"
           },
           "variable_prefix": {
-            "description": "Префикс переменных доступа, вычисляет платформа: S3_\u003cИМЯ\u003e, у безымянного — S3; процесс получает \u003cпрефикс\u003e_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY, _REGION",
+            "description": "Prefix of the access variables, computed by the platform: S3_\u003cNAME\u003e, for the unnamed one — S3; the process receives \u003cprefix\u003e_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY, _REGION",
             "type": "string"
           }
         },
@@ -61,24 +195,67 @@
         ],
         "type": "object"
       },
-      "BucketOverrideBody": {
+      "BuildDependencyBody": {
         "additionalProperties": false,
         "properties": {
-          "name": {
-            "description": "Имя объявленного бакета (безымянный — default)",
+          "document": {
+            "description": "Producer contract snapshot as is",
             "type": "string"
           },
-          "server": {
-            "description": "Объектное хранилище для этого окружения; пусто — как в форме",
+          "format": {
+            "description": "Snapshot format (empty — openapi)",
+            "enum": [
+              "openapi",
+              "grpc"
+            ],
             "type": "string"
           },
-          "size": {
-            "description": "Размер для этого окружения; пусто — как в форме",
+          "methods": {
+            "description": "Producer methods in use; empty — dependency on the whole snapshot",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "producer_service_id": {
+            "description": "Producer service ID",
+            "format": "uuid",
+            "type": "string"
+          },
+          "waived_attributes": {
+            "description": "Producer attributes the consumer has waived (PRT-26)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "producer_service_id",
+          "document"
+        ],
+        "type": "object"
+      },
+      "BuildDependencyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "producer_service_id": {
+            "format": "uuid",
             "type": "string"
           }
         },
         "required": [
-          "name"
+          "producer_service_id",
+          "format"
         ],
         "type": "object"
       },
@@ -86,30 +263,35 @@
         "additionalProperties": false,
         "properties": {
           "buckets": {
-            "description": "Бакеты, нужные сервису (OBJ-06), как объявлены манифестом",
+            "description": "Buckets the service needs (OBJ-06), as declared in the manifest",
             "items": {
               "$ref": "#/components/schemas/BucketFormBody"
             },
             "type": "array"
           },
           "databases": {
-            "description": "Базы, нужные сервису (DB-03), как объявлены манифестом",
+            "description": "Databases the service needs (DB-03), as declared in the manifest",
             "items": {
               "$ref": "#/components/schemas/DatabaseFormBody"
             },
             "type": "array"
           },
-          "environments": {
-            "description": "Секции [env.*]: default — общие значения",
+          "processes": {
+            "description": "Service processes",
             "items": {
-              "$ref": "#/components/schemas/FormEnvironmentBody"
+              "$ref": "#/components/schemas/ProcessFormBody"
             },
             "type": "array"
           },
-          "processes": {
-            "description": "Процессы сервиса",
+          "replicas": {
+            "description": "Number of replicas declared in the manifest; 0 — not declared",
+            "format": "int64",
+            "type": "integer"
+          },
+          "variables": {
+            "description": "Variables declared in the manifest",
             "items": {
-              "$ref": "#/components/schemas/ProcessFormBody"
+              "$ref": "#/components/schemas/FormVariableBody"
             },
             "type": "array"
           }
@@ -130,6 +312,13 @@
             "format": "uri",
             "readOnly": true,
             "type": "string"
+          },
+          "auto_deployments": {
+            "description": "Auto-deployments triggered by this publication",
+            "items": {
+              "$ref": "#/components/schemas/AutoDeploymentResponse"
+            },
+            "type": "array"
           },
           "branch": {
             "type": "string"
@@ -172,87 +361,263 @@
         ],
         "type": "object"
       },
-      "ClusterResponse": {
+      "BuildWatchEvent": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/ClusterResponse.json"
+              "https://api.stapel.sh/schemas/BuildWatchEvent.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "connected": {
-            "type": "boolean"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "endpoint": {
-            "type": "string"
-          },
-          "environment": {
-            "maxLength": 32,
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
+          "job": {
+            "description": "Job name",
             "type": "string"
           },
           "kind": {
-            "type": "string"
-          },
-          "last_contact_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "topology": {
+            "description": "What changed state (type=progress)",
             "enum": [
-              "zonal",
-              "regional"
+              "run",
+              "job",
+              "step",
+              "deployment"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "description": "The event in words",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/BuildWatchResult",
+            "description": "Watch outcome"
+          },
+          "run": {
+            "description": "Pipeline name",
+            "type": "string"
+          },
+          "status": {
+            "description": "New state: for a run, job and step — running, succeeded, failed, canceled, skipped; for a deployment — waiting, rolling, ready, failed",
+            "type": "string"
+          },
+          "step": {
+            "description": "Step name",
+            "type": "string"
+          },
+          "type": {
+            "description": "Event type: a state change or the outcome",
+            "enum": [
+              "progress",
+              "result"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Run or job on the code hosting",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "message"
+        ],
+        "type": "object"
+      },
+      "BuildWatchFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "job": {
+            "description": "Failed job",
+            "type": "string"
+          },
+          "run": {
+            "description": "Pipeline",
+            "type": "string"
+          },
+          "step": {
+            "description": "Failed step",
+            "type": "string"
+          },
+          "url": {
+            "description": "Failed job on the code hosting",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run",
+          "url"
+        ],
+        "type": "object"
+      },
+      "BuildWatchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "description": "Commit branch",
+            "type": "string"
+          },
+          "build_id": {
+            "description": "Published platform build",
+            "format": "uuid",
+            "type": "string"
+          },
+          "commit_revision": {
+            "description": "Commit revision",
+            "type": "string"
+          },
+          "deployment_state": {
+            "description": "Deployment of the commit: another version is still running; the version is starting; ready; failed",
+            "enum": [
+              "waiting",
+              "rolling",
+              "ready",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "failure": {
+            "$ref": "#/components/schemas/BuildWatchFailure",
+            "description": "Where the build failed"
+          },
+          "outcome": {
+            "description": "Outcome: the build is published; the pipeline passed without publishing a build; the build failed; canceled; the version is ready; the deployment failed; the wait timed out before the outcome",
+            "enum": [
+              "published",
+              "succeeded",
+              "failed",
+              "canceled",
+              "deployed",
+              "deploy_failed",
+              "in_progress"
+            ],
+            "type": "string"
+          },
+          "process_state": {
+            "description": "State of the process on which the deployment failed",
+            "type": "string"
+          },
+          "runs": {
+            "description": "Runs of the commit with all progress so far: jobs and steps",
+            "items": {
+              "$ref": "#/components/schemas/PipelineRunResponse"
+            },
+            "type": "array"
+          },
+          "stage": {
+            "description": "Where the watch stopped",
+            "enum": [
+              "build",
+              "deployment"
             ],
             "type": "string"
           }
         },
         "required": [
-          "id",
-          "name",
-          "kind",
-          "endpoint",
-          "connected",
-          "created_at",
-          "topology"
+          "outcome",
+          "stage",
+          "commit_revision",
+          "branch",
+          "runs"
         ],
         "type": "object"
       },
-      "ClustersOutputBody": {
+      "BuildsResponse": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/ClustersOutputBody.json"
+              "https://api.stapel.sh/schemas/BuildsResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "clusters": {
+          "builds": {
             "items": {
-              "$ref": "#/components/schemas/ClusterResponse"
+              "$ref": "#/components/schemas/BuildResponse"
             },
             "type": "array"
           }
         },
         "required": [
-          "clusters"
+          "builds"
+        ],
+        "type": "object"
+      },
+      "CommitBuildResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "commit_revision": {
+            "type": "string"
+          },
+          "created_at": {
+            "description": "When the build was published",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "branch",
+          "commit_revision",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "CommitProgressOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/CommitProgressOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "builds": {
+            "description": "Platform builds published from this commit",
+            "items": {
+              "$ref": "#/components/schemas/CommitBuildResponse"
+            },
+            "type": "array"
+          },
+          "commit_revision": {
+            "description": "Requested revision",
+            "type": "string"
+          },
+          "deployments": {
+            "description": "Deployments of versions of this commit, newest first",
+            "items": {
+              "$ref": "#/components/schemas/DeploymentResponse"
+            },
+            "type": "array"
+          },
+          "runs": {
+            "description": "CI runs of this commit, newest first",
+            "items": {
+              "$ref": "#/components/schemas/PipelineRunResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "commit_revision",
+          "runs",
+          "builds",
+          "deployments"
         ],
         "type": "object"
       },
@@ -317,28 +682,19 @@
         "additionalProperties": false,
         "properties": {
           "indirect": {
-            "description": "Компонент попал в состав через другой компонент",
+            "description": "Not used",
             "type": "boolean"
           },
           "kind": {
-            "description": "Вид компонента",
-            "examples": [
-              "go-module"
-            ],
+            "description": "Not used",
             "type": "string"
           },
           "name": {
-            "description": "Имя компонента",
-            "examples": [
-              "golang.org/x/net"
-            ],
+            "description": "Not used",
             "type": "string"
           },
           "version": {
-            "description": "Версия как её называет источник",
-            "examples": [
-              "v0.60.0"
-            ],
+            "description": "Not used",
             "type": "string"
           }
         },
@@ -346,52 +702,6 @@
           "kind",
           "name",
           "version"
-        ],
-        "type": "object"
-      },
-      "ConnectClusterInputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/ConnectClusterInputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "ca_certificate": {
-            "description": "Корневой сертификат кластера в PEM",
-            "type": "string"
-          },
-          "endpoint": {
-            "description": "Адрес API кластера (только https)",
-            "type": "string"
-          },
-          "name": {
-            "description": "Имя кластера в организации (kebab-case)",
-            "type": "string"
-          },
-          "token": {
-            "description": "Токен доступа ограниченного ServiceAccount",
-            "type": "string"
-          },
-          "topology": {
-            "description": "Топология кластера: zonal — ноды в одной зоне, regional — владелец обещает ноды минимум в двух зонах",
-            "enum": [
-              "zonal",
-              "regional"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "name",
-          "endpoint",
-          "ca_certificate",
-          "token",
-          "topology"
         ],
         "type": "object"
       },
@@ -437,26 +747,110 @@
         ],
         "type": "object"
       },
+      "CreateOrganizationInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/CreateOrganizationInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Organization name, up to 100 characters",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateServiceInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/CreateServiceInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "database": {
+            "description": "Declare a service database in the repository template: the first deployment creates a database server for the service",
+            "type": "boolean"
+          },
+          "database_server": {
+            "description": "Deprecated: a non-empty value means the same as database — the service gets its own database server",
+            "type": "string"
+          },
+          "existing_repository": {
+            "description": "Link an existing repository of the connection with the service name instead of creating a new one from a template; database is not applied in this case",
+            "type": "boolean"
+          },
+          "listen_port": {
+            "description": "Port the service from your own repository listens on; empty — from EXPOSE in the Dockerfile, otherwise 8080",
+            "format": "int64",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "local_setup": {
+            "description": "The client creates the service file and the build pipeline in the working copy itself (stapel init): the platform does not push the stapel-setup branch and does not check the Dockerfile in the repository; applied only together with repository or existing_repository",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Service name",
+            "type": "string"
+          },
+          "repository": {
+            "description": "Your own repository of the connection with a Dockerfile in the root (owner/name or name): the service is created on top of it, the platform puts the service file and the build pipeline into the stapel-setup branch; database is not applied in this case",
+            "type": "string"
+          },
+          "scm_connection_id": {
+            "description": "Organization connection to the code hosting to create the repository in; empty — the only connection of the organization (required when there are several)",
+            "format": "uuid",
+            "type": "string"
+          },
+          "template": {
+            "description": "Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline. Empty — go. Not applied to your own repository",
+            "enum": [
+              "go",
+              "minimal"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
       "DatabaseFormBody": {
         "additionalProperties": false,
         "properties": {
           "engine": {
-            "description": "Тип СУБД",
+            "description": "Database type",
             "enum": [
               "postgres"
             ],
             "type": "string"
           },
           "name": {
-            "description": "Имя базы внутри сервиса (kebab-case); пустая строка — единственная безымянная база, канонизируется платформой в default (DB-07)",
+            "description": "Database name within the service (kebab-case); an empty string — the single unnamed database, canonicalized by the platform to default (DB-07)",
             "type": "string"
           },
           "server": {
-            "description": "Имя подключённой СУБД организации, где заводить базу",
+            "description": "Deprecated: name of the connected organization database server to create the database in; an empty string — the service gets its own database server, created by the platform",
             "type": "string"
           },
           "variable": {
-            "description": "Переменная с доступом; пусто в объявлении — умолчание по шаблону POSTGRES_\u003cИМЯ\u003e_URL, у безымянной базы — POSTGRES_URL (DB-07)",
+            "description": "Variable with the access; empty in the declaration — the default by the template POSTGRES_\u003cNAME\u003e_URL, for the unnamed database — POSTGRES_URL (DB-07)",
             "type": "string"
           }
         },
@@ -467,69 +861,222 @@
         ],
         "type": "object"
       },
-      "DatabaseOperatorResponse": {
+      "DatabaseServerBackupsOutputBody": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/DatabaseOperatorResponse.json"
+              "https://api.stapel.sh/schemas/DatabaseServerBackupsOutputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "deployment": {
-            "type": "string"
+          "archiving_failed": {
+            "description": "The change log is not archived: point-in-time recovery is at risk",
+            "type": "boolean"
           },
-          "engine": {
-            "type": "string"
+          "enabled": {
+            "description": "Backups are configured: a full copy once a day and continuous log archiving",
+            "type": "boolean"
           },
-          "manifest": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "namespace": {
-            "type": "string"
-          },
-          "rules": {
-            "items": {
-              "$ref": "#/components/schemas/AccessRuleResponse"
-            },
-            "type": "array"
-          },
-          "version": {
+          "last_backup_at": {
+            "description": "Time of the last successful full copy; absent — no copies yet",
+            "format": "date-time",
             "type": "string"
           }
         },
         "required": [
-          "engine",
-          "name",
-          "version",
-          "manifest",
-          "namespace",
-          "deployment",
-          "rules"
+          "enabled",
+          "archiving_failed"
         ],
         "type": "object"
       },
-      "DatabaseOverrideBody": {
+      "DeployOutputBody": {
         "additionalProperties": false,
         "properties": {
-          "name": {
-            "description": "Имя объявленной базы",
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/DeployOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
             "type": "string"
           },
-          "server": {
-            "description": "Имя подключённой СУБД для этого окружения",
+          "cluster_name": {
+            "description": "Cluster serving the organization placement",
+            "type": "string"
+          },
+          "deployment_id": {
+            "description": "Deployment in the service deployment history: it shows the progress by stage",
+            "format": "uuid",
+            "type": "string"
+          },
+          "namespace": {
+            "description": "Service namespace in the cluster",
             "type": "string"
           }
         },
         "required": [
-          "name",
-          "server"
+          "namespace",
+          "cluster_name"
+        ],
+        "type": "object"
+      },
+      "DeployVersionInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/DeployVersionInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "build_id": {
+            "description": "Branch build; the deployment creates the version from it",
+            "format": "uuid",
+            "type": "string"
+          },
+          "rollback": {
+            "description": "The deployment returns the service to the previous version after a failed check: it appears as a rollback in the deployment history. Only with version_id",
+            "type": "boolean"
+          },
+          "version_id": {
+            "description": "Service version",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DeploymentResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted_at": {
+            "description": "When the platform accepted the deployment and applied the objects to the cluster",
+            "format": "date-time",
+            "type": "string"
+          },
+          "duration_seconds": {
+            "description": "How long the deployment took to reach its outcome",
+            "format": "int64",
+            "type": "integer"
+          },
+          "finished_at": {
+            "description": "When the deployment reached its outcome; absent while in progress",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "initiator": {
+            "description": "Who started the deployment: a person, a branch auto-deploy rule, or a return to the previous version after a failed check",
+            "enum": [
+              "user",
+              "rule",
+              "rollback"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "description": "Why the deployment failed, as a process state: crashing — the process crashes on start, image_unavailable — the image cannot be pulled, port_not_listening — the process does not listen on the declared port; empty — the version did not come up in the allotted time",
+            "type": "string"
+          },
+          "stage": {
+            "description": "Stage at which a failed or superseded deployment stopped",
+            "enum": [
+              "accepted",
+              "starting"
+            ],
+            "type": "string"
+          },
+          "starting_at": {
+            "description": "When the cluster started launching the new version",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "description": "Deployment stage: accepted, starting, ready, failed, superseded by the next deployment of the service",
+            "enum": [
+              "accepted",
+              "starting",
+              "ready",
+              "failed",
+              "superseded"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "$ref": "#/components/schemas/DeploymentVersionResponse",
+            "description": "Deployed version; for a rollback — the version returned to. Absent if the version is deleted"
+          }
+        },
+        "required": [
+          "id",
+          "initiator",
+          "status",
+          "accepted_at"
+        ],
+        "type": "object"
+      },
+      "DeploymentVersionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "build_id": {
+            "description": "Build the deployment created the version from",
+            "type": "string"
+          },
+          "commit_revision": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "number": {
+            "description": "Version number of the service",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "commit_revision"
+        ],
+        "type": "object"
+      },
+      "DeploymentsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/DeploymentsOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "deployments": {
+            "items": {
+              "$ref": "#/components/schemas/DeploymentResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "deployments"
         ],
         "type": "object"
       },
@@ -611,58 +1158,306 @@
         },
         "type": "object"
       },
-      "FormEnvironmentBody": {
-        "additionalProperties": false,
-        "properties": {
-          "buckets": {
-            "description": "Переопределения хранилища и размера по имени бакета ([env.\u003cокружение\u003e.buckets.\u003cимя\u003e])",
-            "items": {
-              "$ref": "#/components/schemas/BucketOverrideBody"
-            },
-            "type": "array"
-          },
-          "databases": {
-            "description": "Переопределения СУБД по имени базы ([env.\u003cокружение\u003e.databases.\u003cимя\u003e])",
-            "items": {
-              "$ref": "#/components/schemas/DatabaseOverrideBody"
-            },
-            "type": "array"
-          },
-          "name": {
-            "description": "Имя секции: default или окружение организации",
-            "type": "string"
-          },
-          "replicas": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "variables": {
-            "items": {
-              "$ref": "#/components/schemas/FormVariableBody"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "type": "object"
-      },
       "FormVariableBody": {
         "additionalProperties": false,
         "properties": {
           "name": {
-            "description": "Имя переменной окружения",
+            "description": "Variable name",
             "type": "string"
           },
           "value": {
-            "description": "Значение (несекретное)",
+            "description": "Value (non-secret)",
             "type": "string"
           }
         },
         "required": [
           "name",
           "value"
+        ],
+        "type": "object"
+      },
+      "IssuePersonalTokenInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/IssuePersonalTokenInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "lifetime_days": {
+            "description": "Lifetime in days (365 at most)",
+            "format": "int64",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Token name — it identifies the token in the list",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "lifetime_days"
+        ],
+        "type": "object"
+      },
+      "IssuedPersonalTokenResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/IssuedPersonalTokenResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "last_used_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "secret": {
+            "description": "Token secret; shown once at issuance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "secret",
+          "id",
+          "name",
+          "prefix",
+          "created_at",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "LogLineResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pod": {
+            "type": "string"
+          },
+          "process": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "pod",
+          "process",
+          "text"
+        ],
+        "type": "object"
+      },
+      "ManifestsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ManifestsOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "yaml": {
+            "description": "Multi-document YAML in application order; secrets are hidden",
+            "type": "string"
+          }
+        },
+        "required": [
+          "yaml"
+        ],
+        "type": "object"
+      },
+      "MethodRootResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "type_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "section"
+        ],
+        "type": "object"
+      },
+      "ObservabilityResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ObservabilityResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dashboard_url": {
+            "description": "Address of the service dashboard in Grafana, in the space of its organization",
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dashboard_url"
+        ],
+        "type": "object"
+      },
+      "OrganizationListItem": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "description": "This request runs in it",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "personal": {
+            "description": "The user's personal organization, created by the platform itself",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "personal",
+          "current"
+        ],
+        "type": "object"
+      },
+      "OrganizationListOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/OrganizationListOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "organizations": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationListItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "organizations"
+        ],
+        "type": "object"
+      },
+      "OrganizationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/OrganizationResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "OutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/OutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "password": {
+            "description": "Login password; valid until expires_at",
+            "type": "string"
+          },
+          "repository": {
+            "description": "Full address of the service image repository",
+            "type": "string"
+          },
+          "server": {
+            "description": "Registry address for docker login",
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "server",
+          "username",
+          "password",
+          "repository",
+          "expires_at"
         ],
         "type": "object"
       },
@@ -701,25 +1496,286 @@
         ],
         "type": "object"
       },
+      "PipelineJobResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "completed_at": {
+            "description": "When the job completed",
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "description": "Job name",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "When the job started",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "description": "Job status",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "canceled",
+              "skipped"
+            ],
+            "type": "string"
+          },
+          "steps": {
+            "description": "Job steps in order",
+            "items": {
+              "$ref": "#/components/schemas/PipelineStepResponse"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "Job on the code hosting",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "url",
+          "steps"
+        ],
+        "type": "object"
+      },
+      "PipelineRunResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "description": "Run attempt number",
+            "format": "int64",
+            "type": "integer"
+          },
+          "branch": {
+            "description": "Commit branch",
+            "type": "string"
+          },
+          "build_id": {
+            "description": "Platform build published from this branch commit; absent if no build was published",
+            "format": "uuid",
+            "type": "string"
+          },
+          "commit_revision": {
+            "description": "Commit revision",
+            "type": "string"
+          },
+          "completed_at": {
+            "description": "When the run completed; absent while in progress",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "Run identifier on the code hosting; a re-run keeps it",
+            "format": "int64",
+            "type": "integer"
+          },
+          "jobs": {
+            "description": "Jobs of the current run attempt",
+            "items": {
+              "$ref": "#/components/schemas/PipelineJobResponse"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Pipeline name",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "When the run started",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "description": "Run status: queued, running, succeeded, failed, canceled, skipped",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "canceled",
+              "skipped"
+            ],
+            "type": "string"
+          },
+          "status_unknown": {
+            "description": "The run has been silent for a long time and could not be checked against the code hosting: status is the last known state",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "Run on the code hosting",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "attempt",
+          "name",
+          "branch",
+          "commit_revision",
+          "status",
+          "status_unknown",
+          "url",
+          "started_at",
+          "jobs"
+        ],
+        "type": "object"
+      },
+      "PipelineRunsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/PipelineRunsResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/PipelineRunResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "runs"
+        ],
+        "type": "object"
+      },
+      "PipelineStepResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "completed_at": {
+            "description": "When the step completed",
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "description": "Step name",
+            "type": "string"
+          },
+          "number": {
+            "description": "Ordinal number of the step in the job",
+            "format": "int64",
+            "type": "integer"
+          },
+          "started_at": {
+            "description": "When the step started",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "description": "Step status",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "canceled",
+              "skipped"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "status"
+        ],
+        "type": "object"
+      },
+      "PodStatusResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "restarts": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "phase",
+          "ready",
+          "restarts"
+        ],
+        "type": "object"
+      },
+      "ProcessConditionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "description": "Address of the image that cannot be pulled (image_unavailable)",
+            "type": "string"
+          },
+          "missing": {
+            "description": "What the cluster lacks: memory, cpu, pods (insufficient_resources)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pod": {
+            "description": "Replica showing the problem",
+            "type": "string"
+          },
+          "port": {
+            "description": "Declared port the process does not listen on (port_not_listening)",
+            "format": "int64",
+            "type": "integer"
+          },
+          "state": {
+            "description": "running | starting | stopped | crashing | image_unavailable | insufficient_resources | port_not_listening | not_ready (cause not recognized — look at pods and events)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "type": "object"
+      },
       "ProcessFormBody": {
         "additionalProperties": false,
         "properties": {
           "access": {
-            "description": "Правила доступа слушающего порта (TRA-518): есть правила — перед процессом встаёт прокси с проверкой токена, пути вне правил недоступны; пусто — порт открыт",
+            "description": "Access rules of the listening port (TRA-518): with rules, a token-checking proxy is placed in front of the process and paths outside the rules are unavailable; empty — the port is open",
             "items": {
               "$ref": "#/components/schemas/RouteAccessBody"
             },
             "type": "array"
           },
           "aliases": {
-            "description": "Дополнительные адреса основного маршрута (TRA-530): тот же порт, те же правила доступа и CORS; без zone не задаются",
+            "description": "Additional addresses of the main route (TRA-530): the same port, the same access rules and CORS; not set without zone",
             "items": {
               "$ref": "#/components/schemas/RouteAliasBody"
             },
             "type": "array"
           },
           "command": {
-            "description": "Команда запуска контейнера (DEP-22, обязательна при публикации); сборки без неё, опубликованные раньше, выкатываются командой образа",
+            "description": "Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)",
             "items": {
               "type": "string"
             },
@@ -727,23 +1783,23 @@
           },
           "cors": {
             "$ref": "#/components/schemas/RouteCORSBody",
-            "description": "Сайты, с которых браузеру разрешён основной маршрут (TRA-524); без zone не задаётся"
+            "description": "Sites from which the browser is allowed to use the main route (TRA-524); not set without zone"
           },
           "cpu": {
-            "description": "Коробка CPU по умолчанию (нотация Kubernetes, например 100m)",
+            "description": "Default CPU allocation (Kubernetes notation, for example 100m)",
             "type": "string"
           },
           "listen_port": {
-            "description": "Порт, который слушает процесс; отсутствие — воркер",
+            "description": "Port the process listens on; absent — a worker",
             "format": "int64",
             "type": "integer"
           },
           "memory": {
-            "description": "Коробка памяти по умолчанию (например 128Mi)",
+            "description": "Default memory allocation (for example 128Mi)",
             "type": "string"
           },
           "name": {
-            "description": "Имя процесса (kebab-case)",
+            "description": "Process name (kebab-case)",
             "type": "string"
           },
           "ports": {
@@ -751,26 +1807,26 @@
               "format": "int64",
               "type": "integer"
             },
-            "description": "Внутренние именованные порты «имя → номер» (DEP-24): в кластере под своими именами, наружу — только через routes; имя listen зарезервировано за слушающим",
+            "description": "Internal named ports 'name → number' (DEP-24): available in the cluster under their names, from outside — only through routes; the name listen is reserved for the listening port",
             "type": "object"
           },
           "prefix": {
-            "description": "Префикс под базовым хостом зоны; пусто — сам базовый хост",
+            "description": "Prefix under the base host of the zone; empty — the base host itself",
             "type": "string"
           },
           "routes": {
-            "description": "Дополнительные входы на внутренние порты (TRA-509)",
+            "description": "Additional entries to internal ports (TRA-509)",
             "items": {
               "$ref": "#/components/schemas/RouteFormBody"
             },
             "type": "array"
           },
           "streaming": {
-            "description": "Основной маршрут отдаёт потоковые ответы (TRA-509): вход не буферизует их и держит соединение до часа",
+            "description": "The main route serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour",
             "type": "boolean"
           },
           "zone": {
-            "description": "Доменная зона организации по имени; пусто — маршрута нет",
+            "description": "Organization domain zone by name; empty — no route",
             "type": "string"
           }
         },
@@ -779,161 +1835,84 @@
         ],
         "type": "object"
       },
-      "RouteAccessBody": {
+      "ProcessStatusResponse": {
         "additionalProperties": false,
         "properties": {
-          "anonymous": {
-            "description": "Запрос без токена проходит как аноним; негодный токен отклоняется",
-            "type": "boolean"
+          "condition": {
+            "$ref": "#/components/schemas/ProcessConditionResponse"
           },
-          "methods": {
-            "description": "Методы HTTP заглавными; пусто — все",
+          "desired_replicas": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "image": {
+            "type": "string"
+          },
+          "last_output": {
+            "description": "Latest output lines of the replica showing the problem: for the crashing and port_not_listening states",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/LogLineResponse"
             },
             "type": "array"
           },
-          "passthrough": {
-            "description": "Вход проверяет сам процесс (TRA-521): запрос идёт к нему без проверки, с исходным Authorization; заголовки личности затёрты. Несовместимо с sources и anonymous",
-            "type": "boolean"
+          "name": {
+            "type": "string"
           },
-          "paths": {
-            "description": "Шаблоны пути по сегментам: * — ровно один сегмент, ** — хвост пути и только последним",
+          "pods": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/PodStatusResponse"
             },
             "type": "array"
           },
-          "sources": {
-            "description": "Источники авторизации: встроенный paas — вход платформы — или https-адрес выпускающего токены (issuer); процесс получает claim'ы проверенного токена в X-Identity-Claims, сам токен ему не отдаётся",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
+          "ready_replicas": {
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
-          "paths"
+          "name",
+          "image",
+          "desired_replicas",
+          "ready_replicas",
+          "pods",
+          "condition"
         ],
         "type": "object"
       },
-      "RouteAliasBody": {
+      "ProtocolAttributeResponse": {
         "additionalProperties": false,
         "properties": {
-          "prefix": {
-            "description": "Префикс под базовым хостом зоны; пусто — сам базовый хост",
+          "identity": {
             "type": "string"
           },
-          "zone": {
-            "description": "Доменная зона организации по имени",
-            "type": "string"
-          }
-        },
-        "required": [
-          "zone"
-        ],
-        "type": "object"
-      },
-      "RouteCORSBody": {
-        "additionalProperties": false,
-        "properties": {
-          "headers": {
-            "description": "Заголовки запроса сверх Authorization и Content-Type",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "origins": {
-            "description": "Сайты вида https://host[:port], без пути",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "origins"
-        ],
-        "type": "object"
-      },
-      "RouteFormBody": {
-        "additionalProperties": false,
-        "properties": {
-          "access": {
-            "description": "Правила доступа порта этого входа (TRA-518)",
-            "items": {
-              "$ref": "#/components/schemas/RouteAccessBody"
-            },
-            "type": "array"
-          },
-          "aliases": {
-            "description": "Дополнительные адреса этого входа (TRA-530)",
-            "items": {
-              "$ref": "#/components/schemas/RouteAliasBody"
-            },
-            "type": "array"
-          },
-          "cors": {
-            "$ref": "#/components/schemas/RouteCORSBody",
-            "description": "Сайты, с которых браузеру разрешён этот вход (TRA-524)"
-          },
-          "port": {
-            "description": "Имя внутреннего порта из ports",
-            "type": "string"
-          },
-          "prefix": {
-            "description": "Префикс под базовым хостом зоны; пусто — сам базовый хост",
-            "type": "string"
-          },
-          "streaming": {
-            "description": "Вход отдаёт потоковые ответы: без буферизации, соединение до часа",
-            "type": "boolean"
-          },
-          "zone": {
-            "description": "Доменная зона организации по имени",
-            "type": "string"
-          }
-        },
-        "required": [
-          "port",
-          "zone"
-        ],
-        "type": "object"
-      },
-      "ProductResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/ProductResponse.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
+          "map_key_type": {
             "type": "string"
           },
           "name": {
             "type": "string"
           },
-          "stage": {
-            "enum": [
-              "idea",
-              "active",
-              "live",
-              "frozen",
-              "archived"
-            ],
+          "oneof": {
+            "type": "string"
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "repeated": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "type_ref": {
             "type": "string"
           }
         },
         "required": [
-          "id",
+          "identity",
           "name",
-          "stage"
+          "type",
+          "repeated",
+          "optional"
         ],
         "type": "object"
       },
@@ -1047,6 +2026,23 @@
         ],
         "type": "object"
       },
+      "ProtocolEnumValueResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "number"
+        ],
+        "type": "object"
+      },
       "ProtocolListView": {
         "additionalProperties": false,
         "properties": {
@@ -1073,6 +2069,132 @@
         "required": [
           "service_id",
           "protocols"
+        ],
+        "type": "object"
+      },
+      "ProtocolMethodAttributesView": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ProtocolMethodAttributesView.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "attributes_supported": {
+            "type": "boolean"
+          },
+          "format": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "request_type": {
+            "type": "string"
+          },
+          "response_type": {
+            "type": "string"
+          },
+          "roots": {
+            "items": {
+              "$ref": "#/components/schemas/MethodRootResponse"
+            },
+            "type": "array"
+          },
+          "service_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "types": {
+            "items": {
+              "$ref": "#/components/schemas/ProtocolTypeResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "service_id",
+          "published",
+          "attributes_supported",
+          "method",
+          "roots",
+          "types"
+        ],
+        "type": "object"
+      },
+      "ProtocolMethodResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "identity": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "method",
+          "path"
+        ],
+        "type": "object"
+      },
+      "ProtocolMethodsView": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ProtocolMethodsView.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "methods": {
+            "items": {
+              "$ref": "#/components/schemas/ProtocolMethodResponse"
+            },
+            "type": "array"
+          },
+          "methods_supported": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "service_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_id",
+          "published",
+          "methods_supported",
+          "methods"
         ],
         "type": "object"
       },
@@ -1147,6 +2269,36 @@
         ],
         "type": "object"
       },
+      "ProtocolTypeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "items": {
+              "$ref": "#/components/schemas/ProtocolAttributeResponse"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/ProtocolEnumValueResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "attributes",
+          "values"
+        ],
+        "type": "object"
+      },
       "ProtocolView": {
         "additionalProperties": false,
         "properties": {
@@ -1217,15 +2369,16 @@
             "type": "string"
           },
           "branch": {
-            "description": "Ветка, из которой собран артефакт",
+            "description": "Branch the artifact was built from",
             "type": "string"
           },
           "commit_revision": {
-            "description": "Ревизия коммита, из которой собран артефакт",
+            "description": "Commit revision the artifact was built from",
             "type": "string"
           },
           "components": {
-            "description": "Состав сборки: компоненты, из которых собран сервис (например, Go-модули)",
+            "deprecated": true,
+            "description": "Not used: accepted from older CLIs and discarded",
             "items": {
               "$ref": "#/components/schemas/ComponentBody"
             },
@@ -1233,11 +2386,11 @@
             "type": "array"
           },
           "contract": {
-            "description": "Контракт сервиса как есть",
+            "description": "Service contract as is",
             "type": "string"
           },
           "contract_format": {
-            "description": "Формат контракта",
+            "description": "Contract format",
             "enum": [
               "openapi",
               "grpc"
@@ -1245,7 +2398,7 @@
             "type": "string"
           },
           "dependencies": {
-            "description": "Зависимости потребителя со снимками контрактов продьюсеров: выкатка регистрирует их к заведённой версии",
+            "description": "Consumer dependencies with snapshots of producer contracts: the deployment registers them for the created version",
             "items": {
               "$ref": "#/components/schemas/BuildDependencyBody"
             },
@@ -1253,10 +2406,10 @@
           },
           "form": {
             "$ref": "#/components/schemas/BuildFormBody",
-            "description": "Форма сервиса и значения по окружениям"
+            "description": "Service spec and declared values"
           },
           "image": {
-            "description": "Адрес образа этой сборки",
+            "description": "Image address of this build",
             "type": "string"
           }
         },
@@ -1278,26 +2431,19 @@
             "type": "string"
           },
           "branch": {
-            "description": "Ветка, из которой собрана версия",
+            "description": "Branch the version was built from",
             "type": "string"
           },
           "commit_revision": {
-            "description": "Идентификатор коммита",
-            "type": "string"
-          },
-          "environment": {
-            "default": "prod",
-            "description": "Окружение публикации; по умолчанию prod",
-            "maxLength": 32,
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Commit identifier",
             "type": "string"
           },
           "form": {
             "$ref": "#/components/schemas/VersionFormBody",
-            "description": "Форма сервиса: процессы и их коробки"
+            "description": "Service spec: processes and their resource allocations"
           },
           "image": {
-            "description": "Адрес образа этой версии",
+            "description": "Image address of this version",
             "type": "string"
           }
         },
@@ -1319,10 +2465,10 @@
             "type": "string"
           },
           "document": {
-            "description": "Снимок контракта продьюсера: OpenAPI — JSON-объект, gRPC — строка с .proto-исходником"
+            "description": "Producer contract snapshot: OpenAPI — a JSON object, gRPC — a string with the .proto source"
           },
           "format": {
-            "description": "Формат снимка (пусто — openapi)",
+            "description": "Snapshot format (empty — openapi)",
             "enum": [
               "openapi",
               "grpc"
@@ -1330,23 +2476,23 @@
             "type": "string"
           },
           "methods": {
-            "description": "Используемые методы продьюсера: HTTP-паттерн (\"GET /services/{id}\") у OpenAPI, package.Service/Method у gRPC; пусто — зависимость от всего снимка",
+            "description": "Producer methods in use: an HTTP pattern (\"GET /services/{id}\") for OpenAPI, package.Service/Method for gRPC; empty — dependency on the whole snapshot",
             "items": {
               "type": "string"
             },
             "type": "array"
           },
           "producer_service_id": {
-            "description": "ID сервиса, на контракте которого собрана версия",
+            "description": "ID of the service whose contract the version is built on",
             "format": "uuid",
             "type": "string"
           },
           "supersede_previous": {
-            "description": "Снять зависимости прочих версий этого потребителя от того же продьюсера, оставив только регистрируемую (по умолчанию нет)",
+            "description": "Remove dependencies of other versions of this consumer on the same producer, keeping only the one being registered (off by default)",
             "type": "boolean"
           },
           "waived_attributes": {
-            "description": "Атрибуты продьюсера, от которых потребитель отказался: \"полное.имя.Типа.поле\", у вокабуляра — \"полное.имя.Типа.ЗНАЧЕНИЕ\"; пусто — зависимость от всех атрибутов используемых методов",
+            "description": "Producer attributes the consumer has waived: \"full.Type.name.field\", for a vocabulary — \"full.Type.name.VALUE\"; empty — dependency on all attributes of the methods in use",
             "items": {
               "type": "string"
             },
@@ -1359,27 +2505,342 @@
         ],
         "type": "object"
       },
-      "RequiredAccessOutputBody": {
+      "RenameOrganizationInputBody": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/RequiredAccessOutputBody.json"
+              "https://api.stapel.sh/schemas/RenameOrganizationInputBody.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "rules": {
+          "name": {
+            "description": "New organization name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "RenameServiceInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/RenameServiceInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "New service name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "RouteAccessBody": {
+        "additionalProperties": false,
+        "properties": {
+          "anonymous": {
+            "description": "A request without a token passes as anonymous; an invalid token is rejected",
+            "type": "boolean"
+          },
+          "methods": {
+            "description": "HTTP methods in upper case; empty — all",
             "items": {
-              "$ref": "#/components/schemas/AccessRuleResponse"
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "passthrough": {
+            "description": "The process checks the sign-in itself (TRA-521): the request goes to it unchecked, with the original Authorization; identity headers are cleared. Incompatible with sources and anonymous",
+            "type": "boolean"
+          },
+          "paths": {
+            "description": "Path patterns by segment: * — exactly one segment, ** — the rest of the path and only as the last one",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sources": {
+            "description": "Authorization sources: the built-in paas — the platform sign-in — or the https address of a token issuer; the process receives the claims of the verified token in X-Identity-Claims, the token itself is not passed to it",
+            "items": {
+              "type": "string"
             },
             "type": "array"
           }
         },
         "required": [
-          "rules"
+          "paths"
+        ],
+        "type": "object"
+      },
+      "RouteAliasBody": {
+        "additionalProperties": false,
+        "properties": {
+          "prefix": {
+            "description": "Prefix under the base host of the zone; empty — the base host itself",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Organization domain zone by name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "zone"
+        ],
+        "type": "object"
+      },
+      "RouteCORSBody": {
+        "additionalProperties": false,
+        "properties": {
+          "headers": {
+            "description": "Request headers in addition to Authorization and Content-Type",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "origins": {
+            "description": "Sites of the form https://host[:port], without a path",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "origins"
+        ],
+        "type": "object"
+      },
+      "RouteFormBody": {
+        "additionalProperties": false,
+        "properties": {
+          "access": {
+            "description": "Access rules of the port of this entry (TRA-518)",
+            "items": {
+              "$ref": "#/components/schemas/RouteAccessBody"
+            },
+            "type": "array"
+          },
+          "aliases": {
+            "description": "Additional addresses of this entry (TRA-530)",
+            "items": {
+              "$ref": "#/components/schemas/RouteAliasBody"
+            },
+            "type": "array"
+          },
+          "cors": {
+            "$ref": "#/components/schemas/RouteCORSBody",
+            "description": "Sites from which the browser is allowed to use this entry (TRA-524)"
+          },
+          "port": {
+            "description": "Name of an internal port from ports",
+            "type": "string"
+          },
+          "prefix": {
+            "description": "Prefix under the base host of the zone; empty — the base host itself",
+            "type": "string"
+          },
+          "streaming": {
+            "description": "The entry serves streaming responses: no buffering, connection for up to an hour",
+            "type": "boolean"
+          },
+          "zone": {
+            "description": "Organization domain zone by name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "port",
+          "zone"
+        ],
+        "type": "object"
+      },
+      "ServiceCreationEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ServiceCreationEvent.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Human-readable reason for the failure",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Machine-readable reason for the failure",
+            "type": "string"
+          },
+          "service": {
+            "$ref": "#/components/schemas/ServiceResponse",
+            "description": "The created service"
+          },
+          "status": {
+            "description": "Step status",
+            "enum": [
+              "started",
+              "succeeded",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "step": {
+            "description": "Step the transition belongs to",
+            "type": "string"
+          },
+          "steps": {
+            "description": "Steps in execution order (type=plan)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "description": "Event type",
+            "enum": [
+              "plan",
+              "step",
+              "succeeded",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "ServiceDatabaseResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "db_name": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_name": {
+            "type": "string"
+          },
+          "server_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "server_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "server_id",
+          "server_name",
+          "name",
+          "db_name",
+          "role_name",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ServiceDatabasesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/ServiceDatabasesOutputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "databases": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceDatabaseResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "databases"
+        ],
+        "type": "object"
+      },
+      "ServiceDependencyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "consumer_version_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "consumer_version_number": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "format": {
+            "type": "string"
+          },
+          "methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "producer_service_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "producer_service_name": {
+            "type": "string"
+          },
+          "registered_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "waived_attributes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "producer_service_id",
+          "producer_service_name",
+          "consumer_version_id",
+          "consumer_version_number",
+          "format",
+          "methods",
+          "waived_attributes",
+          "registered_at"
         ],
         "type": "object"
       },
@@ -1406,10 +2867,11 @@
           "name": {
             "type": "string"
           },
-          "product": {
-            "$ref": "#/components/schemas/ProductResponse"
-          },
           "repo_url": {
+            "type": "string"
+          },
+          "setup_url": {
+            "description": "Pull request with the service file and the build pipeline in your own repository: the service is not built until it is merged. Present in the creation response and in the service details (get-service) while the service has no builds; not returned in the service list",
             "type": "string"
           }
         },
@@ -1420,37 +2882,61 @@
         ],
         "type": "object"
       },
+      "SetRuleInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/SetRuleInputBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "branch": {
+            "description": "Branch whose builds are deployed automatically",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch"
+        ],
+        "type": "object"
+      },
       "VersionFormBody": {
         "additionalProperties": false,
         "properties": {
           "buckets": {
-            "description": "Бакеты, объявленные манифестом версии",
+            "description": "Buckets declared in the version manifest",
             "items": {
               "$ref": "#/components/schemas/BucketFormBody"
             },
             "type": "array"
           },
           "databases": {
-            "description": "Базы, объявленные манифестом версии",
+            "description": "Databases declared in the version manifest",
             "items": {
               "$ref": "#/components/schemas/DatabaseFormBody"
             },
             "type": "array"
           },
           "processes": {
-            "description": "Процессы сервиса",
+            "description": "Service processes",
             "items": {
               "$ref": "#/components/schemas/ProcessFormBody"
             },
             "type": "array"
           },
           "replicas": {
-            "description": "Число реплик, объявленное манифестом версии; 0 — не объявлено",
+            "description": "Number of replicas declared in the version manifest; 0 — not declared",
             "format": "int64",
             "type": "integer"
           },
           "variables": {
-            "description": "Переменные окружения, объявленные манифестом версии",
+            "description": "Variables declared in the version manifest",
             "items": {
               "$ref": "#/components/schemas/FormVariableBody"
             },
@@ -1459,6 +2945,34 @@
         },
         "required": [
           "processes"
+        ],
+        "type": "object"
+      },
+      "VersionPageResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://api.stapel.sh/schemas/VersionPageResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "next_cursor": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/VersionResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "versions"
         ],
         "type": "object"
       },
@@ -1484,11 +2998,6 @@
             "format": "date-time",
             "type": "string"
           },
-          "environment": {
-            "maxLength": 32,
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-            "type": "string"
-          },
           "form": {
             "$ref": "#/components/schemas/VersionFormBody"
           },
@@ -1500,612 +3009,170 @@
             "type": "string"
           },
           "number": {
+            "description": "Version number of the service: numbering is continuous",
             "format": "int64",
             "type": "integer"
           }
         },
         "required": [
           "id",
-          "environment",
           "number",
           "commit_revision",
           "created_at"
         ],
         "type": "object"
       },
-      "BuildDependencyBody": {
+      "WorkloadAddressResponse": {
         "additionalProperties": false,
         "properties": {
-          "document": {
-            "description": "Снимок контракта продьюсера как есть",
-            "type": "string"
-          },
-          "format": {
-            "description": "Формат снимка (пусто — openapi)",
-            "enum": [
-              "openapi",
-              "grpc"
-            ],
-            "type": "string"
-          },
-          "methods": {
-            "description": "Используемые методы продьюсера; пусто — зависимость от всего снимка",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "producer_service_id": {
-            "description": "ID сервиса-продьюсера",
-            "format": "uuid",
-            "type": "string"
-          },
-          "waived_attributes": {
-            "description": "Атрибуты продьюсера, от которых потребитель отказался (PRT-26)",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "producer_service_id",
-          "document"
-        ],
-        "type": "object"
-      },
-      "BuildDependencyResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "format": {
-            "type": "string"
-          },
-          "methods": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "producer_service_id": {
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "producer_service_id",
-          "format"
-        ],
-        "type": "object"
-      },
-      "DatabaseServersOutputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/DatabaseServersOutputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "servers": {
-            "items": {
-              "$ref": "#/components/schemas/DatabaseServerResponse"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "servers"
-        ],
-        "type": "object"
-      },
-      "DatabaseServerResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/DatabaseServerResponse.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "capacity_bytes": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "cluster_id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "connected": {
-            "type": "boolean"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "database": {
-            "type": "string"
-          },
-          "engine": {
-            "type": "string"
-          },
-          "environment": {
-            "maxLength": 32,
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-            "type": "string"
-          },
           "host": {
             "type": "string"
           },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "external",
-              "cluster"
-            ],
-            "type": "string"
-          },
-          "last_contact_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "metrics": {
-            "$ref": "#/components/schemas/DatabaseServerMetricsResponse"
-          },
-          "name": {
-            "type": "string"
-          },
-          "port": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "ssl_mode": {
-            "enum": [
-              "verify-full",
-              "require",
-              "disable"
-            ],
-            "type": "string"
-          },
-          "username": {
-            "type": "string"
-          },
-          "without_backups": {
+          "temporary": {
+            "description": "Temporary address under the platform domain: for permanent use connect your own domain",
             "type": "boolean"
           }
         },
         "required": [
-          "id",
-          "name",
-          "engine",
           "host",
-          "port",
-          "database",
-          "username",
-          "ssl_mode",
-          "connected",
-          "created_at",
-          "kind",
-          "without_backups"
+          "temporary"
         ],
         "type": "object"
       },
-      "DatabaseServerMetricsResponse": {
+      "WorkloadEventResponse": {
         "additionalProperties": false,
         "properties": {
-          "connections_max": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "connections_used": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "data_bytes": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "failure": {
+          "at": {
+            "format": "date-time",
             "type": "string"
           },
-          "measured_at": {
-            "format": "date-time",
+          "message": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          },
+          "reason": {
             "type": "string"
           }
         },
         "required": [
-          "measured_at",
-          "connections_max",
-          "connections_used",
-          "data_bytes"
+          "at",
+          "object",
+          "reason",
+          "message"
         ],
         "type": "object"
       },
-      "ListZonesOutputBody": {
+      "WorkloadLogsEvent": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/ListZonesOutputBody.json"
+              "https://api.stapel.sh/schemas/WorkloadLogsEvent.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "zones": {
+          "lines": {
             "items": {
-              "$ref": "#/components/schemas/DomainZoneResponse"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "zones"
-        ],
-        "type": "object"
-      },
-      "DomainZoneResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/DomainZoneResponse.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "hosts": {
-            "items": {
-              "$ref": "#/components/schemas/DomainZoneHostResponse"
+              "$ref": "#/components/schemas/LogLineResponse"
             },
             "type": "array"
           },
-          "name": {
+          "message": {
             "type": "string"
           },
-          "slug": {
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "slug",
-          "name",
-          "hosts",
-          "created_at",
-          "updated_at"
-        ],
-        "type": "object"
-      },
-      "DomainZoneHostResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "base_host": {
-            "type": "string"
-          },
-          "environment": {
-            "maxLength": 32,
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "environment",
-          "base_host",
-          "updated_at"
-        ],
-        "type": "object"
-      },
-      "ListEnvironmentsOutputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/ListEnvironmentsOutputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "environments": {
-            "items": {
-              "$ref": "#/components/schemas/EnvironmentResponse"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "environments"
-        ],
-        "type": "object"
-      },
-      "EnvironmentResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/EnvironmentResponse.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "cluster": {
-            "$ref": "#/components/schemas/ClusterResponse"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "production": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "name",
-          "production",
-          "created_at"
-        ],
-        "type": "object"
-      },
-      "CreateServiceInputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/CreateServiceInputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "database_server": {
-            "description": "Имя подключённой СУБД организации — объявить в заготовке репозитория базу данных сервиса; пусто — без базы",
-            "type": "string"
-          },
-          "existing_repository": {
-            "description": "Привязать существующий репозиторий подключения с именем сервиса вместо создания нового из заготовки; database_server при этом не применяется",
-            "type": "boolean"
-          },
-          "listen_port": {
-            "description": "Порт, который слушает сервис из своего репозитория; пусто — из EXPOSE в Dockerfile, без него 8080",
-            "format": "int64",
-            "maximum": 65535,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "local_setup": {
-            "description": "Файл сервиса и конвейер сборки клиент создаёт в рабочей копии сам (stapel init): ветку stapel-setup платформа не кладёт и Dockerfile в репозитории не проверяет; применяется только вместе с repository или existing_repository",
-            "type": "boolean"
-          },
-          "name": {
-            "description": "Имя сервиса",
-            "type": "string"
-          },
-          "product_id": {
-            "description": "Продукт организации, которому принадлежит сервис; пусто — единственный продукт организации, а если продуктов нет — заводится продукт с именем сервиса (при нескольких — обязательно)",
-            "format": "uuid",
-            "type": "string"
-          },
-          "repository": {
-            "description": "Свой репозиторий подключения с Dockerfile в корне (owner/name или имя): сервис заводится поверх него, файл сервиса и конвейер сборки платформа кладёт веткой stapel-setup; database_server при этом не применяется",
-            "type": "string"
-          },
-          "scm_connection_id": {
-            "description": "Подключение организации к хостингу кода, в котором завести репозиторий; пусто — единственное подключение организации (при нескольких — обязательно)",
-            "format": "uuid",
-            "type": "string"
-          },
-          "template": {
-            "description": "Шаблон заготовки нового репозитория: go — сервис на Go с go vet и go test в конвейере; minimal — без привязки к языку: Dockerfile с заглушкой, файл сервиса и конвейер сборки. Пусто — go. Для своего репозитория не применяется",
+          "type": {
             "enum": [
-              "go",
-              "minimal"
+              "lines",
+              "heartbeat",
+              "failed"
             ],
             "type": "string"
           }
         },
         "required": [
-          "name"
+          "type"
         ],
         "type": "object"
       },
-      "ScmConnectionsResponse": {
+      "WorkloadLogsResponse": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/ScmConnectionsResponse.json"
+              "https://api.stapel.sh/schemas/WorkloadLogsResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "connections": {
+          "lines": {
             "items": {
-              "$ref": "#/components/schemas/SCMConnectionResponse"
+              "$ref": "#/components/schemas/LogLineResponse"
             },
             "type": "array"
           }
         },
         "required": [
-          "connections"
+          "lines"
         ],
         "type": "object"
       },
-      "ScmRepositoriesResponse": {
+      "WorkloadStatusResponse": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://api.stapel.sh/schemas/ScmRepositoriesResponse.json"
+              "https://api.stapel.sh/schemas/WorkloadStatusResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
             "type": "string"
           },
-          "repositories": {
+          "addresses": {
+            "description": "Public addresses the service responds at",
             "items": {
-              "$ref": "#/components/schemas/ScmRepositoryResponse"
+              "$ref": "#/components/schemas/WorkloadAddressResponse"
+            },
+            "type": "array"
+          },
+          "deployed": {
+            "type": "boolean"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/WorkloadEventResponse"
+            },
+            "type": "array"
+          },
+          "processes": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessStatusResponse"
             },
             "type": "array"
           }
         },
         "required": [
-          "repositories"
+          "deployed",
+          "processes",
+          "events",
+          "addresses"
         ],
         "type": "object"
-      },
-      "SCMConnectionResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/SCMConnectionResponse.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "account_login": {
-            "description": "Организация GitHub или полный путь группы GitLab",
-            "type": "string"
-          },
-          "account_type": {
-            "description": "Тип аккаунта на хостинге: Organization или User (GitHub), Group (GitLab). В аккаунте User новый репозиторий из заготовки не заводится",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "instance_url": {
-            "description": "Адрес инстанса GitLab; у GitHub отсутствует",
-            "type": "string"
-          },
-          "provider": {
-            "description": "Хостинг кода: github или gitlab",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "provider",
-          "account_login",
-          "account_type"
-        ],
-        "type": "object"
-      },
-      "ScmRepositoryResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "attached": {
-            "description": "Уже привязан к сервису организации — выбрать нельзя",
-            "type": "boolean"
-          },
-          "full_name": {
-            "description": "Координата на хостинге: «владелец/имя»",
-            "type": "string"
-          },
-          "repo_url": {
-            "description": "Адрес репозитория на хостинге",
-            "type": "string"
-          },
-          "scm_connection_id": {
-            "description": "Подключение, которому виден репозиторий",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "full_name",
-          "repo_url",
-          "scm_connection_id",
-          "attached"
-        ],
-        "type": "object"
-      },
-      "OrganizationListOutputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/OrganizationListOutputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "organizations": {
-            "items": {
-              "$ref": "#/components/schemas/OrganizationListItem"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "organizations"
-        ],
-        "type": "object"
-      },
-      "OrganizationListItem": {
-        "additionalProperties": false,
-        "properties": {
-          "current": {
-            "description": "В ней идёт этот запрос",
-            "type": "boolean"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "personal": {
-            "description": "Личная организация пользователя, заведена платформой сама",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "personal",
-          "current"
-        ],
-        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "serviceToken": {
+        "bearerFormat": "JWT",
+        "description": "Platform sign-in JWT (`oauth.stapel.sh`) — the `Authorization: Bearer \u003cJWT\u003e` header. A person gets it by signing in (web UI, `stapel auth login`), CI — with the GitHub Actions run token, agents — by exchanging a personal token (`client_credentials`).",
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -2117,7 +3184,7 @@
   "paths": {
     "/organizations": {
       "get": {
-        "description": "Организации, где пользователь участник, старые сверху; личная помечена `personal`, `current` — та, в которой идёт этот запрос. Организацию выбирает клиент заголовком `X-Organization-Id` в каждом запросе; без заголовка — личная.",
+        "description": "Organizations the user is a member of, oldest first; the personal one is marked `personal`, `current` is the one this request runs in. The client chooses the organization with the `X-Organization-Id` header in each request; without the header — the personal one.",
         "operationId": "list-organizations",
         "responses": {
           "200": {
@@ -2141,51 +3208,19 @@
             "description": "Error"
           }
         },
-        "summary": "Организации пользователя",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current/clusters": {
-      "get": {
-        "description": "Перечень подключённых кластеров организации (CLS-01). last_contact_at показывает, когда связь подтверждалась последний раз: доступ могли отозвать на стороне владельца.",
-        "operationId": "list-clusters",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClustersOutputBody"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Кластеры организации",
+        "summary": "The user's organizations",
         "tags": [
           "organizations"
         ]
       },
       "post": {
-        "description": "Подключает кластер Kubernetes организации по выданному доступу (CLS-01). Связь проверяется до сохранения: недостижимый кластер или нехватка прав не сохраняются молча. Токен доступа наружу больше не возвращается никогда.",
-        "operationId": "connect-cluster",
+        "description": "Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.",
+        "operationId": "create-organization",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ConnectClusterInputBody"
+                "$ref": "#/components/schemas/CreateOrganizationInputBody"
               }
             }
           },
@@ -2196,7 +3231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ClusterResponse"
+                  "$ref": "#/components/schemas/OrganizationResponse"
                 }
               }
             },
@@ -2213,22 +3248,32 @@
             "description": "Error"
           }
         },
-        "summary": "Подключить кластер организации",
+        "summary": "Create an organization",
         "tags": [
           "organizations"
         ]
       }
     },
-    "/organizations/current/clusters/required-access": {
-      "get": {
-        "description": "Единственный источник для интерфейса и CLI: первый показывает набор владельцу, второй строит из него роль и применяет в кластере (CLS-02). Отдаётся структурой, а не текстом манифеста.",
-        "operationId": "get-cluster-required-access",
+    "/organizations/current": {
+      "patch": {
+        "description": "Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.",
+        "operationId": "rename-current-organization",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameOrganizationInputBody"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RequiredAccessOutputBody"
+                  "$ref": "#/components/schemas/OrganizationResponse"
                 }
               }
             },
@@ -2245,60 +3290,25 @@
             "description": "Error"
           }
         },
-        "summary": "Права, которые платформа запрашивает в кластере",
+        "summary": "Rename the organization",
         "tags": [
           "organizations"
         ]
       }
     },
-    "/organizations/current/database-servers": {
+    "/organizations/current/database-backups/{id}": {
       "get": {
-        "description": "Перечень подключённых СУБД организации (DB-01). last_contact_at показывает, когда связь подтверждалась последний раз: доступ могли отозвать на стороне владельца.",
-        "operationId": "list-database-servers",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DatabaseServersOutputBody"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Подключённые СУБД организации",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current/database-servers/operators/{engine}": {
-      "get": {
-        "description": "Манифест оператора и право, которое после установки нужно платформе (DB-05). Единственный источник для CLI: версия оператора и требования меняются на платформе, без выпуска CLI. Ставит оператор владелец своим доступом — у платформы прав на CRD и роли в кластере нет по замыслу.",
-        "operationId": "get-database-operator",
+        "description": "Backup status of a database server created by the platform in a cluster (TRA-616): whether backups are configured, when the last successful full copy was taken and whether the log is archived. Refused for an external database server and object storage: the platform does not run their backups.",
+        "operationId": "get-database-server-backups",
         "parameters": [
           {
-            "description": "Тип ресурса: postgres — СУБД, s3 — объектное хранилище",
+            "description": "Organization database server created by the platform in a cluster",
             "in": "path",
-            "name": "engine",
+            "name": "id",
             "required": true,
             "schema": {
-              "description": "Тип ресурса: postgres — СУБД, s3 — объектное хранилище",
-              "enum": [
-                "postgres",
-                "s3"
-              ],
+              "description": "Organization database server created by the platform in a cluster",
+              "format": "uuid",
               "type": "string"
             }
           }
@@ -2308,7 +3318,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DatabaseOperatorResponse"
+                  "$ref": "#/components/schemas/DatabaseServerBackupsOutputBody"
                 }
               }
             },
@@ -2325,90 +3335,24 @@
             "description": "Error"
           }
         },
-        "summary": "Оператор СУБД для установки в подключённый кластер",
+        "summary": "Database server backup status",
         "tags": [
           "organizations"
         ]
-      }
-    },
-    "/organizations/current/domain-zones": {
-      "get": {
-        "operationId": "list-domain-zones",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListZonesOutputBody"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Доменные зоны организации",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current/environments": {
-      "get": {
-        "description": "Окружения в порядке заведения, у каждого — признак «боевое» и обслуживающий кластер, если назначен.",
-        "operationId": "list-environments",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListEnvironmentsOutputBody"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Окружения организации",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/services": {
-      "get": {
-        "operationId": "list-services",
+      },
+      "post": {
+        "description": "Enables backups of a database server created before they existed (TRA-616): without recreation and without data loss. The platform stores the copies. Idempotent.",
+        "operationId": "enable-database-server-backups",
         "parameters": [
           {
-            "description": "Фильтр по имени сервиса (точное совпадение); можно повторять — вернутся все совпавшие. Пусто — весь перечень",
-            "explode": true,
-            "in": "query",
-            "name": "name",
+            "description": "Organization database server created by the platform in a cluster",
+            "in": "path",
+            "name": "id",
+            "required": true,
             "schema": {
-              "description": "Фильтр по имени сервиса (точное совпадение); можно повторять — вернутся все совпавшие. Пусто — весь перечень",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "description": "Organization database server created by the platform in a cluster",
+              "format": "uuid",
+              "type": "string"
             }
           }
         ],
@@ -2417,10 +3361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ServiceResponse"
-                  },
-                  "type": "array"
+                  "$ref": "#/components/schemas/DatabaseServerBackupsOutputBody"
                 }
               }
             },
@@ -2437,12 +3378,92 @@
             "description": "Error"
           }
         },
-        "summary": "Список сервисов",
+        "summary": "Enable database server backups",
         "tags": [
-          "services"
+          "organizations"
         ]
-      },
+      }
+    },
+    "/organizations/current/services/{serviceID}/observability": {
+      "get": {
+        "description": "Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.",
+        "operationId": "get-service-observability",
+        "parameters": [
+          {
+            "description": "Organization service",
+            "in": "path",
+            "name": "serviceID",
+            "required": true,
+            "schema": {
+              "description": "Organization service",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservabilityResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Where to look at service metrics, logs and traces",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/registry/login": {
       "post": {
+        "description": "The login is valid for an hour and allows publishing and reading only the images of its own service.",
+        "operationId": "issue-registry-login",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Issue the service CI a login to the platform image registry",
+        "tags": [
+          "registry"
+        ]
+      }
+    },
+    "/services": {
+      "post": {
+        "description": "A new service gets auto-deploy of the default branch enabled right away, if branches has one: the first build is deployed automatically, the rule is removed with delete-auto-deploy-rule.",
         "operationId": "create-service",
         "requestBody": {
           "content": {
@@ -2476,28 +3497,125 @@
             "description": "Error"
           }
         },
-        "summary": "Создать сервис",
+        "summary": "Create a service",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/services/creations": {
+      "post": {
+        "description": "Creates a service and returns the progress as an event stream (NDJSON, one event per line): first the plan of steps, then their transitions, and finally the created service or the reason for the failure. A failure of an unmet precondition (name, no connection to a code hosting) comes as a regular request error: the stream does not start in this case. A new service gets auto-deploy of the default branch enabled right away, if branches exist: the first build is deployed automatically, the rule is removed with delete-auto-deploy-rule.",
+        "operationId": "create-service-observed",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceCreationEvent"
+                }
+              }
+            },
+            "description": "Event stream of the creation progress"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create a service, watching the progress step by step",
         "tags": [
           "services"
         ]
       }
     },
     "/services/{id}": {
-      "get": {
-        "operationId": "get-service",
+      "delete": {
+        "operationId": "delete-service",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Also delete the service repository on the code hosting",
+            "explode": false,
+            "in": "query",
+            "name": "with_repository",
+            "schema": {
+              "description": "Also delete the service repository on the code hosting",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Delete a service",
+        "tags": [
+          "services"
+        ]
+      },
+      "patch": {
+        "operationId": "rename-service",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameServiceInputBody"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
@@ -2520,24 +3638,223 @@
             "description": "Error"
           }
         },
-        "summary": "Получить сервис по ID",
+        "summary": "Rename a service",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/services/{id}/auto-deploy-rules": {
+      "delete": {
+        "operationId": "delete-auto-deploy-rule",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Disable auto-deploy",
+        "tags": [
+          "services"
+        ]
+      },
+      "get": {
+        "description": "The branch the platform deploys automatically (TRA-580), with the outcome of the last trigger: the deployment was accepted, did not happen, or the build was not accepted at publication.",
+        "operationId": "list-auto-deploy-rules",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutoDeployRulesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service auto-deploy rules",
+        "tags": [
+          "services"
+        ]
+      },
+      "put": {
+        "description": "After a build of this branch is published, the platform deploys it automatically — like the 'Deploy' button. A service has one rule: a repeat replaces the branch. Builds that are already published are not deployed by the rule.",
+        "operationId": "set-auto-deploy-rule",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetRuleInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutoDeployRuleResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Enable auto-deploy of a branch",
         "tags": [
           "services"
         ]
       }
     },
     "/services/{id}/builds": {
-      "post": {
-        "description": "Фиксирует артефакт сборки (DEP-18): ревизия, ветка, образ, форма со значениями всех окружений и контракт. Окружение не называется — его выбирает выкатка. Идемпотентно по ревизии: повтор возвращает прежнюю сборку с кодом 200.",
-        "operationId": "publish-build",
+      "get": {
+        "description": "List of service builds, newest first; the branch parameter narrows it to one branch.",
+        "operationId": "list-builds",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrow the list to one branch",
+            "explode": false,
+            "in": "query",
+            "name": "branch",
+            "schema": {
+              "description": "Narrow the list to one branch",
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many builds to return",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "How many builds to return",
+              "format": "int64",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service builds",
+        "tags": [
+          "builds"
+        ]
+      },
+      "post": {
+        "description": "Records a build artifact (DEP-18): revision, branch, image, spec with the declared values, contract and dependencies with producer snapshots (registered by the deployment, DEP-25). Idempotent by revision: a repeat returns the existing build with code 200.",
+        "operationId": "publish-build",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
@@ -2562,7 +3879,7 @@
                 }
               }
             },
-            "description": "Ревизия уже собрана — идемпотентный повтор"
+            "description": "The revision is already built — an idempotent repeat"
           },
           "201": {
             "content": {
@@ -2585,9 +3902,65 @@
             "description": "Error"
           }
         },
-        "summary": "Опубликовать сборку ветки",
+        "summary": "Publish a branch build",
         "tags": [
           "builds"
+        ]
+      }
+    },
+    "/services/{id}/commits/{revision}/progress": {
+      "get": {
+        "description": "In one response (TRA-600): CI runs of the commit with jobs and steps, platform builds published from it, and deployments of its versions with stages and outcome. Empty lists — the commit has not reached that step yet. A service without a repository has no runs.",
+        "operationId": "get-commit-progress",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Full commit revision or its beginning, at least seven characters",
+            "in": "path",
+            "name": "revision",
+            "required": true,
+            "schema": {
+              "description": "Full commit revision or its beginning, at least seven characters",
+              "pattern": "^[0-9a-f]{7,40}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitProgressOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "The path of a commit from build to deployment",
+        "tags": [
+          "services"
         ]
       }
     },
@@ -2596,12 +3969,12 @@
         "operationId": "list-protocol-consumers",
         "parameters": [
           {
-            "description": "ID сервиса-продьюсера",
+            "description": "Producer service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса-продьюсера",
+              "description": "Producer service ID",
               "format": "uuid",
               "type": "string"
             }
@@ -2632,9 +4005,341 @@
             "description": "Error"
           }
         },
-        "summary": "Список потребителей контракта сервиса",
+        "summary": "List of consumers of the service contract",
         "tags": [
           "protocols"
+        ]
+      }
+    },
+    "/services/{id}/databases": {
+      "get": {
+        "description": "Databases created by the platform for the service as declared in the manifest (DB-03/04): in which database server and under which names the databases and roles are. There is no password or DSN here — access lives only in the service secret. Databases created by hand before the declaration are not in the list.",
+        "operationId": "list-service-databases",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceDatabasesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service databases",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/services/{id}/dependencies": {
+      "get": {
+        "operationId": "list-service-dependencies",
+        "parameters": [
+          {
+            "description": "Consumer service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Consumer service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ServiceDependencyResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List of service dependencies",
+        "tags": [
+          "protocols"
+        ]
+      }
+    },
+    "/services/{id}/deployments": {
+      "get": {
+        "description": "Latest deployments of the service, newest first (TRA-600): who started the deployment, stages with times (accepted, starting, ready), the outcome and duration, the deployed version with its build. For a failed deployment — the stage it stopped at and the reason as a process state. A deployment that did not reach its outcome before the next deployment of the service is marked superseded. The platform stores the progress itself: the history is visible even when the cluster is unavailable. Empty — the service has not been deployed yet.",
+        "operationId": "list-service-deployments",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service deployment history",
+        "tags": [
+          "organizations"
+        ]
+      },
+      "post": {
+        "description": "The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.",
+        "operationId": "deploy-version",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeployVersionInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeployOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Deploy a service version",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/services/{id}/logs": {
+      "get": {
+        "description": "Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage.",
+        "operationId": "get-workload-logs",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service pod. Not set — all pods, including deleted ones",
+            "explode": false,
+            "in": "query",
+            "name": "pod",
+            "schema": {
+              "description": "Service pod. Not set — all pods, including deleted ones",
+              "maxLength": 253,
+              "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many latest output lines to return",
+            "explode": false,
+            "in": "query",
+            "name": "tail_lines",
+            "schema": {
+              "default": 200,
+              "description": "How many latest output lines to return",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkloadLogsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Latest output lines of a service",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/services/{id}/logs/stream": {
+      "get": {
+        "description": "Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the organization is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.",
+        "operationId": "follow-workload-logs",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service pod. Not set — all pods, including deleted ones",
+            "explode": false,
+            "in": "query",
+            "name": "pod",
+            "schema": {
+              "description": "Service pod. Not set — all pods, including deleted ones",
+              "maxLength": 253,
+              "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "How many latest output lines to return",
+            "explode": false,
+            "in": "query",
+            "name": "tail_lines",
+            "schema": {
+              "default": 200,
+              "description": "How many latest output lines to return",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkloadLogsEvent"
+                }
+              }
+            },
+            "description": "Output event stream"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service output stream",
+        "tags": [
+          "organizations"
         ]
       }
     },
@@ -2643,33 +4348,33 @@
         "operationId": "get-protocol",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
           },
           {
-            "description": "Имя (alias) протокола; пусто — протокол по умолчанию",
+            "description": "Name (alias) of the protocol; empty — the default protocol",
             "explode": false,
             "in": "query",
             "name": "name",
             "schema": {
-              "description": "Имя (alias) протокола; пусто — протокол по умолчанию",
+              "description": "Name (alias) of the protocol; empty — the default protocol",
               "type": "string"
             }
           },
           {
-            "description": "Оставить в контракте только эти методы (\"МЕТОД /путь\" у OpenAPI); пусто — контракт целиком",
+            "description": "Keep only these methods in the contract (\"METHOD /path\" for OpenAPI); empty — the whole contract",
             "explode": false,
             "in": "query",
             "name": "methods",
             "schema": {
-              "description": "Оставить в контракте только эти методы (\"МЕТОД /путь\" у OpenAPI); пусто — контракт целиком",
+              "description": "Keep only these methods in the contract (\"METHOD /path\" for OpenAPI); empty — the whole contract",
               "items": {
                 "type": "string"
               },
@@ -2677,12 +4382,12 @@
             }
           },
           {
-            "description": "Оставить внутри методов только эти атрибуты (идентичностью атрибута: \"GET /services#response.200.name\" у OpenAPI); пусто — методы целиком",
+            "description": "Keep only these attributes inside the methods (by attribute identity: \"GET /services#response.200.name\" for OpenAPI); empty — whole methods",
             "explode": false,
             "in": "query",
             "name": "attributes",
             "schema": {
-              "description": "Оставить внутри методов только эти атрибуты (идентичностью атрибута: \"GET /services#response.200.name\" у OpenAPI); пусто — методы целиком",
+              "description": "Keep only these attributes inside the methods (by attribute identity: \"GET /services#response.200.name\" for OpenAPI); empty — whole methods",
               "items": {
                 "type": "string"
               },
@@ -2712,7 +4417,7 @@
             "description": "Error"
           }
         },
-        "summary": "Получить протокол сервиса",
+        "summary": "Get the service protocol",
         "tags": [
           "protocols"
         ]
@@ -2723,24 +4428,24 @@
         "operationId": "check-protocol-compatibility",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
           },
           {
-            "description": "Формат контракта-кандидата",
+            "description": "Candidate contract format",
             "explode": false,
             "in": "query",
             "name": "format",
             "schema": {
               "default": "openapi",
-              "description": "Формат контракта-кандидата",
+              "description": "Candidate contract format",
               "enum": [
                 "openapi",
                 "grpc"
@@ -2749,12 +4454,12 @@
             }
           },
           {
-            "description": "Имя (alias) протокола-кандидата; пусто — имя по умолчанию",
+            "description": "Name (alias) of the candidate protocol; empty — the default name",
             "explode": false,
             "in": "query",
             "name": "name",
             "schema": {
-              "description": "Имя (alias) протокола-кандидата; пусто — имя по умолчанию",
+              "description": "Name (alias) of the candidate protocol; empty — the default name",
               "type": "string"
             }
           }
@@ -2763,7 +4468,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "description": "Контракт-кандидат: OpenAPI — JSON-объект, gRPC — строка с .proto-исходником"
+                "description": "Candidate contract: OpenAPI — a JSON object, gRPC — a string with the .proto source"
               }
             }
           }
@@ -2790,7 +4495,127 @@
             "description": "Error"
           }
         },
-        "summary": "Проверить совместимость контракта-кандидата с потребителями",
+        "summary": "Check compatibility of a candidate contract with consumers",
+        "tags": [
+          "protocols"
+        ]
+      }
+    },
+    "/services/{id}/protocol/methods": {
+      "get": {
+        "operationId": "list-protocol-methods",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name (alias) of the protocol; empty — the default protocol",
+            "explode": false,
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "description": "Name (alias) of the protocol; empty — the default protocol",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtocolMethodsView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List of service protocol methods",
+        "tags": [
+          "protocols"
+        ]
+      }
+    },
+    "/services/{id}/protocol/methods/attributes": {
+      "get": {
+        "operationId": "get-protocol-method-attributes",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name (alias) of the protocol; empty — the default protocol",
+            "explode": false,
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "description": "Name (alias) of the protocol; empty — the default protocol",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Method identity: \"package.Service/Method\" for gRPC, \"METHOD /path\" for OpenAPI",
+            "explode": false,
+            "in": "query",
+            "name": "method",
+            "required": true,
+            "schema": {
+              "description": "Method identity: \"package.Service/Method\" for gRPC, \"METHOD /path\" for OpenAPI",
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtocolMethodAttributesView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Request and response structure of a protocol method",
         "tags": [
           "protocols"
         ]
@@ -2801,12 +4626,12 @@
         "operationId": "list-protocols",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
@@ -2834,23 +4659,328 @@
             "description": "Error"
           }
         },
-        "summary": "Список протоколов сервиса",
+        "summary": "List of service protocols",
         "tags": [
           "protocols"
         ]
       }
     },
-    "/services/{id}/versions": {
+    "/services/{id}/repository": {
       "post": {
-        "operationId": "publish-version",
+        "description": "Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.",
+        "operationId": "adopt-service-repository",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdoptServiceRepositoryInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Link an existing repository to a service",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/services/{id}/repository/branches": {
+      "get": {
+        "description": "List of the service repository branches with the default one marked (REPO-09). The platform does not store branches: the list is accurate at the time of the request. The service has no repository — 404, not an empty list.",
+        "operationId": "list-service-repository-branches",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service repository branches",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/services/{id}/repository/pipeline-runs": {
+      "get": {
+        "description": "Latest pipeline runs of the service repository, triggered by a push or manually, newest first (TRA-596): the state of the run, its jobs and steps with start and end times, links to the run and the job on the code hosting, and for a run with a published build — its identifier. The platform receives runs as hosting events and stores them: the history is returned even when the hosting is unavailable. Steps of a running run are checked against the hosting before the response, at most once every few seconds. A run with no events for a long time is checked against the hosting by the platform itself; if that fails, the run has status_unknown (TRA-597). Empty — there have been no run events yet. The service has no repository — 404.",
+        "operationId": "list-service-pipeline-runs",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineRunsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service build runs with jobs and steps",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/services/{id}/repository/pipeline-runs/watch": {
+      "get": {
+        "description": "One call instead of polling (TRA-601): watches the pipeline runs of a commit until the build is published or fails, and further, until the version of this commit is ready or the deployment fails. The progress is an event stream (NDJSON): state changes of runs, jobs, steps and the deployment, and finally the outcome with all progress so far, the commit, links to the run and, if the build failed, the failed step. In MCP the events arrive as progress notifications. Waits 45 seconds unless set otherwise: a build usually takes longer, so the call is repeated with the same commit while the outcome is in_progress — that is the current state, not an error. The call does not start the deployment itself: it is driven by a branch auto-deploy rule or a separate call. The commit has no run (the event about it is awaited for a few seconds) or the service has no repository — 404.",
+        "operationId": "watch-service-build",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Commit revision or its beginning; not set — the commit of the most recent run. Set it right after a push: otherwise the previous run will be the most recent one",
+            "explode": false,
+            "in": "query",
+            "name": "commit",
+            "schema": {
+              "description": "Commit revision or its beginning; not set — the commit of the most recent run. Set it right after a push: otherwise the previous run will be the most recent one",
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]*$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "How long to wait for the outcome; 0 — 45 seconds. An MCP client usually cuts the call after a minute: set more than 50 only if your client waits longer",
+            "explode": false,
+            "in": "query",
+            "name": "timeout_seconds",
+            "schema": {
+              "description": "How long to wait for the outcome; 0 — 45 seconds. An MCP client usually cuts the call after a minute: set more than 50 only if your client waits longer",
+              "format": "int64",
+              "maximum": 1800,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildWatchEvent"
+                }
+              }
+            },
+            "description": "Event stream of the watch"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Wait for the outcome of a service build and deployment",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/services/{id}/status": {
+      "get": {
+        "description": "The live truth of the cluster at the time of the request (DEP-06): the running image, replicas, pods with reasons for not working and the latest warnings. The platform stores nothing.",
+        "operationId": "get-workload-status",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkloadStatusResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Service deployment status",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/services/{id}/versions": {
+      "get": {
+        "operationId": "list-versions",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VersionResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List of service versions",
+        "tags": [
+          "versions"
+        ]
+      },
+      "post": {
+        "operationId": "publish-version",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
@@ -2875,7 +5005,7 @@
                 }
               }
             },
-            "description": "Версия уже существует — идемпотентный повтор"
+            "description": "The version already exists — an idempotent repeat"
           },
           "201": {
             "content": {
@@ -2898,7 +5028,63 @@
             "description": "Error"
           }
         },
-        "summary": "Опубликовать версию сервиса",
+        "summary": "Publish a service version",
+        "tags": [
+          "versions"
+        ]
+      }
+    },
+    "/services/{id}/versions/{versionID}/manifests": {
+      "get": {
+        "description": "Manifests the platform will generate from the version spec (DEP-05) — exactly the objects the deployment will apply. Secret contents are replaced with a placeholder.",
+        "operationId": "get-version-manifests",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Version ID",
+            "in": "path",
+            "name": "versionID",
+            "required": true,
+            "schema": {
+              "description": "Version ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManifestsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Preview of the deployment manifests of a version",
         "tags": [
           "versions"
         ]
@@ -2909,23 +5095,23 @@
         "operationId": "register-protocol-dependency",
         "parameters": [
           {
-            "description": "ID сервиса-потребителя",
+            "description": "Consumer service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса-потребителя",
+              "description": "Consumer service ID",
               "format": "uuid",
               "type": "string"
             }
           },
           {
-            "description": "ID версии потребителя",
+            "description": "Consumer version ID",
             "in": "path",
             "name": "version_id",
             "required": true,
             "schema": {
-              "description": "ID версии потребителя",
+              "description": "Consumer version ID",
               "format": "uuid",
               "type": "string"
             }
@@ -2950,7 +5136,7 @@
                 }
               }
             },
-            "description": "Снимок зависимости заменён — идемпотентный повтор"
+            "description": "The dependency snapshot was replaced — an idempotent repeat"
           },
           "201": {
             "content": {
@@ -2973,46 +5159,168 @@
             "description": "Error"
           }
         },
-        "summary": "Зарегистрировать зависимость версии от контракта другого сервиса",
+        "summary": "Register a version dependency on another service contract",
+        "tags": [
+          "protocols"
+        ]
+      }
+    },
+    "/services/{id}/versions/{version_id}/dependencies/{producer_service_id}": {
+      "delete": {
+        "operationId": "deregister-protocol-dependency",
+        "parameters": [
+          {
+            "description": "Consumer service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Consumer service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Consumer version ID",
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "description": "Consumer version ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Producer service ID",
+            "in": "path",
+            "name": "producer_service_id",
+            "required": true,
+            "schema": {
+              "description": "Producer service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Remove a version dependency on another service contract",
         "tags": [
           "protocols"
         ]
       }
     },
     "/services/{id}/versions/{version_id}/protocol": {
-      "put": {
-        "operationId": "publish-protocol",
+      "get": {
+        "operationId": "get-protocol-by-version",
         "parameters": [
           {
-            "description": "ID сервиса",
+            "description": "Service ID",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "ID сервиса",
+              "description": "Service ID",
               "format": "uuid",
               "type": "string"
             }
           },
           {
-            "description": "ID версии сервиса",
+            "description": "Service version ID",
             "in": "path",
             "name": "version_id",
             "required": true,
             "schema": {
-              "description": "ID версии сервиса",
+              "description": "Service version ID",
               "format": "uuid",
               "type": "string"
             }
           },
           {
-            "description": "Формат протокола",
+            "description": "Name (alias) of the protocol; empty — the default protocol",
+            "explode": false,
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "description": "Name (alias) of the protocol; empty — the default protocol",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtocolView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get the protocol of a service version",
+        "tags": [
+          "protocols"
+        ]
+      },
+      "put": {
+        "operationId": "publish-protocol",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service version ID",
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "description": "Service version ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Protocol format",
             "explode": false,
             "in": "query",
             "name": "format",
             "schema": {
               "default": "openapi",
-              "description": "Формат протокола",
+              "description": "Protocol format",
               "enum": [
                 "openapi",
                 "grpc"
@@ -3021,12 +5329,12 @@
             }
           },
           {
-            "description": "Имя (alias) протокола; пусто — имя по умолчанию",
+            "description": "Name (alias) of the protocol; empty — the default name",
             "explode": false,
             "in": "query",
             "name": "name",
             "schema": {
-              "description": "Имя (alias) протокола; пусто — имя по умолчанию",
+              "description": "Name (alias) of the protocol; empty — the default name",
               "type": "string"
             }
           }
@@ -3035,7 +5343,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "description": "Документ контракта: OpenAPI — JSON-объект, gRPC — строка с .proto-исходником"
+                "description": "Contract document: OpenAPI — a JSON object, gRPC — a string with the .proto source"
               }
             }
           }
@@ -3049,7 +5357,7 @@
                 }
               }
             },
-            "description": "Протокол версии заменён — идемпотентный повтор"
+            "description": "The version protocol was replaced — an idempotent repeat"
           },
           "201": {
             "content": {
@@ -3072,9 +5380,63 @@
             "description": "Error"
           }
         },
-        "summary": "Опубликовать протокол версии сервиса",
+        "summary": "Publish the protocol of a service version",
         "tags": [
           "protocols"
+        ]
+      }
+    },
+    "/services/{id}/versions:paged": {
+      "get": {
+        "operationId": "list-versions-page",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Service ID",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Cursor: ID of the last version of the previous page; empty — the first page",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "Cursor: ID of the last version of the previous page; empty — the first page",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionPageResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Page of service versions",
+        "tags": [
+          "versions"
         ]
       }
     },
@@ -3106,7 +5468,46 @@
             "description": "Error"
           }
         },
-        "summary": "Мои личные токены доступа",
+        "summary": "My personal access tokens",
+        "tags": [
+          "tokens"
+        ]
+      },
+      "post": {
+        "operationId": "issue-personal-token",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssuePersonalTokenInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuedPersonalTokenResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Issue a personal access token",
         "tags": [
           "tokens"
         ]
@@ -3117,12 +5518,12 @@
         "operationId": "revoke-personal-token",
         "parameters": [
           {
-            "description": "ID токена",
+            "description": "Token ID",
             "in": "path",
             "name": "tokenID",
             "required": true,
             "schema": {
-              "description": "ID токена",
+              "description": "Token ID",
               "format": "uuid",
               "type": "string"
             }
@@ -3143,73 +5544,9 @@
             "description": "Error"
           }
         },
-        "summary": "Отозвать личный токен доступа",
+        "summary": "Revoke a personal access token",
         "tags": [
           "tokens"
-        ]
-      }
-    },
-    "/organizations/current/scm-connections": {
-      "get": {
-        "description": "Перечень подключений организации (REPO-05); их может быть несколько — по одному на организацию на хостинге (REPO-11). Пустой перечень означает, что репозитории сервисов заводить негде.",
-        "operationId": "list-scm-connections",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ScmConnectionsResponse"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Подключения организации к хостингам кода",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current/scm-repositories": {
-      "get": {
-        "description": "Репозитории, которые подключения организации видят на хостингах кода (TRA-561): из них выбирают репозиторий нового сервиса. Уже привязанные к сервисам помечены `attached`, архивные не отдаются. Платформа перечень не хранит: он верен на момент запроса. Подключений нет — перечень пуст.",
-        "operationId": "list-scm-repositories",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ScmRepositoriesResponse"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Репозитории, доступные подключениям организации",
-        "tags": [
-          "organizations"
         ]
       }
     }
@@ -3217,9 +5554,6 @@
   "security": [
     {
       "serviceToken": []
-    },
-    {
-      "kratosSession": []
     }
   ],
   "servers": [

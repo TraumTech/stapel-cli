@@ -31,8 +31,8 @@ func TestCommandRun_PrintsBareIDToStdout(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	publisher := NewMockVersionPublisher(ctrl)
 	publisher.EXPECT().
-		Execute(gomock.Any(), usecases.PublishVersionInput{CommitRevision: "abc123", Environment: "prod", ManifestPath: "", FormPath: ""}).
-		Return(&entities.Version{ID: "ver-1", Environment: "prod", Number: 7, CommitRevision: "abc123"}, nil)
+		Execute(gomock.Any(), usecases.PublishVersionInput{CommitRevision: "abc123", ManifestPath: "", FormPath: ""}).
+		Return(&entities.Version{ID: "ver-1", Number: 7, CommitRevision: "abc123"}, nil)
 
 	var out, errOut bytes.Buffer
 	err := rootWith(publisher, &out, &errOut).Run(context.Background(),
@@ -43,7 +43,7 @@ func TestCommandRun_PrintsBareIDToStdout(t *testing.T) {
 	assert.Equal(t, "ver-1", strings.TrimSpace(out.String()))
 	assert.NotContains(t, out.String(), "Version")
 	// человекочитаемое подтверждение — на stderr.
-	assert.Contains(t, errOut.String(), "Version 7 (prod) recorded for revision abc123")
+	assert.Contains(t, errOut.String(), "Version 7 recorded for revision abc123")
 }
 
 func TestCommandRun_RequiresOneArg(t *testing.T) {
@@ -71,19 +71,16 @@ func TestCommandRun_PropagatesUseCaseError(t *testing.T) {
 	assert.Empty(t, strings.TrimSpace(out.String()))
 }
 
-// Флаг --environment уезжает в use case; дефолт без флага — prod.
-func TestCommandRun_ForwardsEnvironment(t *testing.T) {
+// Флага --environment больше нет: попытка его передать отклоняется разбором.
+func TestCommandRun_NoEnvironmentFlag(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	publisher := NewMockVersionPublisher(ctrl)
-	publisher.EXPECT().
-		Execute(gomock.Any(), usecases.PublishVersionInput{CommitRevision: "abc123", Environment: "dev", ManifestPath: "", FormPath: ""}).
-		Return(&entities.Version{ID: "ver-2", Environment: "dev", Number: 1, CommitRevision: "abc123"}, nil)
+	// Execute не вызывается — флаг не прошёл разбор.
 
-	var out, errOut bytes.Buffer
-	err := rootWith(publisher, &out, &errOut).Run(context.Background(),
+	var out bytes.Buffer
+	err := rootWith(publisher, &out, &bytes.Buffer{}).Run(context.Background(),
 		[]string{"paas-cli", "versions", "publish", "--environment", "dev", "abc123"})
 
-	require.NoError(t, err)
-	assert.Equal(t, "ver-2", strings.TrimSpace(out.String()))
-	assert.Contains(t, errOut.String(), "Version 1 (dev)")
+	require.Error(t, err)
+	assert.NotContains(t, out.String(), "ver-")
 }

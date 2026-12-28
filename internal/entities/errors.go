@@ -24,10 +24,6 @@ var (
 	// до обращения к сети (DEP-02).
 	ErrFormRequiresImage = newDomainError("a service file with a spec was found — specify the image address with the --image flag")
 
-	ErrUnknownEnvironment = newDomainError("environment name — lowercase Latin letters, digits and hyphens, up to 32 characters, not default")
-	// Секция [env.<имя>] в манифесте, имя которой окружением быть не может.
-	ErrUnknownFormEnvironment = newDomainError("section [env.<environment>] in the service file: environment name — lowercase Latin letters, digits and hyphens, up to 32 characters; the shared section is default")
-
 	ErrMethodsUnsupportedForFormat = newDomainError("narrowing to methods is not supported for a contract of this format — remove methods from this dependency")
 	// Срез до атрибутов (PRT-29) пока умеет только OpenAPI.
 	ErrAttributesUnsupportedForFormat = newDomainError("slicing down to attributes is not supported for a contract of this format — remove attributes from this dependency")

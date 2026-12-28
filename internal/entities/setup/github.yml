@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: TraumTech/setup-stapel@v1
-      # A build is not tied to an environment: it is chosen at deployment.
+      # The build carries the image, revision and service form.
       - name: Publish the build
         run: |
           stapel builds publish \

@@ -53,8 +53,8 @@ type RegistryDirectory interface {
 // уже существующую версию, а не создаёт дубликат. Возвращает
 // entities.ErrServiceNotFound, когда сервиса нет.
 type VersionPublisher interface {
-	// PublishVersion фиксирует версию ревизии в окружении (DEP-08).
-	PublishVersion(ctx context.Context, serviceID, environment, commitRevision, branch, image string, form *entities.VersionForm) (*entities.Version, error)
+	// PublishVersion фиксирует версию ревизии в сервисе.
+	PublishVersion(ctx context.Context, serviceID, commitRevision, branch, image string, form *entities.VersionForm) (*entities.Version, error)
 }
 
 // ProtocolPublisher публикует контракт под версией сервиса в платформе и
@@ -94,8 +94,8 @@ type DependencyRegistration struct {
 	SupersedePrevious bool
 }
 
-// BuildPublisher публикует сборку ветки на платформе (DEP-18): артефакт без
-// окружения, идемпотентный по ревизии.
+// BuildPublisher публикует сборку ветки на платформе (DEP-18): артефакт,
+// идемпотентный по ревизии.
 type BuildPublisher interface {
 	PublishBuild(ctx context.Context, serviceID string, request entities.BuildRequest) (*entities.Build, error)
 }
@@ -106,9 +106,8 @@ type ManifestReader interface {
 }
 
 // FormReader читает объявление формы из файла сервиса (DEP-02). Отсутствие файла —
-// штатная ветка (nil, nil): версия публикуется без формы. Значения окружений
-// (DEP-14/15) приходят как объявлены — разрешает их use case, зная окружение
-// публикуемой версии.
+// штатная ветка (nil, nil): версия публикуется без формы. Значения (DEP-14/15)
+// приходят как объявлены.
 type FormReader interface {
 	Read(ctx context.Context, path string) (*entities.FormDeclaration, error)
 }

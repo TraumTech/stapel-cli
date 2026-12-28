@@ -20,10 +20,8 @@ func NewPublishBuild(manifests ManifestReader, forms FormReader, resolver Servic
 	return &PublishBuildUseCase{manifests: manifests, forms: forms, resolver: resolver, snapshots: snapshots, publisher: p}
 }
 
-// Execute публикует сборку ветки (DEP-18). В отличие от публикации версии,
-// окружение не называется и секции [env.*] не разрешаются: их сливает выкатка,
-// когда окружение выбрано. Контракт едет тем же артефактом — публикует его в
-// реестр тоже выкатка.
+// Execute публикует сборку ветки (DEP-18): форма едет объявленными значениями.
+// Контракт едет тем же артефактом — публикует его в реестр тоже выкатка.
 func (uc *PublishBuildUseCase) Execute(ctx context.Context, in PublishBuildInput) (*entities.Build, error) {
 	manifest, err := uc.manifests.Read(ctx, in.ManifestPath)
 	if err != nil {

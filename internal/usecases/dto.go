@@ -76,8 +76,6 @@ type PublishProtocolInput struct {
 type PublishVersionInput struct {
 	// CommitRevision — развёрнутая ревизия коммита, по которой фиксируется версия.
 	CommitRevision string
-	// Environment — окружение публикации (DEP-08); дефолт prod задаёт команда.
-	Environment string
 	// Branch — ветка сборки (DEP-17). Её сообщает пайплайн: CLI сам git не
 	// читает — в CI рабочая копия бывает detached, и «текущая ветка» там врёт.
 	Branch string
@@ -138,8 +136,7 @@ type LogoutResult struct {
 	WasLoggedIn bool
 }
 
-// PublishBuildInput — публикация сборки ветки (DEP-18). Окружения нет: его
-// выбирает выкатка.
+// PublishBuildInput — публикация сборки ветки (DEP-18).
 type PublishBuildInput struct {
 	CommitRevision string
 	Branch         string

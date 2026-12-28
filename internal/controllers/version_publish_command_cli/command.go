@@ -10,16 +10,11 @@ import (
 )
 
 const (
-	manifestFlag    = "manifest"
-	formFlag        = "form"
-	imageFlag       = "image"
-	environmentFlag = "environment"
-	branchFlag      = "branch"
+	manifestFlag = "manifest"
+	formFlag     = "form"
+	imageFlag    = "image"
+	branchFlag   = "branch"
 )
-
-// Версия принадлежит окружению (DEP-08); без флага публикуем в prod, поэтому
-// пайплайны до DEP-08 продолжают работать без правок.
-const defaultEnvironment = "prod"
 
 // Манифесты по умолчанию ищутся в корне репозитория.
 const (
@@ -61,12 +56,6 @@ func (c *Command) CLICommand() *cli.Command {
 				Usage: "image address of this version; required together with the spec",
 			},
 			&cli.StringFlag{
-				Name:    environmentFlag,
-				Aliases: []string{"e"},
-				Value:   defaultEnvironment,
-				Usage:   "publication environment — an environment of the organization",
-			},
-			&cli.StringFlag{
 				Name:  branchFlag,
 				Usage: "branch the version was built from (in CI — the build ref); if not specified, the platform does not know it",
 			},
@@ -82,7 +71,6 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 
 	version, err := c.publisher.Execute(ctx, usecases.PublishVersionInput{
 		CommitRevision: cmd.Args().Get(0),
-		Environment:    cmd.String(environmentFlag),
 		Branch:         cmd.String(branchFlag),
 		ManifestPath:   cmd.String(manifestFlag),
 		FormPath:       cmd.String(formFlag),
@@ -96,7 +84,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	// подхватывает следующий шаг выкатки (`id=$(stapel versions publish …)`).
 	// Человекочитаемое подтверждение уходит на stderr, чтобы не мешать автоматике.
 	fmt.Fprintln(cmd.Root().Writer, version.ID)
-	fmt.Fprintf(cmd.Root().ErrWriter, "✓ Version %d (%s) recorded for revision %s\n",
-		version.Number, version.Environment, version.CommitRevision)
+	fmt.Fprintf(cmd.Root().ErrWriter, "✓ Version %d recorded for revision %s\n",
+		version.Number, version.CommitRevision)
 	return nil
 }

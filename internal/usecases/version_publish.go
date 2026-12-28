@@ -23,9 +23,6 @@ func (uc *PublishVersionUseCase) Execute(ctx context.Context, in PublishVersionI
 	if err := request.Validate(); err != nil {
 		return nil, fmt.Errorf("validate version request: %w", err)
 	}
-	if err := entities.ValidateEnvironment(in.Environment); err != nil {
-		return nil, err
-	}
 	manifest, err := uc.manifests.Read(ctx, in.ManifestPath)
 	if err != nil {
 		return nil, fmt.Errorf("read manifest: %w", err)
@@ -49,14 +46,9 @@ func (uc *PublishVersionUseCase) Execute(ctx context.Context, in PublishVersionI
 		if in.Image == "" {
 			return nil, entities.ErrFormRequiresImage
 		}
-		if err := declaration.Validate(); err != nil {
-			return nil, err
-		}
-		// Значения окружений разрешаются здесь: версия принадлежит окружению,
-		// и платформа получает готовый набор, а не правило слияния (DEP-14/15).
-		form = declaration.Resolve(in.Environment)
+		form = declaration.Resolve()
 	}
-	version, err := uc.publisher.PublishVersion(ctx, serviceID, in.Environment, request.CommitRevision, in.Branch, in.Image, form)
+	version, err := uc.publisher.PublishVersion(ctx, serviceID, request.CommitRevision, in.Branch, in.Image, form)
 	if err != nil {
 		return nil, fmt.Errorf("publish version: %w", err)
 	}
