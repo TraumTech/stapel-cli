@@ -1,7 +1,7 @@
-// Package organizationinventoryhttp — выходной адаптер: что заведено в
-// организации (доменные зоны, СУБД и хранилища) для сверки файла сервиса
-// (TRA-556). Только чтение.
-package organizationinventoryhttp
+// Package inventoryhttp — выходной адаптер: что заведено на платформе
+// (доменные зоны, СУБД и хранилища) для сверки файла сервиса (TRA-556).
+// Только чтение.
+package inventoryhttp
 
 import (
 	"context"

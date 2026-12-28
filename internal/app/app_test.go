@@ -26,7 +26,7 @@ func writeJSON(w http.ResponseWriter, body string) {
 func fakePlatform(t *testing.T) *httptest.Server {
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 		case "/services/" + svcID + "/protocol":
 			writeJSON(w, `{"published":true,"version_number":2,"format":"openapi","document":{"openapi":"3.1.0","paths":{"/x":{}}}}`)
@@ -95,7 +95,7 @@ func TestRun_PublishVersionIdempotent(t *testing.T) {
 	const versionID = "019ec099-0000-7000-8000-0000000000aa"
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.URL.Path == "/v2/organizations/current/services" && r.Method == http.MethodGet:
+		case r.URL.Path == "/v2/services" && r.Method == http.MethodGet:
 			writeJSON(w, `[{"id":"`+svcID+`","name":"payments"}]`)
 		case r.URL.Path == "/services/"+svcID+"/versions" && r.Method == http.MethodPost:
 			w.Header().Set("Content-Type", "application/json")
@@ -147,7 +147,7 @@ func TestRun_PublishProtocol(t *testing.T) {
 	const verID = "019ec073-3da6-705b-b19e-bbcca5665700"
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.URL.Path == "/v2/organizations/current/services" && r.Method == http.MethodGet:
+		case r.URL.Path == "/v2/services" && r.Method == http.MethodGet:
 			writeJSON(w, `[{"id":"`+svcID+`","name":"payments"}]`)
 		case r.URL.Path == "/services/"+svcID+"/protocols" && r.Method == http.MethodGet:
 			// Гейт исчезнувшего протокола (CLI-23): реестр ещё пуст.
@@ -188,7 +188,7 @@ func TestRun_RegisterDependency(t *testing.T) {
 	)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.URL.Path == "/v2/organizations/current/services" && r.Method == http.MethodGet:
+		case r.URL.Path == "/v2/services" && r.Method == http.MethodGet:
 			writeJSON(w, `[{"id":"`+svcID+`","name":"payments"},{"id":"`+prodID+`","name":"paas-backend"}]`)
 		case r.URL.Path == "/services/"+svcID+"/versions/"+verID+"/dependencies" && r.Method == http.MethodPut:
 			w.Header().Set("Content-Type", "application/json")
@@ -217,7 +217,7 @@ func TestRun_RegisterDependency(t *testing.T) {
 
 func TestRun_FetchNotPublished(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/v2/organizations/current/services/"+svcID {
+		if r.URL.Path == "/v2/services/"+svcID {
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 			return
 		}

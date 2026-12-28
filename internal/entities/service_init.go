@@ -78,11 +78,11 @@ func (r RepositoryRemote) owner() string {
 
 func (r RepositoryRemote) onGitHub() bool { return r.Host == githubHost }
 
-// HostedRepository — репозиторий, видимый платформе через подключения организации.
+// HostedRepository — репозиторий, видимый платформе через подключения владельца.
 type HostedRepository struct {
 	FullName string
 	URL      string
-	// Attached — уже привязан к сервису организации.
+	// Attached — уже привязан к сервису владельца.
 	Attached bool
 }
 
@@ -91,7 +91,7 @@ func (h HostedRepository) Is(remote RepositoryRemote) bool {
 	return err == nil && strings.EqualFold(u.Hostname(), remote.Host) && strings.EqualFold(h.FullName, remote.FullName)
 }
 
-// HostingConnection — подключение организации к хостингу кода.
+// HostingConnection — подключение владельца к хостингу кода.
 type HostingConnection struct {
 	Provider     string
 	AccountLogin string
@@ -117,14 +117,14 @@ func (e *RepositoryNotVisibleError) Error() string {
 		return fmt.Sprintf("the platform cannot see repository %s: account %s is connected, but the Stapel app has no access to this repository. Add the repository in the app settings on GitHub — the link is on the connections page: %s",
 			e.Remote, owner, connectionsURL)
 	case e.Remote.onGitHub():
-		return fmt.Sprintf("repository %s is in a GitHub account that is not connected to the organization. Connect %s (install the Stapel app and grant access to the repository): %s",
+		return fmt.Sprintf("repository %s is in a GitHub account that is not connected to the platform. Connect %s (install the Stapel app and grant access to the repository): %s",
 			e.Remote, owner, connectionsURL)
 	default:
 		return fmt.Sprintf("repository %s is on a hosting the platform does not work with: it connects GitHub repositories", e.Remote)
 	}
 }
 
-// NewRepositoryNotVisibleError выясняет по подключениям организации, чего не хватает.
+// NewRepositoryNotVisibleError выясняет по подключениям владельца, чего не хватает.
 func NewRepositoryNotVisibleError(remote RepositoryRemote, connections []HostingConnection) *RepositoryNotVisibleError {
 	e := &RepositoryNotVisibleError{Remote: remote}
 	for _, c := range connections {
@@ -199,7 +199,7 @@ func NewPipelineFile() SetupFile {
 	return SetupFile{Path: githubPipelinePath, Purpose: "build in GitHub Actions", Content: githubPipeline}
 }
 
-var ErrServiceNameTaken = newDomainError("a service with this name already exists in the organization — set another name with the --name flag. Nothing was created")
+var ErrServiceNameTaken = newDomainError("a service with this name already exists on the platform — set another name with the --name flag. Nothing was created")
 
 // RegisteredService — сервис, заведённый командой init.
 type RegisteredService struct {

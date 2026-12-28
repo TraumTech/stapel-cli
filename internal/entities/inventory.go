@@ -8,14 +8,14 @@ import (
 // PlatformUIURL — интерфейс платформы: туда ведут подсказки «где завести».
 const PlatformUIURL = "https://stapel.sh"
 
-// Inventory — что заведено в организации из того, на что ссылается файл
+// Inventory — что заведено на платформе из того, на что ссылается файл
 // сервиса: доменные зоны, СУБД и хранилища (TRA-556).
 type Inventory struct {
 	Zones   []string
 	Servers []string
 }
 
-// MissingReference — файл сервиса ссылается на то, чего в организации нет.
+// MissingReference — файл сервиса ссылается на то, чего на платформе нет.
 type MissingReference struct {
 	// What — чего нет: «domain zone main».
 	What string
@@ -26,10 +26,10 @@ type MissingReference struct {
 }
 
 func (m MissingReference) String() string {
-	return fmt.Sprintf("%s (%s) — not found in the organization; %s", m.What, m.Where, m.Remedy)
+	return fmt.Sprintf("%s (%s) — not found on the platform; %s", m.What, m.Where, m.Remedy)
 }
 
-// MissingReferences сверяет ссылки формы с заведённым в организации. Порядок —
+// MissingReferences сверяет ссылки формы с заведённым на платформе. Порядок —
 // как в файле: зоны процессов, СУБД баз, хранилища бакетов.
 func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingReference {
 	var missing []MissingReference

@@ -747,28 +747,6 @@
         ],
         "type": "object"
       },
-      "CreateOrganizationInputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/CreateOrganizationInputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "name": {
-            "description": "Organization name, up to 100 characters",
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "type": "object"
-      },
       "CreateServiceInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -1340,83 +1318,6 @@
         },
         "required": [
           "dashboard_url"
-        ],
-        "type": "object"
-      },
-      "OrganizationListItem": {
-        "additionalProperties": false,
-        "properties": {
-          "current": {
-            "description": "This request runs in it",
-            "type": "boolean"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "personal": {
-            "description": "The user's personal organization, created by the platform itself",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "personal",
-          "current"
-        ],
-        "type": "object"
-      },
-      "OrganizationListOutputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/OrganizationListOutputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "organizations": {
-            "items": {
-              "$ref": "#/components/schemas/OrganizationListItem"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "organizations"
-        ],
-        "type": "object"
-      },
-      "OrganizationResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/OrganizationResponse.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
         ],
         "type": "object"
       },
@@ -2505,28 +2406,6 @@
         ],
         "type": "object"
       },
-      "RenameOrganizationInputBody": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://api.stapel.sh/schemas/RenameOrganizationInputBody.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "name": {
-            "description": "New organization name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "type": "object"
-      },
       "RenameServiceInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3182,121 +3061,7 @@
   },
   "openapi": "3.1.0",
   "paths": {
-    "/organizations": {
-      "get": {
-        "description": "Organizations the user is a member of, oldest first; the personal one is marked `personal`, `current` is the one this request runs in. The client chooses the organization with the `X-Organization-Id` header in each request; without the header — the personal one.",
-        "operationId": "list-organizations",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationListOutputBody"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "The user's organizations",
-        "tags": [
-          "organizations"
-        ]
-      },
-      "post": {
-        "description": "Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.",
-        "operationId": "create-organization",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateOrganizationInputBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationResponse"
-                }
-              }
-            },
-            "description": "Created"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Create an organization",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current": {
-      "patch": {
-        "description": "Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.",
-        "operationId": "rename-current-organization",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RenameOrganizationInputBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationResponse"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Rename the organization",
-        "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current/database-backups/{id}": {
+    "/database-backups/{id}": {
       "get": {
         "description": "Backup status of a database server created by the platform in a cluster (TRA-616): whether backups are configured, when the last successful full copy was taken and whether the log is archived. Refused for an external database server and object storage: the platform does not run their backups.",
         "operationId": "get-database-server-backups",
@@ -3337,7 +3102,7 @@
         },
         "summary": "Database server backup status",
         "tags": [
-          "organizations"
+          "databases"
         ]
       },
       "post": {
@@ -3380,52 +3145,7 @@
         },
         "summary": "Enable database server backups",
         "tags": [
-          "organizations"
-        ]
-      }
-    },
-    "/organizations/current/services/{serviceID}/observability": {
-      "get": {
-        "description": "Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.",
-        "operationId": "get-service-observability",
-        "parameters": [
-          {
-            "description": "Organization service",
-            "in": "path",
-            "name": "serviceID",
-            "required": true,
-            "schema": {
-              "description": "Organization service",
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ObservabilityResponse"
-                }
-              }
-            },
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorModel"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Where to look at service metrics, logs and traces",
-        "tags": [
-          "organizations"
+          "databases"
         ]
       }
     },
@@ -4052,7 +3772,7 @@
         },
         "summary": "Service databases",
         "tags": [
-          "organizations"
+          "databases"
         ]
       }
     },
@@ -4144,7 +3864,7 @@
         },
         "summary": "Service deployment history",
         "tags": [
-          "organizations"
+          "services"
         ]
       },
       "post": {
@@ -4197,7 +3917,7 @@
         },
         "summary": "Deploy a service version",
         "tags": [
-          "organizations"
+          "services"
         ]
       }
     },
@@ -4268,7 +3988,7 @@
         },
         "summary": "Latest output lines of a service",
         "tags": [
-          "organizations"
+          "services"
         ]
       }
     },
@@ -4339,7 +4059,7 @@
         },
         "summary": "Service output stream",
         "tags": [
-          "organizations"
+          "services"
         ]
       }
     },
@@ -4921,7 +4641,7 @@
         },
         "summary": "Service deployment status",
         "tags": [
-          "organizations"
+          "services"
         ]
       }
     },
@@ -5437,6 +5157,51 @@
         "summary": "Page of service versions",
         "tags": [
           "versions"
+        ]
+      }
+    },
+    "/services/{serviceID}/observability": {
+      "get": {
+        "description": "Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.",
+        "operationId": "get-service-observability",
+        "parameters": [
+          {
+            "description": "Organization service",
+            "in": "path",
+            "name": "serviceID",
+            "required": true,
+            "schema": {
+              "description": "Organization service",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservabilityResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Where to look at service metrics, logs and traces",
+        "tags": [
+          "services"
         ]
       }
     },

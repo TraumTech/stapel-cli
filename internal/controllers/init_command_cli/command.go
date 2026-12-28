@@ -67,7 +67,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 		if result.Service.Name != "" {
 			fmt.Fprintf(out, "Repository %s is already connected: service %s. Nothing was changed.\n", result.Plan.Repository, result.Service.Name)
 		} else {
-			fmt.Fprintf(out, "Repository %s is already connected to a service of the organization. Nothing was changed.\n", result.Plan.Repository)
+			fmt.Fprintf(out, "Repository %s is already connected to a service on the platform. Nothing was changed.\n", result.Plan.Repository)
 		}
 		return nil
 	}

@@ -6,7 +6,7 @@ import (
 	"github.com/TraumTech/paas-cli/internal/entities"
 )
 
-// InventorySource отдаёт заведённое в организации, с чем сверяется файл
+// InventorySource отдаёт заведённое на платформе, с чем сверяется файл
 // сервиса (TRA-556). Только читает.
 type InventorySource interface {
 	Inventory(ctx context.Context) (*entities.Inventory, error)

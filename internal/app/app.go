@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"os"
 	"strings"
@@ -17,11 +16,9 @@ import (
 	dependencyregistrarhttp "github.com/TraumTech/paas-cli/internal/adapters/dependency_registrar_http"
 	dockerloginexec "github.com/TraumTech/paas-cli/internal/adapters/docker_login_exec"
 	formreaderfile "github.com/TraumTech/paas-cli/internal/adapters/form_reader_file"
+	inventoryhttp "github.com/TraumTech/paas-cli/internal/adapters/inventory_http"
 	manifestreaderfile "github.com/TraumTech/paas-cli/internal/adapters/manifest_reader_file"
 	oauthclienthydra "github.com/TraumTech/paas-cli/internal/adapters/oauth_client_hydra"
-	organizationchoicefile "github.com/TraumTech/paas-cli/internal/adapters/organization_choice_file"
-	organizationdirectoryhttp "github.com/TraumTech/paas-cli/internal/adapters/organization_directory_http"
-	organizationinventoryhttp "github.com/TraumTech/paas-cli/internal/adapters/organization_inventory_http"
 	protocolcompatibilityhttp "github.com/TraumTech/paas-cli/internal/adapters/protocol_compatibility_http"
 	protocolpublishhttp "github.com/TraumTech/paas-cli/internal/adapters/protocol_publish_http"
 	protocolsourcehttp "github.com/TraumTech/paas-cli/internal/adapters/protocol_source_http"
@@ -42,8 +39,6 @@ import (
 	checkcommandcli "github.com/TraumTech/paas-cli/internal/controllers/check_command_cli"
 	dependencyregistercommandcli "github.com/TraumTech/paas-cli/internal/controllers/dependency_register_command_cli"
 	initcommandcli "github.com/TraumTech/paas-cli/internal/controllers/init_command_cli"
-	organizationlistcommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_list_command_cli"
-	organizationusecommandcli "github.com/TraumTech/paas-cli/internal/controllers/organization_use_command_cli"
 	protocolcompatibilitycommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_compatibility_command_cli"
 	protocolfetchcommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_fetch_command_cli"
 	protocolpublishcommandcli "github.com/TraumTech/paas-cli/internal/controllers/protocol_publish_command_cli"
@@ -114,19 +109,7 @@ func Run(ctx context.Context, args []string) error {
 			ci = source
 		}
 	}
-	choices := organizationchoicefile.New()
-	savedChoice, err := choices.Load(ctx)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "! %v\n", err)
-	}
-	// userLogin — запросы идут сохранённым входом человека, а не токеном
-	// сервиса или запуска CI.
-	userLogin := envToken == "" && ci == nil && credential != nil
-	organization := resolveOrganization(platformEnv(envOrganizationID), userLogin, savedChoice)
-	// plainClient — без заголовка организации: перечень организаций и проверка
-	// входа отвечают и при устаревшем выборе.
-	plainClient := httpClient(obs, envToken, credential, oauth, sessions, ci)
-	client := withOrganization(plainClient, organization.ID)
+	client := httpClient(obs, envToken, credential, oauth, sessions, ci)
 
 	source, err := protocolsourcehttp.New(baseURL, client)
 	if err != nil {
@@ -165,7 +148,7 @@ func Run(ctx context.Context, args []string) error {
 	publishVersion := versionpublishcommandcli.New(usecases.NewPublishVersion(manifests, formreaderfile.New(), resolver, publisher))
 	publishBuild := buildpublishcommandcli.New(usecases.NewPublishBuild(manifests, formreaderfile.New(), resolver, candidates, publisher))
 
-	inventory, err := organizationinventoryhttp.New(baseURL, client)
+	inventory, err := inventoryhttp.New(baseURL, client)
 	if err != nil {
 		return err
 	}
@@ -196,18 +179,11 @@ func Run(ctx context.Context, args []string) error {
 	}
 	registerDependency := dependencyregistercommandcli.New(usecases.NewRegisterDependency(manifests, resolver, candidates, registrar))
 
-	organizations, err := organizationdirectoryhttp.New(baseURL, plainClient)
-	if err != nil {
-		return err
-	}
-	listOrganizations := organizationlistcommandcli.New(usecases.NewListOrganizations(organizations, organization))
-	useOrganization := organizationusecommandcli.New(usecases.NewUseOrganization(organizations, choices, organization))
-
-	login := authlogincommandcli.New(usecases.NewBrowserLogin(browserauthorizerlocal.New(oauth, os.Stderr), sessions, choices))
+	login := authlogincommandcli.New(usecases.NewBrowserLogin(browserauthorizerlocal.New(oauth, os.Stderr), sessions))
 	// Проверка входа OIDC идёт клиентом платформы: тем же токеном доступа, с тем
 	// же продлением.
-	whoami := authwhoamicommandcli.New(usecases.NewWhoAmI(sessions, userinfohydra.New(oauthURL, plainClient), organizations, organization))
-	logout := authlogoutcommandcli.New(usecases.NewLogout(sessions, oauth, choices))
+	whoami := authwhoamicommandcli.New(usecases.NewWhoAmI(sessions, userinfohydra.New(oauthURL, client)))
+	logout := authlogoutcommandcli.New(usecases.NewLogout(sessions, oauth))
 
 	root := &cli.Command{
 		Name:    "stapel",
@@ -259,14 +235,6 @@ func Run(ctx context.Context, args []string) error {
 				Name:     "registry",
 				Usage:    "platform image registry",
 				Commands: []*cli.Command{registryLogin.CLICommand()},
-			},
-			{
-				Name:  "org",
-				Usage: "the organization the commands work in",
-				Commands: []*cli.Command{
-					listOrganizations.CLICommand(),
-					useOrganization.CLICommand(),
-				},
 			},
 			{
 				Name:  "auth",

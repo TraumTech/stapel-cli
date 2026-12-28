@@ -5,157 +5,7 @@
     "version": "2.0.0"
   },
   "paths": {
-    "/v2/organizations": {
-      "get": {
-        "operationId": "list-organizations",
-        "summary": "Organizations the caller is a member of",
-        "tags": [
-          "organizations"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ListOrganizationsResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "operationId": "create-organization",
-        "summary": "Create an organization; the caller becomes its member",
-        "tags": [
-          "organizations"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_services.v1.CreateOrganizationResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current": {
-      "get": {
-        "operationId": "get-current-organization",
-        "summary": "The organization the call is made in",
-        "tags": [
-          "organizations"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ResolveMemberOrganizationResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "patch": {
-        "operationId": "rename-current-organization",
-        "summary": "Rename the organization of the call",
-        "tags": [
-          "organizations"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_services.v1.RenameOrganizationResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/organizations/current/clusters": {
+    "/v2/clusters": {
       "get": {
         "operationId": "list-clusters",
         "summary": "Platform clusters",
@@ -186,7 +36,7 @@
         }
       }
     },
-    "/v2/organizations/current/database-servers": {
+    "/v2/database-servers": {
       "get": {
         "operationId": "list-database-servers",
         "summary": "Organization database servers",
@@ -217,7 +67,7 @@
         }
       }
     },
-    "/v2/organizations/current/domain-zones": {
+    "/v2/domain-zones": {
       "get": {
         "operationId": "list-domain-zones",
         "summary": "Organization domain zones",
@@ -295,7 +145,7 @@
         }
       }
     },
-    "/v2/organizations/current/domain-zones/{slug}": {
+    "/v2/domain-zones/{slug}": {
       "delete": {
         "operationId": "delete-domain-zone",
         "summary": "Delete an unused domain zone",
@@ -329,7 +179,7 @@
         }
       }
     },
-    "/v2/organizations/current/domain-zones/{slug}/host": {
+    "/v2/domain-zones/{slug}/host": {
       "put": {
         "operationId": "set-domain-zone-host",
         "summary": "Set the base host of a zone",
@@ -417,7 +267,7 @@
         }
       }
     },
-    "/v2/organizations/current/scm-connections": {
+    "/v2/scm-connections": {
       "get": {
         "operationId": "list-scm-connections",
         "summary": "Organization connections to code hostings",
@@ -499,7 +349,7 @@
         }
       }
     },
-    "/v2/organizations/current/scm-connections/install-intent": {
+    "/v2/scm-connections/install-intent": {
       "post": {
         "operationId": "create-scm-install-intent",
         "summary": "Start connecting the organization to a code hosting",
@@ -530,7 +380,7 @@
         }
       }
     },
-    "/v2/organizations/current/scm-repositories": {
+    "/v2/scm-repositories": {
       "get": {
         "operationId": "list-scm-repositories",
         "summary": "Repositories available to the organization connections",
@@ -561,7 +411,7 @@
         }
       }
     },
-    "/v2/organizations/current/service-routes": {
+    "/v2/service-routes": {
       "get": {
         "operationId": "list-service-routes",
         "summary": "Organization service routes from both sources",
@@ -592,7 +442,7 @@
         }
       }
     },
-    "/v2/organizations/current/services": {
+    "/v2/services": {
       "get": {
         "operationId": "list-services",
         "summary": "Organization services",
@@ -626,7 +476,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}": {
+    "/v2/services/{service_id}": {
       "get": {
         "operationId": "get-service",
         "summary": "Get a service by ID",
@@ -721,7 +571,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/auto-deploy-rules": {
+    "/v2/services/{service_id}/auto-deploy-rules": {
       "get": {
         "operationId": "list-auto-deploy-rules",
         "summary": "Auto-deploy rules of a service",
@@ -848,7 +698,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/builds": {
+    "/v2/services/{service_id}/builds": {
       "get": {
         "operationId": "list-builds",
         "summary": "Builds of a service, newest first",
@@ -904,7 +754,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/config": {
+    "/v2/services/{service_id}/config": {
       "get": {
         "operationId": "get-service-config",
         "summary": "Values for a service",
@@ -945,7 +795,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/config/replicas": {
+    "/v2/services/{service_id}/config/replicas": {
       "put": {
         "operationId": "set-service-replicas",
         "summary": "Set the number of service replicas",
@@ -1002,7 +852,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/config/secrets/{name}": {
+    "/v2/services/{service_id}/config/secrets/{name}": {
       "put": {
         "operationId": "put-service-secret",
         "summary": "Save a service secret value; it is never returned",
@@ -1106,7 +956,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/config/variables": {
+    "/v2/services/{service_id}/config/variables": {
       "put": {
         "operationId": "set-service-variables",
         "summary": "Replace the whole set of service variables",
@@ -1165,7 +1015,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/databases": {
+    "/v2/services/{service_id}/databases": {
       "get": {
         "operationId": "list-service-databases",
         "summary": "Databases of a service",
@@ -1206,7 +1056,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/repository": {
+    "/v2/services/{service_id}/repository": {
       "post": {
         "operationId": "adopt-service-repository",
         "summary": "Link an existing repository of the connection to a service without one",
@@ -1262,7 +1112,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/repository/branches": {
+    "/v2/services/{service_id}/repository/branches": {
       "get": {
         "operationId": "list-service-repository-branches",
         "summary": "Branches of the service repository",
@@ -1303,7 +1153,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/route": {
+    "/v2/services/{service_id}/route": {
       "get": {
         "operationId": "get-service-route",
         "summary": "Service addresses: the assigned route and routes declared by deployed versions",
@@ -1433,7 +1283,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/versions": {
+    "/v2/services/{service_id}/versions": {
       "get": {
         "operationId": "list-versions",
         "summary": "Versions of a service",
@@ -1537,7 +1387,7 @@
         }
       }
     },
-    "/v2/organizations/current/services/{service_id}/versions/page": {
+    "/v2/services/{service_id}/versions/page": {
       "get": {
         "operationId": "list-versions-page",
         "summary": "Versions of a service, a page at a time",
@@ -1673,6 +1523,9 @@
           "organization_id": {
             "type": "string"
           },
+          "owner_id": {
+            "type": "string"
+          },
           "role_name": {
             "type": "string"
           },
@@ -1760,6 +1613,9 @@
             "type": "boolean"
           },
           "organization_id": {
+            "type": "string"
+          },
+          "owner_id": {
             "type": "string"
           },
           "owner_service": {
@@ -1872,10 +1728,10 @@
             "type": "string",
             "format": "int64"
           },
-          "instance_url": {
+          "organization_id": {
             "type": "string"
           },
-          "organization_id": {
+          "owner_id": {
             "type": "string"
           },
           "provider": {
@@ -1937,6 +1793,9 @@
             "type": "string"
           },
           "organization_id": {
+            "type": "string"
+          },
+          "owner_id": {
             "type": "string"
           },
           "repo_url": {
@@ -2102,14 +1961,6 @@
           }
         }
       },
-      "traumtech.paas_services.v1.CreateOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "organization": {
-            "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
-          }
-        }
-      },
       "traumtech.paas_services.v1.DatabaseForm": {
         "type": "object",
         "properties": {
@@ -2160,20 +2011,6 @@
           }
         }
       },
-      "traumtech.paas_services.v1.ListOrganizationsResponse": {
-        "type": "object",
-        "properties": {
-          "current_organization_id": {
-            "type": "string"
-          },
-          "organizations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
-            }
-          }
-        }
-      },
       "traumtech.paas_services.v1.ListVersionsPageResponse": {
         "type": "object",
         "properties": {
@@ -2196,20 +2033,6 @@
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_services.v1.Version"
             }
-          }
-        }
-      },
-      "traumtech.paas_services.v1.Organization": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "personal_user_id": {
-            "type": "string"
           }
         }
       },
@@ -2285,27 +2108,11 @@
           }
         }
       },
-      "traumtech.paas_services.v1.RenameOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "organization": {
-            "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
-          }
-        }
-      },
       "traumtech.paas_services.v1.RenameServiceResponse": {
         "type": "object",
         "properties": {
           "service": {
             "$ref": "#/components/schemas/traumtech.paas_services.v1.Service"
-          }
-        }
-      },
-      "traumtech.paas_services.v1.ResolveMemberOrganizationResponse": {
-        "type": "object",
-        "properties": {
-          "organization": {
-            "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
           }
         }
       },
@@ -2408,6 +2215,9 @@
             "type": "string"
           },
           "organization_id": {
+            "type": "string"
+          },
+          "owner_id": {
             "type": "string"
           }
         }

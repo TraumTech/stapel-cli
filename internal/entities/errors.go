@@ -100,13 +100,3 @@ type ServiceFileMissingError struct {
 func (e *ServiceFileMissingError) Error() string {
 	return fmt.Sprintf("directory %s has no service file: %s is expected in the repository root (another path — with the --file flag)", e.Dir, e.Expected)
 }
-
-// OrganizationNotFoundError — названной организации нет среди организаций
-// пользователя: её не существует или он в ней не участник (TRA-588).
-type OrganizationNotFoundError struct {
-	Name string
-}
-
-func (e *OrganizationNotFoundError) Error() string {
-	return fmt.Sprintf("organization “%s” is not among yours — the choice is not changed; list: `stapel org list`", e.Name)
-}

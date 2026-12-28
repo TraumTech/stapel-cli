@@ -50,7 +50,7 @@ type Bucket struct {
 type Database struct {
 	Name   string `toml:"name"`
 	Engine string `toml:"engine"`
-	// server — прежний способ назвать подключённую СУБД организации; пусто —
+	// server — прежний способ назвать подключённую СУБД владельца; пусто —
 	// своя СУБД сервиса, её заводит платформа.
 	Server string `toml:"server"`
 	// variable — переменная с доступом; пусто — умолчание платформы из имени.
@@ -65,7 +65,7 @@ type Process struct {
 	CPU     string   `toml:"cpu"`
 	Memory  string   `toml:"memory"`
 	// zone/prefix — маршрут слушающего процесса (DEP-10): доменная зона
-	// организации по имени и префикс под её базовым хостом.
+	// владельца по имени и префикс под её базовым хостом.
 	Zone   string `toml:"zone"`
 	Prefix string `toml:"prefix"`
 	// ports — внутренние именованные порты (DEP-24): [processes.ports]

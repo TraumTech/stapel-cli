@@ -30,7 +30,7 @@ func servicesList(w http.ResponseWriter) {
 
 func TestResolveIDs_MapsFoundNames(t *testing.T) {
 	r := newResolver(t, func(w http.ResponseWriter, req *http.Request) {
-		assert.Equal(t, "/v2/organizations/current/services", req.URL.Path)
+		assert.Equal(t, "/v2/services", req.URL.Path)
 		servicesList(w)
 	})
 

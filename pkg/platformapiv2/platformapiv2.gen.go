@@ -180,6 +180,7 @@ type TraumtechPaasDatabasesV1Database struct {
 	Id             *string `json:"id,omitempty"`
 	Name           *string `json:"name,omitempty"`
 	OrganizationId *string `json:"organization_id,omitempty"`
+	OwnerId        *string `json:"owner_id,omitempty"`
 	RoleName       *string `json:"role_name,omitempty"`
 	ServerId       *string `json:"server_id,omitempty"`
 	ServerName     *string `json:"server_name,omitempty"`
@@ -211,6 +212,7 @@ type TraumtechPaasDatabasesV1Server struct {
 	Name            *string                                `json:"name,omitempty"`
 	OperatorManaged *bool                                  `json:"operator_managed,omitempty"`
 	OrganizationId  *string                                `json:"organization_id,omitempty"`
+	OwnerId         *string                                `json:"owner_id,omitempty"`
 	OwnerService    *string                                `json:"owner_service,omitempty"`
 	Port            *int32                                 `json:"port,omitempty"`
 	SslMode         *TraumtechPaasDatabasesV1ServerSslMode `json:"ssl_mode,omitempty"`
@@ -267,8 +269,8 @@ type TraumtechPaasRepositoriesV1Connection struct {
 	AccountType    *string `json:"account_type,omitempty"`
 	Id             *string `json:"id,omitempty"`
 	InstallationId *string `json:"installation_id,omitempty"`
-	InstanceUrl    *string `json:"instance_url,omitempty"`
 	OrganizationId *string `json:"organization_id,omitempty"`
+	OwnerId        *string `json:"owner_id,omitempty"`
 	Provider       *string `json:"provider,omitempty"`
 }
 
@@ -298,6 +300,7 @@ type TraumtechPaasRepositoriesV1ServiceRepository struct {
 	ConnectionId   *string `json:"connection_id,omitempty"`
 	FullName       *string `json:"full_name,omitempty"`
 	OrganizationId *string `json:"organization_id,omitempty"`
+	OwnerId        *string `json:"owner_id,omitempty"`
 	RepoUrl        *string `json:"repo_url,omitempty"`
 	ServiceId      *string `json:"service_id,omitempty"`
 	SetupUrl       *string `json:"setup_url,omitempty"`
@@ -361,11 +364,6 @@ type TraumtechPaasServicesV1BuildForm struct {
 	Variables *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
 }
 
-// TraumtechPaasServicesV1CreateOrganizationResponse defines model for traumtech.paas_services.v1.CreateOrganizationResponse.
-type TraumtechPaasServicesV1CreateOrganizationResponse struct {
-	Organization *TraumtechPaasServicesV1Organization `json:"organization,omitempty"`
-}
-
 // TraumtechPaasServicesV1DatabaseForm defines model for traumtech.paas_services.v1.DatabaseForm.
 type TraumtechPaasServicesV1DatabaseForm struct {
 	Engine   *string `json:"engine,omitempty"`
@@ -390,12 +388,6 @@ type TraumtechPaasServicesV1ListBuildsResponse struct {
 	Builds *[]TraumtechPaasServicesV1Build `json:"builds,omitempty"`
 }
 
-// TraumtechPaasServicesV1ListOrganizationsResponse defines model for traumtech.paas_services.v1.ListOrganizationsResponse.
-type TraumtechPaasServicesV1ListOrganizationsResponse struct {
-	CurrentOrganizationId *string                                `json:"current_organization_id,omitempty"`
-	Organizations         *[]TraumtechPaasServicesV1Organization `json:"organizations,omitempty"`
-}
-
 // TraumtechPaasServicesV1ListVersionsPageResponse defines model for traumtech.paas_services.v1.ListVersionsPageResponse.
 type TraumtechPaasServicesV1ListVersionsPageResponse struct {
 	NextCursor *string                           `json:"next_cursor,omitempty"`
@@ -405,13 +397,6 @@ type TraumtechPaasServicesV1ListVersionsPageResponse struct {
 // TraumtechPaasServicesV1ListVersionsResponse defines model for traumtech.paas_services.v1.ListVersionsResponse.
 type TraumtechPaasServicesV1ListVersionsResponse struct {
 	Versions *[]TraumtechPaasServicesV1Version `json:"versions,omitempty"`
-}
-
-// TraumtechPaasServicesV1Organization defines model for traumtech.paas_services.v1.Organization.
-type TraumtechPaasServicesV1Organization struct {
-	Id             *string `json:"id,omitempty"`
-	Name           *string `json:"name,omitempty"`
-	PersonalUserId *string `json:"personal_user_id,omitempty"`
 }
 
 // TraumtechPaasServicesV1ProcessForm defines model for traumtech.paas_services.v1.ProcessForm.
@@ -437,19 +422,9 @@ type TraumtechPaasServicesV1PublishVersionResponse struct {
 	Version *TraumtechPaasServicesV1Version `json:"version,omitempty"`
 }
 
-// TraumtechPaasServicesV1RenameOrganizationResponse defines model for traumtech.paas_services.v1.RenameOrganizationResponse.
-type TraumtechPaasServicesV1RenameOrganizationResponse struct {
-	Organization *TraumtechPaasServicesV1Organization `json:"organization,omitempty"`
-}
-
 // TraumtechPaasServicesV1RenameServiceResponse defines model for traumtech.paas_services.v1.RenameServiceResponse.
 type TraumtechPaasServicesV1RenameServiceResponse struct {
 	Service *TraumtechPaasServicesV1Service `json:"service,omitempty"`
-}
-
-// TraumtechPaasServicesV1ResolveMemberOrganizationResponse defines model for traumtech.paas_services.v1.ResolveMemberOrganizationResponse.
-type TraumtechPaasServicesV1ResolveMemberOrganizationResponse struct {
-	Organization *TraumtechPaasServicesV1Organization `json:"organization,omitempty"`
 }
 
 // TraumtechPaasServicesV1RouteAccess defines model for traumtech.paas_services.v1.RouteAccess.
@@ -489,6 +464,7 @@ type TraumtechPaasServicesV1Service struct {
 	Id             *string `json:"id,omitempty"`
 	Name           *string `json:"name,omitempty"`
 	OrganizationId *string `json:"organization_id,omitempty"`
+	OwnerId        *string `json:"owner_id,omitempty"`
 }
 
 // TraumtechPaasServicesV1SetAutoDeployRuleResponse defines model for traumtech.paas_services.v1.SetAutoDeployRuleResponse.
@@ -646,16 +622,6 @@ type TraumtechPaasWorkloadsV1SetServiceVariablesResponse struct {
 	Config *TraumtechPaasWorkloadsV1ServiceConfig `json:"config,omitempty"`
 }
 
-// CreateOrganizationJSONBody defines parameters for CreateOrganization.
-type CreateOrganizationJSONBody struct {
-	Name *string `json:"name,omitempty"`
-}
-
-// RenameCurrentOrganizationJSONBody defines parameters for RenameCurrentOrganization.
-type RenameCurrentOrganizationJSONBody struct {
-	Name *string `json:"name,omitempty"`
-}
-
 // CreateDomainZoneJSONBody defines parameters for CreateDomainZone.
 type CreateDomainZoneJSONBody struct {
 	Name *string `json:"name,omitempty"`
@@ -728,12 +694,6 @@ type PublishVersionJSONBody struct {
 type ListVersionsPageParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
-
-// CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
-type CreateOrganizationJSONRequestBody CreateOrganizationJSONBody
-
-// RenameCurrentOrganizationJSONRequestBody defines body for RenameCurrentOrganization for application/json ContentType.
-type RenameCurrentOrganizationJSONRequestBody RenameCurrentOrganizationJSONBody
 
 // CreateDomainZoneJSONRequestBody defines body for CreateDomainZone for application/json ContentType.
 type CreateDomainZoneJSONRequestBody CreateDomainZoneJSONBody
@@ -842,410 +802,274 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// ListOrganizations Organizations the caller is a member of
-	//
-	// Corresponds with GET /v2/organizations (the `ListOrganizations` operationId).
-	ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOrganizationWithBody Create an organization; the caller becomes its member
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-	CreateOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOrganization Create an organization; the caller becomes its member
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-	CreateOrganization(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetCurrentOrganization The organization the call is made in
-	//
-	// Corresponds with GET /v2/organizations/current (the `GetCurrentOrganization` operationId).
-	GetCurrentOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RenameCurrentOrganizationWithBody Rename the organization of the call
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RenameCurrentOrganization Rename the organization of the call
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganization(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListClusters Platform clusters
 	//
-	// Corresponds with GET /v2/organizations/current/clusters (the `ListClusters` operationId).
+	// Corresponds with GET /v2/clusters (the `ListClusters` operationId).
 	ListClusters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDatabaseServers Organization database servers
 	//
-	// Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
+	// Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 	ListDatabaseServers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDomainZones Organization domain zones
 	//
-	// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+	// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
 	ListDomainZones(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDomainZoneWithBody Create an organization domain zone
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 	CreateDomainZoneWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDomainZone Create an organization domain zone
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 	CreateDomainZone(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDomainZone Delete an unused domain zone
 	//
-	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+	// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
 	DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteDomainZoneHost Remove the base host of a zone
 	//
-	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+	// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
 	DeleteDomainZoneHost(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetDomainZoneHostWithBody Set the base host of a zone
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 	SetDomainZoneHostWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetDomainZoneHost Set the base host of a zone
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 	SetDomainZoneHost(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListScmConnections Organization connections to code hostings
 	//
-	// Corresponds with GET /v2/organizations/current/scm-connections (the `ListScmConnections` operationId).
+	// Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 	ListScmConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateScmConnectionWithBody Complete connecting the organization to a code hosting
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnectionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateScmConnection Complete connecting the organization to a code hosting
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnection(ctx context.Context, body CreateScmConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateScmInstallIntent Start connecting the organization to a code hosting
 	//
-	// Corresponds with POST /v2/organizations/current/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
+	// Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 	CreateScmInstallIntent(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListScmRepositories Repositories available to the organization connections
 	//
-	// Corresponds with GET /v2/organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+	// Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 	ListScmRepositories(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServiceRoutes Organization service routes from both sources
 	//
-	// Corresponds with GET /v2/organizations/current/service-routes (the `ListServiceRoutes` operationId).
+	// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
 	ListServiceRoutes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServices Organization services
 	//
-	// Corresponds with GET /v2/organizations/current/services (the `ListServices` operationId).
+	// Corresponds with GET /v2/services (the `ListServices` operationId).
 	ListServices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetService Get a service by ID
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id} (the `GetService` operationId).
+	// Corresponds with GET /v2/services/{service_id} (the `GetService` operationId).
 	GetService(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RenameServiceWithBody Rename a service
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+	// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 	RenameServiceWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RenameService Rename a service
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+	// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 	RenameService(ctx context.Context, serviceId string, body RenameServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAutoDeployRule Remove an auto-deploy rule
 	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+	// Corresponds with DELETE /v2/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
 	DeleteAutoDeployRule(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAutoDeployRules Auto-deploy rules of a service
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
+	// Corresponds with GET /v2/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
 	ListAutoDeployRules(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetAutoDeployRuleWithBody Deploy builds of a branch automatically
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 	SetAutoDeployRuleWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetAutoDeployRule Deploy builds of a branch automatically
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 	SetAutoDeployRule(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListBuilds Builds of a service, newest first
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
+	// Corresponds with GET /v2/services/{service_id}/builds (the `ListBuilds` operationId).
 	ListBuilds(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceConfig Values for a service
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+	// Corresponds with GET /v2/services/{service_id}/config (the `GetServiceConfig` operationId).
 	GetServiceConfig(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetServiceReplicasWithBody Set the number of service replicas
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 	SetServiceReplicasWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetServiceReplicas Set the number of service replicas
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 	SetServiceReplicas(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteServiceSecret Remove a service secret value
 	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+	// Corresponds with DELETE /v2/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
 	DeleteServiceSecret(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutServiceSecretWithBody Save a service secret value; it is never returned
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 	PutServiceSecretWithBody(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutServiceSecret Save a service secret value; it is never returned
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 	PutServiceSecret(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetServiceVariablesWithBody Replace the whole set of service variables
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 	SetServiceVariablesWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetServiceVariables Replace the whole set of service variables
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 	SetServiceVariables(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServiceDatabases Databases of a service
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+	// Corresponds with GET /v2/services/{service_id}/databases (the `ListServiceDatabases` operationId).
 	ListServiceDatabases(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdoptServiceRepositoryWithBody Link an existing repository of the connection to a service without one
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+	// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 	AdoptServiceRepositoryWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdoptServiceRepository Link an existing repository of the connection to a service without one
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+	// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 	AdoptServiceRepository(ctx context.Context, serviceId string, body AdoptServiceRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServiceRepositoryBranches Branches of the service repository
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
+	// Corresponds with GET /v2/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
 	ListServiceRepositoryBranches(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteServiceRoute Remove the service route
 	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/route (the `DeleteServiceRoute` operationId).
+	// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
 	DeleteServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceRoute Service addresses: the assigned route and routes declared by deployed versions
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/route (the `GetServiceRoute` operationId).
+	// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
 	GetServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetServiceRouteWithBody Assign the service a prefix in a domain zone
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 	SetServiceRouteWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetServiceRoute Assign the service a prefix in a domain zone
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 	SetServiceRoute(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListVersions Versions of a service
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/versions (the `ListVersions` operationId).
+	// Corresponds with GET /v2/services/{service_id}/versions (the `ListVersions` operationId).
 	ListVersions(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PublishVersionWithBody Record a version of a service for a commit; a repeat returns the existing one
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+	// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 	PublishVersionWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PublishVersion Record a version of a service for a commit; a repeat returns the existing one
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+	// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 	PublishVersion(ctx context.Context, serviceId string, body PublishVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListVersionsPage Versions of a service, a page at a time
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
+	// Corresponds with GET /v2/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
 	ListVersionsPage(ctx context.Context, serviceId string, params *ListVersionsPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-}
-
-// ListOrganizations Organizations the caller is a member of
-//
-// Corresponds with GET /v2/organizations (the `ListOrganizations` operationId).
-func (c *Client) ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOrganizationsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrganizationWithBody Create an organization; the caller becomes its member
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-func (c *Client) CreateOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrganization Create an organization; the caller becomes its member
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-func (c *Client) CreateOrganization(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetCurrentOrganization The organization the call is made in
-//
-// Corresponds with GET /v2/organizations/current (the `GetCurrentOrganization` operationId).
-func (c *Client) GetCurrentOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetCurrentOrganizationRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RenameCurrentOrganizationWithBody Rename the organization of the call
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *Client) RenameCurrentOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRenameCurrentOrganizationRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RenameCurrentOrganization Rename the organization of the call
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *Client) RenameCurrentOrganization(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRenameCurrentOrganizationRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
 }
 
 // ListClusters Platform clusters
 //
-// Corresponds with GET /v2/organizations/current/clusters (the `ListClusters` operationId).
+// Corresponds with GET /v2/clusters (the `ListClusters` operationId).
 func (c *Client) ListClusters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListClustersRequest(c.Server)
 	if err != nil {
@@ -1260,7 +1084,7 @@ func (c *Client) ListClusters(ctx context.Context, reqEditors ...RequestEditorFn
 
 // ListDatabaseServers Organization database servers
 //
-// Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
+// Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 func (c *Client) ListDatabaseServers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDatabaseServersRequest(c.Server)
 	if err != nil {
@@ -1275,7 +1099,7 @@ func (c *Client) ListDatabaseServers(ctx context.Context, reqEditors ...RequestE
 
 // ListDomainZones Organization domain zones
 //
-// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
 func (c *Client) ListDomainZones(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDomainZonesRequest(c.Server)
 	if err != nil {
@@ -1292,7 +1116,7 @@ func (c *Client) ListDomainZones(ctx context.Context, reqEditors ...RequestEdito
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 func (c *Client) CreateDomainZoneWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDomainZoneRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -1309,7 +1133,7 @@ func (c *Client) CreateDomainZoneWithBody(ctx context.Context, contentType strin
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 func (c *Client) CreateDomainZone(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDomainZoneRequest(c.Server, body)
 	if err != nil {
@@ -1324,7 +1148,7 @@ func (c *Client) CreateDomainZone(ctx context.Context, body CreateDomainZoneJSON
 
 // DeleteDomainZone Delete an unused domain zone
 //
-// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
 func (c *Client) DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteDomainZoneRequest(c.Server, slug)
 	if err != nil {
@@ -1339,7 +1163,7 @@ func (c *Client) DeleteDomainZone(ctx context.Context, slug string, reqEditors .
 
 // DeleteDomainZoneHost Remove the base host of a zone
 //
-// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
 func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteDomainZoneHostRequest(c.Server, slug)
 	if err != nil {
@@ -1356,7 +1180,7 @@ func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, reqEdito
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetDomainZoneHostRequestWithBody(c.Server, slug, contentType, body)
 	if err != nil {
@@ -1373,7 +1197,7 @@ func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, con
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 func (c *Client) SetDomainZoneHost(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetDomainZoneHostRequest(c.Server, slug, body)
 	if err != nil {
@@ -1388,7 +1212,7 @@ func (c *Client) SetDomainZoneHost(ctx context.Context, slug string, body SetDom
 
 // ListScmConnections Organization connections to code hostings
 //
-// Corresponds with GET /v2/organizations/current/scm-connections (the `ListScmConnections` operationId).
+// Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 func (c *Client) ListScmConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScmConnectionsRequest(c.Server)
 	if err != nil {
@@ -1405,7 +1229,7 @@ func (c *Client) ListScmConnections(ctx context.Context, reqEditors ...RequestEd
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 func (c *Client) CreateScmConnectionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateScmConnectionRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -1422,7 +1246,7 @@ func (c *Client) CreateScmConnectionWithBody(ctx context.Context, contentType st
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 func (c *Client) CreateScmConnection(ctx context.Context, body CreateScmConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateScmConnectionRequest(c.Server, body)
 	if err != nil {
@@ -1437,7 +1261,7 @@ func (c *Client) CreateScmConnection(ctx context.Context, body CreateScmConnecti
 
 // CreateScmInstallIntent Start connecting the organization to a code hosting
 //
-// Corresponds with POST /v2/organizations/current/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
+// Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 func (c *Client) CreateScmInstallIntent(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateScmInstallIntentRequest(c.Server)
 	if err != nil {
@@ -1452,7 +1276,7 @@ func (c *Client) CreateScmInstallIntent(ctx context.Context, reqEditors ...Reque
 
 // ListScmRepositories Repositories available to the organization connections
 //
-// Corresponds with GET /v2/organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+// Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 func (c *Client) ListScmRepositories(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScmRepositoriesRequest(c.Server)
 	if err != nil {
@@ -1467,7 +1291,7 @@ func (c *Client) ListScmRepositories(ctx context.Context, reqEditors ...RequestE
 
 // ListServiceRoutes Organization service routes from both sources
 //
-// Corresponds with GET /v2/organizations/current/service-routes (the `ListServiceRoutes` operationId).
+// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
 func (c *Client) ListServiceRoutes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListServiceRoutesRequest(c.Server)
 	if err != nil {
@@ -1482,7 +1306,7 @@ func (c *Client) ListServiceRoutes(ctx context.Context, reqEditors ...RequestEdi
 
 // ListServices Organization services
 //
-// Corresponds with GET /v2/organizations/current/services (the `ListServices` operationId).
+// Corresponds with GET /v2/services (the `ListServices` operationId).
 func (c *Client) ListServices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListServicesRequest(c.Server)
 	if err != nil {
@@ -1497,7 +1321,7 @@ func (c *Client) ListServices(ctx context.Context, reqEditors ...RequestEditorFn
 
 // GetService Get a service by ID
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id} (the `GetService` operationId).
+// Corresponds with GET /v2/services/{service_id} (the `GetService` operationId).
 func (c *Client) GetService(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceRequest(c.Server, serviceId)
 	if err != nil {
@@ -1514,7 +1338,7 @@ func (c *Client) GetService(ctx context.Context, serviceId string, reqEditors ..
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 func (c *Client) RenameServiceWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRenameServiceRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1531,7 +1355,7 @@ func (c *Client) RenameServiceWithBody(ctx context.Context, serviceId string, co
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 func (c *Client) RenameService(ctx context.Context, serviceId string, body RenameServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRenameServiceRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1546,7 +1370,7 @@ func (c *Client) RenameService(ctx context.Context, serviceId string, body Renam
 
 // DeleteAutoDeployRule Remove an auto-deploy rule
 //
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+// Corresponds with DELETE /v2/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
 func (c *Client) DeleteAutoDeployRule(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteAutoDeployRuleRequest(c.Server, serviceId)
 	if err != nil {
@@ -1561,7 +1385,7 @@ func (c *Client) DeleteAutoDeployRule(ctx context.Context, serviceId string, req
 
 // ListAutoDeployRules Auto-deploy rules of a service
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
+// Corresponds with GET /v2/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
 func (c *Client) ListAutoDeployRules(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAutoDeployRulesRequest(c.Server, serviceId)
 	if err != nil {
@@ -1578,7 +1402,7 @@ func (c *Client) ListAutoDeployRules(ctx context.Context, serviceId string, reqE
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 func (c *Client) SetAutoDeployRuleWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetAutoDeployRuleRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1595,7 +1419,7 @@ func (c *Client) SetAutoDeployRuleWithBody(ctx context.Context, serviceId string
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 func (c *Client) SetAutoDeployRule(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetAutoDeployRuleRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1610,7 +1434,7 @@ func (c *Client) SetAutoDeployRule(ctx context.Context, serviceId string, body S
 
 // ListBuilds Builds of a service, newest first
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
+// Corresponds with GET /v2/services/{service_id}/builds (the `ListBuilds` operationId).
 func (c *Client) ListBuilds(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListBuildsRequest(c.Server, serviceId, params)
 	if err != nil {
@@ -1625,7 +1449,7 @@ func (c *Client) ListBuilds(ctx context.Context, serviceId string, params *ListB
 
 // GetServiceConfig Values for a service
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+// Corresponds with GET /v2/services/{service_id}/config (the `GetServiceConfig` operationId).
 func (c *Client) GetServiceConfig(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceConfigRequest(c.Server, serviceId)
 	if err != nil {
@@ -1642,7 +1466,7 @@ func (c *Client) GetServiceConfig(ctx context.Context, serviceId string, reqEdit
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 func (c *Client) SetServiceReplicasWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceReplicasRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1659,7 +1483,7 @@ func (c *Client) SetServiceReplicasWithBody(ctx context.Context, serviceId strin
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 func (c *Client) SetServiceReplicas(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceReplicasRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1674,7 +1498,7 @@ func (c *Client) SetServiceReplicas(ctx context.Context, serviceId string, body 
 
 // DeleteServiceSecret Remove a service secret value
 //
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+// Corresponds with DELETE /v2/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
 func (c *Client) DeleteServiceSecret(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteServiceSecretRequest(c.Server, serviceId, name)
 	if err != nil {
@@ -1691,7 +1515,7 @@ func (c *Client) DeleteServiceSecret(ctx context.Context, serviceId string, name
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 func (c *Client) PutServiceSecretWithBody(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutServiceSecretRequestWithBody(c.Server, serviceId, name, contentType, body)
 	if err != nil {
@@ -1708,7 +1532,7 @@ func (c *Client) PutServiceSecretWithBody(ctx context.Context, serviceId string,
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 func (c *Client) PutServiceSecret(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutServiceSecretRequest(c.Server, serviceId, name, body)
 	if err != nil {
@@ -1725,7 +1549,7 @@ func (c *Client) PutServiceSecret(ctx context.Context, serviceId string, name st
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 func (c *Client) SetServiceVariablesWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceVariablesRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1742,7 +1566,7 @@ func (c *Client) SetServiceVariablesWithBody(ctx context.Context, serviceId stri
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 func (c *Client) SetServiceVariables(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceVariablesRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1757,7 +1581,7 @@ func (c *Client) SetServiceVariables(ctx context.Context, serviceId string, body
 
 // ListServiceDatabases Databases of a service
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+// Corresponds with GET /v2/services/{service_id}/databases (the `ListServiceDatabases` operationId).
 func (c *Client) ListServiceDatabases(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListServiceDatabasesRequest(c.Server, serviceId)
 	if err != nil {
@@ -1774,7 +1598,7 @@ func (c *Client) ListServiceDatabases(ctx context.Context, serviceId string, req
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 func (c *Client) AdoptServiceRepositoryWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAdoptServiceRepositoryRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1791,7 +1615,7 @@ func (c *Client) AdoptServiceRepositoryWithBody(ctx context.Context, serviceId s
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 func (c *Client) AdoptServiceRepository(ctx context.Context, serviceId string, body AdoptServiceRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAdoptServiceRepositoryRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1806,7 +1630,7 @@ func (c *Client) AdoptServiceRepository(ctx context.Context, serviceId string, b
 
 // ListServiceRepositoryBranches Branches of the service repository
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
+// Corresponds with GET /v2/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
 func (c *Client) ListServiceRepositoryBranches(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListServiceRepositoryBranchesRequest(c.Server, serviceId)
 	if err != nil {
@@ -1821,7 +1645,7 @@ func (c *Client) ListServiceRepositoryBranches(ctx context.Context, serviceId st
 
 // DeleteServiceRoute Remove the service route
 //
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/route (the `DeleteServiceRoute` operationId).
+// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
 func (c *Client) DeleteServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteServiceRouteRequest(c.Server, serviceId)
 	if err != nil {
@@ -1836,7 +1660,7 @@ func (c *Client) DeleteServiceRoute(ctx context.Context, serviceId string, reqEd
 
 // GetServiceRoute Service addresses: the assigned route and routes declared by deployed versions
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/route (the `GetServiceRoute` operationId).
+// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
 func (c *Client) GetServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetServiceRouteRequest(c.Server, serviceId)
 	if err != nil {
@@ -1853,7 +1677,7 @@ func (c *Client) GetServiceRoute(ctx context.Context, serviceId string, reqEdito
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 func (c *Client) SetServiceRouteWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceRouteRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1870,7 +1694,7 @@ func (c *Client) SetServiceRouteWithBody(ctx context.Context, serviceId string, 
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 func (c *Client) SetServiceRoute(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServiceRouteRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1885,7 +1709,7 @@ func (c *Client) SetServiceRoute(ctx context.Context, serviceId string, body Set
 
 // ListVersions Versions of a service
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/versions (the `ListVersions` operationId).
+// Corresponds with GET /v2/services/{service_id}/versions (the `ListVersions` operationId).
 func (c *Client) ListVersions(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListVersionsRequest(c.Server, serviceId)
 	if err != nil {
@@ -1902,7 +1726,7 @@ func (c *Client) ListVersions(ctx context.Context, serviceId string, reqEditors 
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 func (c *Client) PublishVersionWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPublishVersionRequestWithBody(c.Server, serviceId, contentType, body)
 	if err != nil {
@@ -1919,7 +1743,7 @@ func (c *Client) PublishVersionWithBody(ctx context.Context, serviceId string, c
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 func (c *Client) PublishVersion(ctx context.Context, serviceId string, body PublishVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPublishVersionRequest(c.Server, serviceId, body)
 	if err != nil {
@@ -1934,7 +1758,7 @@ func (c *Client) PublishVersion(ctx context.Context, serviceId string, body Publ
 
 // ListVersionsPage Versions of a service, a page at a time
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
+// Corresponds with GET /v2/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
 func (c *Client) ListVersionsPage(ctx context.Context, serviceId string, params *ListVersionsPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListVersionsPageRequest(c.Server, serviceId, params)
 	if err != nil {
@@ -1947,140 +1771,6 @@ func (c *Client) ListVersionsPage(ctx context.Context, serviceId string, params 
 	return c.Client.Do(req)
 }
 
-// NewListOrganizationsRequest constructs an http.Request for the ListOrganizations method
-func NewListOrganizationsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateOrganizationRequest calls the generic CreateOrganization builder with application/json body
-func NewCreateOrganizationRequest(server string, body CreateOrganizationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateOrganizationRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateOrganizationRequestWithBody constructs an http.Request for the CreateOrganization method, with any body, and a specified content type
-func NewCreateOrganizationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetCurrentOrganizationRequest constructs an http.Request for the GetCurrentOrganization method
-func NewGetCurrentOrganizationRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRenameCurrentOrganizationRequest calls the generic RenameCurrentOrganization builder with application/json body
-func NewRenameCurrentOrganizationRequest(server string, body RenameCurrentOrganizationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRenameCurrentOrganizationRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewRenameCurrentOrganizationRequestWithBody constructs an http.Request for the RenameCurrentOrganization method, with any body, and a specified content type
-func NewRenameCurrentOrganizationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/organizations/current")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewListClustersRequest constructs an http.Request for the ListClusters method
 func NewListClustersRequest(server string) (*http.Request, error) {
 	var err error
@@ -2090,7 +1780,7 @@ func NewListClustersRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/clusters")
+	operationPath := fmt.Sprintf("/v2/clusters")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2117,7 +1807,7 @@ func NewListDatabaseServersRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/database-servers")
+	operationPath := fmt.Sprintf("/v2/database-servers")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2144,7 +1834,7 @@ func NewListDomainZonesRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones")
+	operationPath := fmt.Sprintf("/v2/domain-zones")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2182,7 +1872,7 @@ func NewCreateDomainZoneRequestWithBody(server string, contentType string, body 
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones")
+	operationPath := fmt.Sprintf("/v2/domain-zones")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2218,7 +1908,7 @@ func NewDeleteDomainZoneRequest(server string, slug string) (*http.Request, erro
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v2/domain-zones/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2252,7 +1942,7 @@ func NewDeleteDomainZoneHostRequest(server string, slug string) (*http.Request, 
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/host", pathParam0)
+	operationPath := fmt.Sprintf("/v2/domain-zones/%s/host", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2297,7 +1987,7 @@ func NewSetDomainZoneHostRequestWithBody(server string, slug string, contentType
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/domain-zones/%s/host", pathParam0)
+	operationPath := fmt.Sprintf("/v2/domain-zones/%s/host", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2326,7 +2016,7 @@ func NewListScmConnectionsRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/scm-connections")
+	operationPath := fmt.Sprintf("/v2/scm-connections")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2364,7 +2054,7 @@ func NewCreateScmConnectionRequestWithBody(server string, contentType string, bo
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/scm-connections")
+	operationPath := fmt.Sprintf("/v2/scm-connections")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2393,7 +2083,7 @@ func NewCreateScmInstallIntentRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/scm-connections/install-intent")
+	operationPath := fmt.Sprintf("/v2/scm-connections/install-intent")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2420,7 +2110,7 @@ func NewListScmRepositoriesRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/scm-repositories")
+	operationPath := fmt.Sprintf("/v2/scm-repositories")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2447,7 +2137,7 @@ func NewListServiceRoutesRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/service-routes")
+	operationPath := fmt.Sprintf("/v2/service-routes")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2474,7 +2164,7 @@ func NewListServicesRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services")
+	operationPath := fmt.Sprintf("/v2/services")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2508,7 +2198,7 @@ func NewGetServiceRequest(server string, serviceId string) (*http.Request, error
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2553,7 +2243,7 @@ func NewRenameServiceRequestWithBody(server string, serviceId string, contentTyp
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2589,7 +2279,7 @@ func NewDeleteAutoDeployRuleRequest(server string, serviceId string) (*http.Requ
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/auto-deploy-rules", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2623,7 +2313,7 @@ func NewListAutoDeployRulesRequest(server string, serviceId string) (*http.Reque
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/auto-deploy-rules", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2668,7 +2358,7 @@ func NewSetAutoDeployRuleRequestWithBody(server string, serviceId string, conten
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/auto-deploy-rules", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/auto-deploy-rules", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2704,7 +2394,7 @@ func NewListBuildsRequest(server string, serviceId string, params *ListBuildsPar
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/builds", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/builds", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2777,7 +2467,7 @@ func NewGetServiceConfigRequest(server string, serviceId string) (*http.Request,
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/config", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2822,7 +2512,7 @@ func NewSetServiceReplicasRequestWithBody(server string, serviceId string, conte
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/replicas", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/config/replicas", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2865,7 +2555,7 @@ func NewDeleteServiceSecretRequest(server string, serviceId string, name string)
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/secrets/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v2/services/%s/config/secrets/%s", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2917,7 +2607,7 @@ func NewPutServiceSecretRequestWithBody(server string, serviceId string, name st
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/secrets/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v2/services/%s/config/secrets/%s", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2964,7 +2654,7 @@ func NewSetServiceVariablesRequestWithBody(server string, serviceId string, cont
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/config/variables", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/config/variables", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3000,7 +2690,7 @@ func NewListServiceDatabasesRequest(server string, serviceId string) (*http.Requ
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/databases", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/databases", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3045,7 +2735,7 @@ func NewAdoptServiceRepositoryRequestWithBody(server string, serviceId string, c
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/repository", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/repository", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3081,7 +2771,7 @@ func NewListServiceRepositoryBranchesRequest(server string, serviceId string) (*
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/repository/branches", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/repository/branches", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3115,7 +2805,7 @@ func NewDeleteServiceRouteRequest(server string, serviceId string) (*http.Reques
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/route", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/route", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3149,7 +2839,7 @@ func NewGetServiceRouteRequest(server string, serviceId string) (*http.Request, 
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/route", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/route", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3194,7 +2884,7 @@ func NewSetServiceRouteRequestWithBody(server string, serviceId string, contentT
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/route", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/route", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3230,7 +2920,7 @@ func NewListVersionsRequest(server string, serviceId string) (*http.Request, err
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/versions", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/versions", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3275,7 +2965,7 @@ func NewPublishVersionRequestWithBody(server string, serviceId string, contentTy
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/versions", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/versions", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3311,7 +3001,7 @@ func NewListVersionsPageRequest(server string, serviceId string, params *ListVer
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/organizations/current/services/%s/versions/page", pathParam0)
+	operationPath := fmt.Sprintf("/v2/services/%s/versions/page", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3400,547 +3090,313 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// ListOrganizationsWithResponse Organizations the caller is a member of
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/organizations (the `ListOrganizations` operationId).
-	ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error)
-
-	// CreateOrganizationWithBodyWithResponse Create an organization; the caller becomes its member
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-	CreateOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error)
-
-	// CreateOrganizationWithResponse Create an organization; the caller becomes its member
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-	CreateOrganizationWithResponse(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error)
-
-	// GetCurrentOrganizationWithResponse The organization the call is made in
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/organizations/current (the `GetCurrentOrganization` operationId).
-	GetCurrentOrganizationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCurrentOrganizationResponse, error)
-
-	// RenameCurrentOrganizationWithBodyWithResponse Rename the organization of the call
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error)
-
-	// RenameCurrentOrganizationWithResponse Rename the organization of the call
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganizationWithResponse(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error)
-
 	// ListClustersWithResponse Platform clusters
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/clusters (the `ListClusters` operationId).
+	// Corresponds with GET /v2/clusters (the `ListClusters` operationId).
 	ListClustersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListClustersResponse, error)
 
 	// ListDatabaseServersWithResponse Organization database servers
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
+	// Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 	ListDatabaseServersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDatabaseServersResponse, error)
 
 	// ListDomainZonesWithResponse Organization domain zones
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+	// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
 	ListDomainZonesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainZonesResponse, error)
 
 	// CreateDomainZoneWithBodyWithResponse Create an organization domain zone
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 	CreateDomainZoneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error)
 
 	// CreateDomainZoneWithResponse Create an organization domain zone
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 	CreateDomainZoneWithResponse(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error)
 
 	// DeleteDomainZoneWithResponse Delete an unused domain zone
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+	// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
 	DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error)
 
 	// DeleteDomainZoneHostWithResponse Remove the base host of a zone
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+	// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
 	DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error)
 
 	// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 	SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
 
 	// SetDomainZoneHostWithResponse Set the base host of a zone
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 	SetDomainZoneHostWithResponse(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
 
 	// ListScmConnectionsWithResponse Organization connections to code hostings
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/scm-connections (the `ListScmConnections` operationId).
+	// Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 	ListScmConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmConnectionsResponse, error)
 
 	// CreateScmConnectionWithBodyWithResponse Complete connecting the organization to a code hosting
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnectionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScmConnectionResponse, error)
 
 	// CreateScmConnectionWithResponse Complete connecting the organization to a code hosting
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnectionWithResponse(ctx context.Context, body CreateScmConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScmConnectionResponse, error)
 
 	// CreateScmInstallIntentWithResponse Start connecting the organization to a code hosting
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
+	// Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 	CreateScmInstallIntentWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*CreateScmInstallIntentResponse, error)
 
 	// ListScmRepositoriesWithResponse Repositories available to the organization connections
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+	// Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 	ListScmRepositoriesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmRepositoriesResponse, error)
 
 	// ListServiceRoutesWithResponse Organization service routes from both sources
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/service-routes (the `ListServiceRoutes` operationId).
+	// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
 	ListServiceRoutesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListServiceRoutesResponse, error)
 
 	// ListServicesWithResponse Organization services
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services (the `ListServices` operationId).
+	// Corresponds with GET /v2/services (the `ListServices` operationId).
 	ListServicesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListServicesResponse, error)
 
 	// GetServiceWithResponse Get a service by ID
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id} (the `GetService` operationId).
+	// Corresponds with GET /v2/services/{service_id} (the `GetService` operationId).
 	GetServiceWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceResponse, error)
 
 	// RenameServiceWithBodyWithResponse Rename a service
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+	// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 	RenameServiceWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenameServiceResponse, error)
 
 	// RenameServiceWithResponse Rename a service
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+	// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 	RenameServiceWithResponse(ctx context.Context, serviceId string, body RenameServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameServiceResponse, error)
 
 	// DeleteAutoDeployRuleWithResponse Remove an auto-deploy rule
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+	// Corresponds with DELETE /v2/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
 	DeleteAutoDeployRuleWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteAutoDeployRuleResponse, error)
 
 	// ListAutoDeployRulesWithResponse Auto-deploy rules of a service
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
+	// Corresponds with GET /v2/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
 	ListAutoDeployRulesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListAutoDeployRulesResponse, error)
 
 	// SetAutoDeployRuleWithBodyWithResponse Deploy builds of a branch automatically
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 	SetAutoDeployRuleWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error)
 
 	// SetAutoDeployRuleWithResponse Deploy builds of a branch automatically
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 	SetAutoDeployRuleWithResponse(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error)
 
 	// ListBuildsWithResponse Builds of a service, newest first
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
+	// Corresponds with GET /v2/services/{service_id}/builds (the `ListBuilds` operationId).
 	ListBuildsWithResponse(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*ListBuildsResponse, error)
 
 	// GetServiceConfigWithResponse Values for a service
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+	// Corresponds with GET /v2/services/{service_id}/config (the `GetServiceConfig` operationId).
 	GetServiceConfigWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceConfigResponse, error)
 
 	// SetServiceReplicasWithBodyWithResponse Set the number of service replicas
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 	SetServiceReplicasWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error)
 
 	// SetServiceReplicasWithResponse Set the number of service replicas
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 	SetServiceReplicasWithResponse(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error)
 
 	// DeleteServiceSecretWithResponse Remove a service secret value
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+	// Corresponds with DELETE /v2/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
 	DeleteServiceSecretWithResponse(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*DeleteServiceSecretResponse, error)
 
 	// PutServiceSecretWithBodyWithResponse Save a service secret value; it is never returned
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 	PutServiceSecretWithBodyWithResponse(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error)
 
 	// PutServiceSecretWithResponse Save a service secret value; it is never returned
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 	PutServiceSecretWithResponse(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error)
 
 	// SetServiceVariablesWithBodyWithResponse Replace the whole set of service variables
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 	SetServiceVariablesWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error)
 
 	// SetServiceVariablesWithResponse Replace the whole set of service variables
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 	SetServiceVariablesWithResponse(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error)
 
 	// ListServiceDatabasesWithResponse Databases of a service
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+	// Corresponds with GET /v2/services/{service_id}/databases (the `ListServiceDatabases` operationId).
 	ListServiceDatabasesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceDatabasesResponse, error)
 
 	// AdoptServiceRepositoryWithBodyWithResponse Link an existing repository of the connection to a service without one
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+	// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 	AdoptServiceRepositoryWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdoptServiceRepositoryResponse, error)
 
 	// AdoptServiceRepositoryWithResponse Link an existing repository of the connection to a service without one
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+	// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 	AdoptServiceRepositoryWithResponse(ctx context.Context, serviceId string, body AdoptServiceRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AdoptServiceRepositoryResponse, error)
 
 	// ListServiceRepositoryBranchesWithResponse Branches of the service repository
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
+	// Corresponds with GET /v2/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
 	ListServiceRepositoryBranchesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceRepositoryBranchesResponse, error)
 
 	// DeleteServiceRouteWithResponse Remove the service route
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/organizations/current/services/{service_id}/route (the `DeleteServiceRoute` operationId).
+	// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
 	DeleteServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteServiceRouteResponse, error)
 
 	// GetServiceRouteWithResponse Service addresses: the assigned route and routes declared by deployed versions
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/route (the `GetServiceRoute` operationId).
+	// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
 	GetServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceRouteResponse, error)
 
 	// SetServiceRouteWithBodyWithResponse Assign the service a prefix in a domain zone
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 	SetServiceRouteWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error)
 
 	// SetServiceRouteWithResponse Assign the service a prefix in a domain zone
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 	SetServiceRouteWithResponse(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error)
 
 	// ListVersionsWithResponse Versions of a service
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/versions (the `ListVersions` operationId).
+	// Corresponds with GET /v2/services/{service_id}/versions (the `ListVersions` operationId).
 	ListVersionsWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListVersionsResponse, error)
 
 	// PublishVersionWithBodyWithResponse Record a version of a service for a commit; a repeat returns the existing one
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+	// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 	PublishVersionWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublishVersionResponse, error)
 
 	// PublishVersionWithResponse Record a version of a service for a commit; a repeat returns the existing one
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+	// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 	PublishVersionWithResponse(ctx context.Context, serviceId string, body PublishVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*PublishVersionResponse, error)
 
 	// ListVersionsPageWithResponse Versions of a service, a page at a time
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/organizations/current/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
+	// Corresponds with GET /v2/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
 	ListVersionsPageWithResponse(ctx context.Context, serviceId string, params *ListVersionsPageParams, reqEditors ...RequestEditorFn) (*ListVersionsPageResponse, error)
-}
-
-type ListOrganizationsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasServicesV1ListOrganizationsResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOrganizationsResponse) GetJSON200() *TraumtechPaasServicesV1ListOrganizationsResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListOrganizationsResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOrganizationsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOrganizationsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOrganizationsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOrganizationsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOrganizationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *TraumtechPaasServicesV1CreateOrganizationResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOrganizationResponse) GetJSON201() *TraumtechPaasServicesV1CreateOrganizationResponse {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateOrganizationResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOrganizationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOrganizationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOrganizationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOrganizationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetCurrentOrganizationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasServicesV1ResolveMemberOrganizationResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetCurrentOrganizationResponse) GetJSON200() *TraumtechPaasServicesV1ResolveMemberOrganizationResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetCurrentOrganizationResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetCurrentOrganizationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetCurrentOrganizationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetCurrentOrganizationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetCurrentOrganizationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RenameCurrentOrganizationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasServicesV1RenameOrganizationResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RenameCurrentOrganizationResponse) GetJSON200() *TraumtechPaasServicesV1RenameOrganizationResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r RenameCurrentOrganizationResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r RenameCurrentOrganizationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RenameCurrentOrganizationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RenameCurrentOrganizationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RenameCurrentOrganizationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
 }
 
 type ListClustersResponse struct {
@@ -5492,89 +4948,11 @@ func (r ListVersionsPageResponse) ContentType() string {
 	return ""
 }
 
-// ListOrganizationsWithResponse Organizations the caller is a member of
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/organizations (the `ListOrganizations` operationId).
-func (c *ClientWithResponses) ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error) {
-	rsp, err := c.ListOrganizations(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOrganizationsResponse(rsp)
-}
-
-// CreateOrganizationWithBodyWithResponse Create an organization; the caller becomes its member
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-func (c *ClientWithResponses) CreateOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error) {
-	rsp, err := c.CreateOrganizationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrganizationResponse(rsp)
-}
-
-// CreateOrganizationWithResponse Create an organization; the caller becomes its member
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/organizations (the `CreateOrganization` operationId).
-func (c *ClientWithResponses) CreateOrganizationWithResponse(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error) {
-	rsp, err := c.CreateOrganization(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrganizationResponse(rsp)
-}
-
-// GetCurrentOrganizationWithResponse The organization the call is made in
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/organizations/current (the `GetCurrentOrganization` operationId).
-func (c *ClientWithResponses) GetCurrentOrganizationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCurrentOrganizationResponse, error) {
-	rsp, err := c.GetCurrentOrganization(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetCurrentOrganizationResponse(rsp)
-}
-
-// RenameCurrentOrganizationWithBodyWithResponse Rename the organization of the call
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *ClientWithResponses) RenameCurrentOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error) {
-	rsp, err := c.RenameCurrentOrganizationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRenameCurrentOrganizationResponse(rsp)
-}
-
-// RenameCurrentOrganizationWithResponse Rename the organization of the call
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *ClientWithResponses) RenameCurrentOrganizationWithResponse(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error) {
-	rsp, err := c.RenameCurrentOrganization(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRenameCurrentOrganizationResponse(rsp)
-}
-
 // ListClustersWithResponse Platform clusters
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/clusters (the `ListClusters` operationId).
+// Corresponds with GET /v2/clusters (the `ListClusters` operationId).
 func (c *ClientWithResponses) ListClustersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListClustersResponse, error) {
 	rsp, err := c.ListClusters(ctx, reqEditors...)
 	if err != nil {
@@ -5587,7 +4965,7 @@ func (c *ClientWithResponses) ListClustersWithResponse(ctx context.Context, reqE
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/database-servers (the `ListDatabaseServers` operationId).
+// Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 func (c *ClientWithResponses) ListDatabaseServersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDatabaseServersResponse, error) {
 	rsp, err := c.ListDatabaseServers(ctx, reqEditors...)
 	if err != nil {
@@ -5600,7 +4978,7 @@ func (c *ClientWithResponses) ListDatabaseServersWithResponse(ctx context.Contex
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/domain-zones (the `ListDomainZones` operationId).
+// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
 func (c *ClientWithResponses) ListDomainZonesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainZonesResponse, error) {
 	rsp, err := c.ListDomainZones(ctx, reqEditors...)
 	if err != nil {
@@ -5613,7 +4991,7 @@ func (c *ClientWithResponses) ListDomainZonesWithResponse(ctx context.Context, r
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 func (c *ClientWithResponses) CreateDomainZoneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error) {
 	rsp, err := c.CreateDomainZoneWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -5626,7 +5004,7 @@ func (c *ClientWithResponses) CreateDomainZoneWithBodyWithResponse(ctx context.C
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/domain-zones (the `CreateDomainZone` operationId).
+// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
 func (c *ClientWithResponses) CreateDomainZoneWithResponse(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error) {
 	rsp, err := c.CreateDomainZone(ctx, body, reqEditors...)
 	if err != nil {
@@ -5639,7 +5017,7 @@ func (c *ClientWithResponses) CreateDomainZoneWithResponse(ctx context.Context, 
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug} (the `DeleteDomainZone` operationId).
+// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
 func (c *ClientWithResponses) DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error) {
 	rsp, err := c.DeleteDomainZone(ctx, slug, reqEditors...)
 	if err != nil {
@@ -5652,7 +5030,7 @@ func (c *ClientWithResponses) DeleteDomainZoneWithResponse(ctx context.Context, 
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/organizations/current/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
+// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
 func (c *ClientWithResponses) DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error) {
 	rsp, err := c.DeleteDomainZoneHost(ctx, slug, reqEditors...)
 	if err != nil {
@@ -5665,7 +5043,7 @@ func (c *ClientWithResponses) DeleteDomainZoneHostWithResponse(ctx context.Conte
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 func (c *ClientWithResponses) SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
 	rsp, err := c.SetDomainZoneHostWithBody(ctx, slug, contentType, body, reqEditors...)
 	if err != nil {
@@ -5678,7 +5056,7 @@ func (c *ClientWithResponses) SetDomainZoneHostWithBodyWithResponse(ctx context.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
+// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
 func (c *ClientWithResponses) SetDomainZoneHostWithResponse(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
 	rsp, err := c.SetDomainZoneHost(ctx, slug, body, reqEditors...)
 	if err != nil {
@@ -5691,7 +5069,7 @@ func (c *ClientWithResponses) SetDomainZoneHostWithResponse(ctx context.Context,
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/scm-connections (the `ListScmConnections` operationId).
+// Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 func (c *ClientWithResponses) ListScmConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmConnectionsResponse, error) {
 	rsp, err := c.ListScmConnections(ctx, reqEditors...)
 	if err != nil {
@@ -5704,7 +5082,7 @@ func (c *ClientWithResponses) ListScmConnectionsWithResponse(ctx context.Context
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 func (c *ClientWithResponses) CreateScmConnectionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScmConnectionResponse, error) {
 	rsp, err := c.CreateScmConnectionWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -5717,7 +5095,7 @@ func (c *ClientWithResponses) CreateScmConnectionWithBodyWithResponse(ctx contex
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/scm-connections (the `CreateScmConnection` operationId).
+// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 func (c *ClientWithResponses) CreateScmConnectionWithResponse(ctx context.Context, body CreateScmConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScmConnectionResponse, error) {
 	rsp, err := c.CreateScmConnection(ctx, body, reqEditors...)
 	if err != nil {
@@ -5730,7 +5108,7 @@ func (c *ClientWithResponses) CreateScmConnectionWithResponse(ctx context.Contex
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
+// Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 func (c *ClientWithResponses) CreateScmInstallIntentWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*CreateScmInstallIntentResponse, error) {
 	rsp, err := c.CreateScmInstallIntent(ctx, reqEditors...)
 	if err != nil {
@@ -5743,7 +5121,7 @@ func (c *ClientWithResponses) CreateScmInstallIntentWithResponse(ctx context.Con
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/scm-repositories (the `ListScmRepositories` operationId).
+// Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 func (c *ClientWithResponses) ListScmRepositoriesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmRepositoriesResponse, error) {
 	rsp, err := c.ListScmRepositories(ctx, reqEditors...)
 	if err != nil {
@@ -5756,7 +5134,7 @@ func (c *ClientWithResponses) ListScmRepositoriesWithResponse(ctx context.Contex
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/service-routes (the `ListServiceRoutes` operationId).
+// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
 func (c *ClientWithResponses) ListServiceRoutesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListServiceRoutesResponse, error) {
 	rsp, err := c.ListServiceRoutes(ctx, reqEditors...)
 	if err != nil {
@@ -5769,7 +5147,7 @@ func (c *ClientWithResponses) ListServiceRoutesWithResponse(ctx context.Context,
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services (the `ListServices` operationId).
+// Corresponds with GET /v2/services (the `ListServices` operationId).
 func (c *ClientWithResponses) ListServicesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListServicesResponse, error) {
 	rsp, err := c.ListServices(ctx, reqEditors...)
 	if err != nil {
@@ -5782,7 +5160,7 @@ func (c *ClientWithResponses) ListServicesWithResponse(ctx context.Context, reqE
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id} (the `GetService` operationId).
+// Corresponds with GET /v2/services/{service_id} (the `GetService` operationId).
 func (c *ClientWithResponses) GetServiceWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceResponse, error) {
 	rsp, err := c.GetService(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -5795,7 +5173,7 @@ func (c *ClientWithResponses) GetServiceWithResponse(ctx context.Context, servic
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 func (c *ClientWithResponses) RenameServiceWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenameServiceResponse, error) {
 	rsp, err := c.RenameServiceWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -5808,7 +5186,7 @@ func (c *ClientWithResponses) RenameServiceWithBodyWithResponse(ctx context.Cont
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PATCH /v2/organizations/current/services/{service_id} (the `RenameService` operationId).
+// Corresponds with PATCH /v2/services/{service_id} (the `RenameService` operationId).
 func (c *ClientWithResponses) RenameServiceWithResponse(ctx context.Context, serviceId string, body RenameServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameServiceResponse, error) {
 	rsp, err := c.RenameService(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -5821,7 +5199,7 @@ func (c *ClientWithResponses) RenameServiceWithResponse(ctx context.Context, ser
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
+// Corresponds with DELETE /v2/services/{service_id}/auto-deploy-rules (the `DeleteAutoDeployRule` operationId).
 func (c *ClientWithResponses) DeleteAutoDeployRuleWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteAutoDeployRuleResponse, error) {
 	rsp, err := c.DeleteAutoDeployRule(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -5834,7 +5212,7 @@ func (c *ClientWithResponses) DeleteAutoDeployRuleWithResponse(ctx context.Conte
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
+// Corresponds with GET /v2/services/{service_id}/auto-deploy-rules (the `ListAutoDeployRules` operationId).
 func (c *ClientWithResponses) ListAutoDeployRulesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListAutoDeployRulesResponse, error) {
 	rsp, err := c.ListAutoDeployRules(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -5847,7 +5225,7 @@ func (c *ClientWithResponses) ListAutoDeployRulesWithResponse(ctx context.Contex
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 func (c *ClientWithResponses) SetAutoDeployRuleWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error) {
 	rsp, err := c.SetAutoDeployRuleWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -5860,7 +5238,7 @@ func (c *ClientWithResponses) SetAutoDeployRuleWithBodyWithResponse(ctx context.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
+// Corresponds with PUT /v2/services/{service_id}/auto-deploy-rules (the `SetAutoDeployRule` operationId).
 func (c *ClientWithResponses) SetAutoDeployRuleWithResponse(ctx context.Context, serviceId string, body SetAutoDeployRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoDeployRuleResponse, error) {
 	rsp, err := c.SetAutoDeployRule(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -5873,7 +5251,7 @@ func (c *ClientWithResponses) SetAutoDeployRuleWithResponse(ctx context.Context,
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/builds (the `ListBuilds` operationId).
+// Corresponds with GET /v2/services/{service_id}/builds (the `ListBuilds` operationId).
 func (c *ClientWithResponses) ListBuildsWithResponse(ctx context.Context, serviceId string, params *ListBuildsParams, reqEditors ...RequestEditorFn) (*ListBuildsResponse, error) {
 	rsp, err := c.ListBuilds(ctx, serviceId, params, reqEditors...)
 	if err != nil {
@@ -5886,7 +5264,7 @@ func (c *ClientWithResponses) ListBuildsWithResponse(ctx context.Context, servic
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/config (the `GetServiceConfig` operationId).
+// Corresponds with GET /v2/services/{service_id}/config (the `GetServiceConfig` operationId).
 func (c *ClientWithResponses) GetServiceConfigWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceConfigResponse, error) {
 	rsp, err := c.GetServiceConfig(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -5899,7 +5277,7 @@ func (c *ClientWithResponses) GetServiceConfigWithResponse(ctx context.Context, 
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 func (c *ClientWithResponses) SetServiceReplicasWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error) {
 	rsp, err := c.SetServiceReplicasWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -5912,7 +5290,7 @@ func (c *ClientWithResponses) SetServiceReplicasWithBodyWithResponse(ctx context
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/replicas (the `SetServiceReplicas` operationId).
 func (c *ClientWithResponses) SetServiceReplicasWithResponse(ctx context.Context, serviceId string, body SetServiceReplicasJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceReplicasResponse, error) {
 	rsp, err := c.SetServiceReplicas(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -5925,7 +5303,7 @@ func (c *ClientWithResponses) SetServiceReplicasWithResponse(ctx context.Context
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
+// Corresponds with DELETE /v2/services/{service_id}/config/secrets/{name} (the `DeleteServiceSecret` operationId).
 func (c *ClientWithResponses) DeleteServiceSecretWithResponse(ctx context.Context, serviceId string, name string, reqEditors ...RequestEditorFn) (*DeleteServiceSecretResponse, error) {
 	rsp, err := c.DeleteServiceSecret(ctx, serviceId, name, reqEditors...)
 	if err != nil {
@@ -5938,7 +5316,7 @@ func (c *ClientWithResponses) DeleteServiceSecretWithResponse(ctx context.Contex
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 func (c *ClientWithResponses) PutServiceSecretWithBodyWithResponse(ctx context.Context, serviceId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error) {
 	rsp, err := c.PutServiceSecretWithBody(ctx, serviceId, name, contentType, body, reqEditors...)
 	if err != nil {
@@ -5951,7 +5329,7 @@ func (c *ClientWithResponses) PutServiceSecretWithBodyWithResponse(ctx context.C
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/secrets/{name} (the `PutServiceSecret` operationId).
 func (c *ClientWithResponses) PutServiceSecretWithResponse(ctx context.Context, serviceId string, name string, body PutServiceSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PutServiceSecretResponse, error) {
 	rsp, err := c.PutServiceSecret(ctx, serviceId, name, body, reqEditors...)
 	if err != nil {
@@ -5964,7 +5342,7 @@ func (c *ClientWithResponses) PutServiceSecretWithResponse(ctx context.Context, 
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 func (c *ClientWithResponses) SetServiceVariablesWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error) {
 	rsp, err := c.SetServiceVariablesWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -5977,7 +5355,7 @@ func (c *ClientWithResponses) SetServiceVariablesWithBodyWithResponse(ctx contex
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
+// Corresponds with PUT /v2/services/{service_id}/config/variables (the `SetServiceVariables` operationId).
 func (c *ClientWithResponses) SetServiceVariablesWithResponse(ctx context.Context, serviceId string, body SetServiceVariablesJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceVariablesResponse, error) {
 	rsp, err := c.SetServiceVariables(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -5990,7 +5368,7 @@ func (c *ClientWithResponses) SetServiceVariablesWithResponse(ctx context.Contex
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/databases (the `ListServiceDatabases` operationId).
+// Corresponds with GET /v2/services/{service_id}/databases (the `ListServiceDatabases` operationId).
 func (c *ClientWithResponses) ListServiceDatabasesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceDatabasesResponse, error) {
 	rsp, err := c.ListServiceDatabases(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -6003,7 +5381,7 @@ func (c *ClientWithResponses) ListServiceDatabasesWithResponse(ctx context.Conte
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 func (c *ClientWithResponses) AdoptServiceRepositoryWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdoptServiceRepositoryResponse, error) {
 	rsp, err := c.AdoptServiceRepositoryWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -6016,7 +5394,7 @@ func (c *ClientWithResponses) AdoptServiceRepositoryWithBodyWithResponse(ctx con
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
+// Corresponds with POST /v2/services/{service_id}/repository (the `AdoptServiceRepository` operationId).
 func (c *ClientWithResponses) AdoptServiceRepositoryWithResponse(ctx context.Context, serviceId string, body AdoptServiceRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AdoptServiceRepositoryResponse, error) {
 	rsp, err := c.AdoptServiceRepository(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -6029,7 +5407,7 @@ func (c *ClientWithResponses) AdoptServiceRepositoryWithResponse(ctx context.Con
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
+// Corresponds with GET /v2/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
 func (c *ClientWithResponses) ListServiceRepositoryBranchesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceRepositoryBranchesResponse, error) {
 	rsp, err := c.ListServiceRepositoryBranches(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -6042,7 +5420,7 @@ func (c *ClientWithResponses) ListServiceRepositoryBranchesWithResponse(ctx cont
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/organizations/current/services/{service_id}/route (the `DeleteServiceRoute` operationId).
+// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
 func (c *ClientWithResponses) DeleteServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteServiceRouteResponse, error) {
 	rsp, err := c.DeleteServiceRoute(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -6055,7 +5433,7 @@ func (c *ClientWithResponses) DeleteServiceRouteWithResponse(ctx context.Context
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/route (the `GetServiceRoute` operationId).
+// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
 func (c *ClientWithResponses) GetServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceRouteResponse, error) {
 	rsp, err := c.GetServiceRoute(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -6068,7 +5446,7 @@ func (c *ClientWithResponses) GetServiceRouteWithResponse(ctx context.Context, s
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 func (c *ClientWithResponses) SetServiceRouteWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error) {
 	rsp, err := c.SetServiceRouteWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -6081,7 +5459,7 @@ func (c *ClientWithResponses) SetServiceRouteWithBodyWithResponse(ctx context.Co
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/organizations/current/services/{service_id}/route (the `SetServiceRoute` operationId).
+// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
 func (c *ClientWithResponses) SetServiceRouteWithResponse(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error) {
 	rsp, err := c.SetServiceRoute(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -6094,7 +5472,7 @@ func (c *ClientWithResponses) SetServiceRouteWithResponse(ctx context.Context, s
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/versions (the `ListVersions` operationId).
+// Corresponds with GET /v2/services/{service_id}/versions (the `ListVersions` operationId).
 func (c *ClientWithResponses) ListVersionsWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListVersionsResponse, error) {
 	rsp, err := c.ListVersions(ctx, serviceId, reqEditors...)
 	if err != nil {
@@ -6107,7 +5485,7 @@ func (c *ClientWithResponses) ListVersionsWithResponse(ctx context.Context, serv
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 func (c *ClientWithResponses) PublishVersionWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublishVersionResponse, error) {
 	rsp, err := c.PublishVersionWithBody(ctx, serviceId, contentType, body, reqEditors...)
 	if err != nil {
@@ -6120,7 +5498,7 @@ func (c *ClientWithResponses) PublishVersionWithBodyWithResponse(ctx context.Con
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /v2/organizations/current/services/{service_id}/versions (the `PublishVersion` operationId).
+// Corresponds with POST /v2/services/{service_id}/versions (the `PublishVersion` operationId).
 func (c *ClientWithResponses) PublishVersionWithResponse(ctx context.Context, serviceId string, body PublishVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*PublishVersionResponse, error) {
 	rsp, err := c.PublishVersion(ctx, serviceId, body, reqEditors...)
 	if err != nil {
@@ -6133,145 +5511,13 @@ func (c *ClientWithResponses) PublishVersionWithResponse(ctx context.Context, se
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/organizations/current/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
+// Corresponds with GET /v2/services/{service_id}/versions/page (the `ListVersionsPage` operationId).
 func (c *ClientWithResponses) ListVersionsPageWithResponse(ctx context.Context, serviceId string, params *ListVersionsPageParams, reqEditors ...RequestEditorFn) (*ListVersionsPageResponse, error) {
 	rsp, err := c.ListVersionsPage(ctx, serviceId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseListVersionsPageResponse(rsp)
-}
-
-// ParseListOrganizationsResponse parses an HTTP response from a ListOrganizationsWithResponse call
-func ParseListOrganizationsResponse(rsp *http.Response) (*ListOrganizationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOrganizationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasServicesV1ListOrganizationsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateOrganizationResponse parses an HTTP response from a CreateOrganizationWithResponse call
-func ParseCreateOrganizationResponse(rsp *http.Response) (*CreateOrganizationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateOrganizationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest TraumtechPaasServicesV1CreateOrganizationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetCurrentOrganizationResponse parses an HTTP response from a GetCurrentOrganizationWithResponse call
-func ParseGetCurrentOrganizationResponse(rsp *http.Response) (*GetCurrentOrganizationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetCurrentOrganizationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasServicesV1ResolveMemberOrganizationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRenameCurrentOrganizationResponse parses an HTTP response from a RenameCurrentOrganizationWithResponse call
-func ParseRenameCurrentOrganizationResponse(rsp *http.Response) (*RenameCurrentOrganizationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RenameCurrentOrganizationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasServicesV1RenameOrganizationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
 }
 
 // ParseListClustersResponse parses an HTTP response from a ListClustersWithResponse call

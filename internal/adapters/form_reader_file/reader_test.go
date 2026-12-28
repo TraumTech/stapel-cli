@@ -306,7 +306,7 @@ mcp = 8081
 
 [processes.cors]
 origins = ["https://app.example.com"]
-headers = ["traceparent", "X-Organization-Id"]
+headers = ["traceparent", "X-Request-Id"]
 
 [[processes.routes]]
 port = "mcp"
@@ -321,7 +321,7 @@ origins = ["https://agent.example.com"]
 
 	require.NoError(t, err)
 	require.Len(t, form.Processes, 1)
-	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent", "X-Organization-Id"}}, form.Processes[0].CORS)
+	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent", "X-Request-Id"}}, form.Processes[0].CORS)
 	require.Len(t, form.Processes[0].Routes, 1)
 	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://agent.example.com"}}, form.Processes[0].Routes[0].CORS)
 }

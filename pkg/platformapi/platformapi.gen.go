@@ -859,17 +859,6 @@ type ConsumerCompatibilityResponse struct {
 	ConsumerVersionNumber int64                         `json:"consumer_version_number"`
 }
 
-// CreateOrganizationInputBody defines model for CreateOrganizationInputBody.
-type CreateOrganizationInputBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Examples: https://api.stapel.sh/schemas/CreateOrganizationInputBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// Name Organization name, up to 100 characters
-	Name string `json:"name"`
-}
-
 // CreateServiceInputBody defines model for CreateServiceInputBody.
 type CreateServiceInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -1162,36 +1151,6 @@ type ObservabilityResponse struct {
 
 	// DashboardUrl Address of the service dashboard in Grafana, in the space of its organization
 	DashboardUrl string `json:"dashboard_url"`
-}
-
-// OrganizationListItem defines model for OrganizationListItem.
-type OrganizationListItem struct {
-	// Current This request runs in it
-	Current bool               `json:"current"`
-	Id      openapi_types.UUID `json:"id"`
-	Name    string             `json:"name"`
-
-	// Personal The user's personal organization, created by the platform itself
-	Personal bool `json:"personal"`
-}
-
-// OrganizationListOutputBody defines model for OrganizationListOutputBody.
-type OrganizationListOutputBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Examples: https://api.stapel.sh/schemas/OrganizationListOutputBody.json
-	Schema        *string                `json:"$schema,omitempty"`
-	Organizations []OrganizationListItem `json:"organizations"`
-}
-
-// OrganizationResponse defines model for OrganizationResponse.
-type OrganizationResponse struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Examples: https://api.stapel.sh/schemas/OrganizationResponse.json
-	Schema *string            `json:"$schema,omitempty"`
-	Id     openapi_types.UUID `json:"id"`
-	Name   string             `json:"name"`
 }
 
 // OutputBody defines model for OutputBody.
@@ -1632,17 +1591,6 @@ type RegisterProtocolDependencyInputBody struct {
 // RegisterProtocolDependencyInputBodyFormat Snapshot format (empty — openapi)
 type RegisterProtocolDependencyInputBodyFormat string
 
-// RenameOrganizationInputBody defines model for RenameOrganizationInputBody.
-type RenameOrganizationInputBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Examples: https://api.stapel.sh/schemas/RenameOrganizationInputBody.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// Name New organization name
-	Name string `json:"name"`
-}
-
 // RenameServiceInputBody defines model for RenameServiceInputBody.
 type RenameServiceInputBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -2016,12 +1964,6 @@ type ListVersionsPageParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
-// CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
-type CreateOrganizationJSONRequestBody = CreateOrganizationInputBody
-
-// RenameCurrentOrganizationJSONRequestBody defines body for RenameCurrentOrganization for application/json ContentType.
-type RenameCurrentOrganizationJSONRequestBody = RenameOrganizationInputBody
-
 // CreateServiceJSONRequestBody defines body for CreateService for application/json ContentType.
 type CreateServiceJSONRequestBody = CreateServiceInputBody
 
@@ -2132,69 +2074,19 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// ListOrganizations The user's organizations
-	//
-	// Organizations the user is a member of, oldest first; the personal one is marked `personal`, `current` is the one this request runs in. The client chooses the organization with the `X-Organization-Id` header in each request; without the header — the personal one.
-	//
-	// Corresponds with GET /organizations (the `ListOrganizations` operationId).
-	ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOrganizationWithBody Create an organization
-	//
-	// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-	CreateOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOrganization Create an organization
-	//
-	// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-	CreateOrganization(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RenameCurrentOrganizationWithBody Rename the organization
-	//
-	// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RenameCurrentOrganization Rename the organization
-	//
-	// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganization(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetDatabaseServerBackups Database server backup status
 	//
 	// Backup status of a database server created by the platform in a cluster (TRA-616): whether backups are configured, when the last successful full copy was taken and whether the log is archived. Refused for an external database server and object storage: the platform does not run their backups.
 	//
-	// Corresponds with GET /organizations/current/database-backups/{id} (the `GetDatabaseServerBackups` operationId).
+	// Corresponds with GET /database-backups/{id} (the `GetDatabaseServerBackups` operationId).
 	GetDatabaseServerBackups(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnableDatabaseServerBackups Enable database server backups
 	//
 	// Enables backups of a database server created before they existed (TRA-616): without recreation and without data loss. The platform stores the copies. Idempotent.
 	//
-	// Corresponds with POST /organizations/current/database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
+	// Corresponds with POST /database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
 	EnableDatabaseServerBackups(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetServiceObservability Where to look at service metrics, logs and traces
-	//
-	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
-	//
-	// Corresponds with GET /organizations/current/services/{serviceID}/observability (the `GetServiceObservability` operationId).
-	GetServiceObservability(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// IssueRegistryLogin Issue the service CI a login to the platform image registry
 	//
@@ -2525,6 +2417,13 @@ type ClientInterface interface {
 	// Corresponds with GET /services/{id}/versions:paged (the `ListVersionsPage` operationId).
 	ListVersionsPage(ctx context.Context, id openapi_types.UUID, params *ListVersionsPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetServiceObservability Where to look at service metrics, logs and traces
+	//
+	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+	//
+	// Corresponds with GET /services/{serviceID}/observability (the `GetServiceObservability` operationId).
+	GetServiceObservability(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListPersonalTokens My personal access tokens
 	//
 	// Corresponds with GET /tokens (the `ListPersonalTokens` operationId).
@@ -2550,104 +2449,11 @@ type ClientInterface interface {
 	RevokePersonalToken(ctx context.Context, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
-// ListOrganizations The user's organizations
-//
-// Organizations the user is a member of, oldest first; the personal one is marked `personal`, `current` is the one this request runs in. The client chooses the organization with the `X-Organization-Id` header in each request; without the header — the personal one.
-//
-// Corresponds with GET /organizations (the `ListOrganizations` operationId).
-func (c *Client) ListOrganizations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOrganizationsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrganizationWithBody Create an organization
-//
-// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-func (c *Client) CreateOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrganization Create an organization
-//
-// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-func (c *Client) CreateOrganization(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RenameCurrentOrganizationWithBody Rename the organization
-//
-// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *Client) RenameCurrentOrganizationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRenameCurrentOrganizationRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RenameCurrentOrganization Rename the organization
-//
-// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *Client) RenameCurrentOrganization(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRenameCurrentOrganizationRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetDatabaseServerBackups Database server backup status
 //
 // Backup status of a database server created by the platform in a cluster (TRA-616): whether backups are configured, when the last successful full copy was taken and whether the log is archived. Refused for an external database server and object storage: the platform does not run their backups.
 //
-// Corresponds with GET /organizations/current/database-backups/{id} (the `GetDatabaseServerBackups` operationId).
+// Corresponds with GET /database-backups/{id} (the `GetDatabaseServerBackups` operationId).
 func (c *Client) GetDatabaseServerBackups(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDatabaseServerBackupsRequest(c.Server, id)
 	if err != nil {
@@ -2664,26 +2470,9 @@ func (c *Client) GetDatabaseServerBackups(ctx context.Context, id openapi_types.
 //
 // Enables backups of a database server created before they existed (TRA-616): without recreation and without data loss. The platform stores the copies. Idempotent.
 //
-// Corresponds with POST /organizations/current/database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
+// Corresponds with POST /database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
 func (c *Client) EnableDatabaseServerBackups(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEnableDatabaseServerBackupsRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetServiceObservability Where to look at service metrics, logs and traces
-//
-// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
-//
-// Corresponds with GET /organizations/current/services/{serviceID}/observability (the `GetServiceObservability` operationId).
-func (c *Client) GetServiceObservability(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetServiceObservabilityRequest(c.Server, serviceID)
 	if err != nil {
 		return nil, err
 	}
@@ -3493,6 +3282,23 @@ func (c *Client) ListVersionsPage(ctx context.Context, id openapi_types.UUID, pa
 	return c.Client.Do(req)
 }
 
+// GetServiceObservability Where to look at service metrics, logs and traces
+//
+// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+//
+// Corresponds with GET /services/{serviceID}/observability (the `GetServiceObservability` operationId).
+func (c *Client) GetServiceObservability(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetServiceObservabilityRequest(c.Server, serviceID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListPersonalTokens My personal access tokens
 //
 // Corresponds with GET /tokens (the `ListPersonalTokens` operationId).
@@ -3557,113 +3363,6 @@ func (c *Client) RevokePersonalToken(ctx context.Context, tokenID openapi_types.
 	return c.Client.Do(req)
 }
 
-// NewListOrganizationsRequest constructs an http.Request for the ListOrganizations method
-func NewListOrganizationsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/organizations"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateOrganizationRequest calls the generic CreateOrganization builder with application/json body
-func NewCreateOrganizationRequest(server string, body CreateOrganizationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateOrganizationRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateOrganizationRequestWithBody constructs an http.Request for the CreateOrganization method, with any body, and a specified content type
-func NewCreateOrganizationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/organizations"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewRenameCurrentOrganizationRequest calls the generic RenameCurrentOrganization builder with application/json body
-func NewRenameCurrentOrganizationRequest(server string, body RenameCurrentOrganizationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRenameCurrentOrganizationRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewRenameCurrentOrganizationRequestWithBody constructs an http.Request for the RenameCurrentOrganization method, with any body, and a specified content type
-func NewRenameCurrentOrganizationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/organizations/current"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewGetDatabaseServerBackupsRequest constructs an http.Request for the GetDatabaseServerBackups method
 func NewGetDatabaseServerBackupsRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -3680,7 +3379,7 @@ func NewGetDatabaseServerBackupsRequest(server string, id openapi_types.UUID) (*
 		return nil, err
 	}
 
-	operationPath := "/organizations/current/database-backups/" + pathParam0
+	operationPath := "/database-backups/" + pathParam0
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3714,7 +3413,7 @@ func NewEnableDatabaseServerBackupsRequest(server string, id openapi_types.UUID)
 		return nil, err
 	}
 
-	operationPath := "/organizations/current/database-backups/" + pathParam0
+	operationPath := "/database-backups/" + pathParam0
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3725,40 +3424,6 @@ func NewEnableDatabaseServerBackupsRequest(server string, id openapi_types.UUID)
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetServiceObservabilityRequest constructs an http.Request for the GetServiceObservability method
-func NewGetServiceObservabilityRequest(server string, serviceID openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "serviceID", serviceID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/organizations/current/services/" + pathParam0 + "/observability"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -5589,6 +5254,40 @@ func NewListVersionsPageRequest(server string, id openapi_types.UUID, params *Li
 	return req, nil
 }
 
+// NewGetServiceObservabilityRequest constructs an http.Request for the GetServiceObservability method
+func NewGetServiceObservabilityRequest(server string, serviceID openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "serviceID", serviceID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/services/" + pathParam0 + "/observability"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListPersonalTokensRequest constructs an http.Request for the ListPersonalTokens method
 func NewListPersonalTokensRequest(server string) (*http.Request, error) {
 	var err error
@@ -5734,58 +5433,13 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// ListOrganizationsWithResponse The user's organizations
-	//
-	// Organizations the user is a member of, oldest first; the personal one is marked `personal`, `current` is the one this request runs in. The client chooses the organization with the `X-Organization-Id` header in each request; without the header — the personal one.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /organizations (the `ListOrganizations` operationId).
-	ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error)
-
-	// CreateOrganizationWithBodyWithResponse Create an organization
-	//
-	// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-	CreateOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error)
-
-	// CreateOrganizationWithResponse Create an organization
-	//
-	// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-	CreateOrganizationWithResponse(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error)
-
-	// RenameCurrentOrganizationWithBodyWithResponse Rename the organization
-	//
-	// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error)
-
-	// RenameCurrentOrganizationWithResponse Rename the organization
-	//
-	// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-	RenameCurrentOrganizationWithResponse(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error)
-
 	// GetDatabaseServerBackupsWithResponse Database server backup status
 	//
 	// Backup status of a database server created by the platform in a cluster (TRA-616): whether backups are configured, when the last successful full copy was taken and whether the log is archived. Refused for an external database server and object storage: the platform does not run their backups.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /organizations/current/database-backups/{id} (the `GetDatabaseServerBackups` operationId).
+	// Corresponds with GET /database-backups/{id} (the `GetDatabaseServerBackups` operationId).
 	GetDatabaseServerBackupsWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDatabaseServerBackupsResponse, error)
 
 	// EnableDatabaseServerBackupsWithResponse Enable database server backups
@@ -5794,17 +5448,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /organizations/current/database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
+	// Corresponds with POST /database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
 	EnableDatabaseServerBackupsWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*EnableDatabaseServerBackupsResponse, error)
-
-	// GetServiceObservabilityWithResponse Where to look at service metrics, logs and traces
-	//
-	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /organizations/current/services/{serviceID}/observability (the `GetServiceObservability` operationId).
-	GetServiceObservabilityWithResponse(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceObservabilityResponse, error)
 
 	// IssueRegistryLoginWithResponse Issue the service CI a login to the platform image registry
 	//
@@ -6185,6 +5830,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /services/{id}/versions:paged (the `ListVersionsPage` operationId).
 	ListVersionsPageWithResponse(ctx context.Context, id openapi_types.UUID, params *ListVersionsPageParams, reqEditors ...RequestEditorFn) (*ListVersionsPageResponse, error)
 
+	// GetServiceObservabilityWithResponse Where to look at service metrics, logs and traces
+	//
+	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /services/{serviceID}/observability (the `GetServiceObservability` operationId).
+	GetServiceObservabilityWithResponse(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceObservabilityResponse, error)
+
 	// ListPersonalTokensWithResponse My personal access tokens
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -6212,150 +5866,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /tokens/{tokenID} (the `RevokePersonalToken` operationId).
 	RevokePersonalTokenWithResponse(ctx context.Context, tokenID openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokePersonalTokenResponse, error)
-}
-
-type ListOrganizationsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OrganizationListOutputBody
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *ErrorModel
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOrganizationsResponse) GetJSON200() *OrganizationListOutputBody {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListOrganizationsResponse) GetApplicationproblemJSONDefault() *ErrorModel {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOrganizationsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOrganizationsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOrganizationsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOrganizationsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOrganizationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *OrganizationResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *ErrorModel
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOrganizationResponse) GetJSON201() *OrganizationResponse {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateOrganizationResponse) GetApplicationproblemJSONDefault() *ErrorModel {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOrganizationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOrganizationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOrganizationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOrganizationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RenameCurrentOrganizationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OrganizationResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *ErrorModel
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RenameCurrentOrganizationResponse) GetJSON200() *OrganizationResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r RenameCurrentOrganizationResponse) GetApplicationproblemJSONDefault() *ErrorModel {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r RenameCurrentOrganizationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RenameCurrentOrganizationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RenameCurrentOrganizationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RenameCurrentOrganizationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
 }
 
 type GetDatabaseServerBackupsResponse struct {
@@ -6448,54 +5958,6 @@ func (r EnableDatabaseServerBackupsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EnableDatabaseServerBackupsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetServiceObservabilityResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ObservabilityResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *ErrorModel
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetServiceObservabilityResponse) GetJSON200() *ObservabilityResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetServiceObservabilityResponse) GetApplicationproblemJSONDefault() *ErrorModel {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetServiceObservabilityResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetServiceObservabilityResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetServiceObservabilityResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetServiceObservabilityResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -8216,6 +7678,54 @@ func (r ListVersionsPageResponse) ContentType() string {
 	return ""
 }
 
+type GetServiceObservabilityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ObservabilityResponse
+	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationproblemJSONDefault *ErrorModel
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetServiceObservabilityResponse) GetJSON200() *ObservabilityResponse {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetServiceObservabilityResponse) GetApplicationproblemJSONDefault() *ErrorModel {
+	return r.ApplicationproblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetServiceObservabilityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetServiceObservabilityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetServiceObservabilityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetServiceObservabilityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListPersonalTokensResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -8353,88 +7863,13 @@ func (r RevokePersonalTokenResponse) ContentType() string {
 	return ""
 }
 
-// ListOrganizationsWithResponse The user's organizations
-//
-// Organizations the user is a member of, oldest first; the personal one is marked `personal`, `current` is the one this request runs in. The client chooses the organization with the `X-Organization-Id` header in each request; without the header — the personal one.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /organizations (the `ListOrganizations` operationId).
-func (c *ClientWithResponses) ListOrganizationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOrganizationsResponse, error) {
-	rsp, err := c.ListOrganizations(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOrganizationsResponse(rsp)
-}
-
-// CreateOrganizationWithBodyWithResponse Create an organization
-//
-// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-func (c *ClientWithResponses) CreateOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error) {
-	rsp, err := c.CreateOrganizationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrganizationResponse(rsp)
-}
-
-// CreateOrganizationWithResponse Create an organization
-//
-// Creates a regular organization: the creator becomes a member. The client starts working in it by passing it in the `X-Organization-Id` header. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /organizations (the `CreateOrganization` operationId).
-func (c *ClientWithResponses) CreateOrganizationWithResponse(ctx context.Context, body CreateOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationResponse, error) {
-	rsp, err := c.CreateOrganization(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrganizationResponse(rsp)
-}
-
-// RenameCurrentOrganizationWithBodyWithResponse Rename the organization
-//
-// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *ClientWithResponses) RenameCurrentOrganizationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error) {
-	rsp, err := c.RenameCurrentOrganizationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRenameCurrentOrganizationResponse(rsp)
-}
-
-// RenameCurrentOrganizationWithResponse Rename the organization
-//
-// Changes only the name: the organization, its resources and the 'personal' flag stay the same. The name is unique on the platform, case-insensitively: a taken one — 409.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /organizations/current (the `RenameCurrentOrganization` operationId).
-func (c *ClientWithResponses) RenameCurrentOrganizationWithResponse(ctx context.Context, body RenameCurrentOrganizationJSONRequestBody, reqEditors ...RequestEditorFn) (*RenameCurrentOrganizationResponse, error) {
-	rsp, err := c.RenameCurrentOrganization(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRenameCurrentOrganizationResponse(rsp)
-}
-
 // GetDatabaseServerBackupsWithResponse Database server backup status
 //
 // Backup status of a database server created by the platform in a cluster (TRA-616): whether backups are configured, when the last successful full copy was taken and whether the log is archived. Refused for an external database server and object storage: the platform does not run their backups.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /organizations/current/database-backups/{id} (the `GetDatabaseServerBackups` operationId).
+// Corresponds with GET /database-backups/{id} (the `GetDatabaseServerBackups` operationId).
 func (c *ClientWithResponses) GetDatabaseServerBackupsWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDatabaseServerBackupsResponse, error) {
 	rsp, err := c.GetDatabaseServerBackups(ctx, id, reqEditors...)
 	if err != nil {
@@ -8449,28 +7884,13 @@ func (c *ClientWithResponses) GetDatabaseServerBackupsWithResponse(ctx context.C
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /organizations/current/database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
+// Corresponds with POST /database-backups/{id} (the `EnableDatabaseServerBackups` operationId).
 func (c *ClientWithResponses) EnableDatabaseServerBackupsWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*EnableDatabaseServerBackupsResponse, error) {
 	rsp, err := c.EnableDatabaseServerBackups(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseEnableDatabaseServerBackupsResponse(rsp)
-}
-
-// GetServiceObservabilityWithResponse Where to look at service metrics, logs and traces
-//
-// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /organizations/current/services/{serviceID}/observability (the `GetServiceObservability` operationId).
-func (c *ClientWithResponses) GetServiceObservabilityWithResponse(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceObservabilityResponse, error) {
-	rsp, err := c.GetServiceObservability(ctx, serviceID, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetServiceObservabilityResponse(rsp)
 }
 
 // IssueRegistryLoginWithResponse Issue the service CI a login to the platform image registry
@@ -9134,6 +8554,21 @@ func (c *ClientWithResponses) ListVersionsPageWithResponse(ctx context.Context, 
 	return ParseListVersionsPageResponse(rsp)
 }
 
+// GetServiceObservabilityWithResponse Where to look at service metrics, logs and traces
+//
+// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /services/{serviceID}/observability (the `GetServiceObservability` operationId).
+func (c *ClientWithResponses) GetServiceObservabilityWithResponse(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServiceObservabilityResponse, error) {
+	rsp, err := c.GetServiceObservability(ctx, serviceID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetServiceObservabilityResponse(rsp)
+}
+
 // ListPersonalTokensWithResponse My personal access tokens
 //
 // Returns a wrapper object for the known response body format(s).
@@ -9186,105 +8621,6 @@ func (c *ClientWithResponses) RevokePersonalTokenWithResponse(ctx context.Contex
 	return ParseRevokePersonalTokenResponse(rsp)
 }
 
-// ParseListOrganizationsResponse parses an HTTP response from a ListOrganizationsWithResponse call
-func ParseListOrganizationsResponse(rsp *http.Response) (*ListOrganizationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOrganizationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OrganizationListOutputBody
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorModel
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateOrganizationResponse parses an HTTP response from a CreateOrganizationWithResponse call
-func ParseCreateOrganizationResponse(rsp *http.Response) (*CreateOrganizationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateOrganizationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest OrganizationResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorModel
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRenameCurrentOrganizationResponse parses an HTTP response from a RenameCurrentOrganizationWithResponse call
-func ParseRenameCurrentOrganizationResponse(rsp *http.Response) (*RenameCurrentOrganizationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RenameCurrentOrganizationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OrganizationResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorModel
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetDatabaseServerBackupsResponse parses an HTTP response from a GetDatabaseServerBackupsWithResponse call
 func ParseGetDatabaseServerBackupsResponse(rsp *http.Response) (*GetDatabaseServerBackupsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -9334,39 +8670,6 @@ func ParseEnableDatabaseServerBackupsResponse(rsp *http.Response) (*EnableDataba
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DatabaseServerBackupsOutputBody
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorModel
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetServiceObservabilityResponse parses an HTTP response from a GetServiceObservabilityWithResponse call
-func ParseGetServiceObservabilityResponse(rsp *http.Response) (*GetServiceObservabilityResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetServiceObservabilityResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ObservabilityResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -10550,6 +9853,39 @@ func ParseListVersionsPageResponse(rsp *http.Response) (*ListVersionsPageRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest VersionPageResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorModel
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetServiceObservabilityResponse parses an HTTP response from a GetServiceObservabilityWithResponse call
+func ParseGetServiceObservabilityResponse(rsp *http.Response) (*GetServiceObservabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetServiceObservabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ObservabilityResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -21,7 +21,7 @@ type WorkingCopy interface {
 	WriteFile(ctx context.Context, root string, file entities.SetupFile) error
 }
 
-// RepositoryHosting — что организация подключила на хостингах кода.
+// RepositoryHosting — что владелец подключил на хостингах кода.
 type RepositoryHosting interface {
 	Repositories(ctx context.Context) ([]entities.HostedRepository, error)
 	Connections(ctx context.Context) ([]entities.HostingConnection, error)

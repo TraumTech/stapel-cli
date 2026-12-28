@@ -171,7 +171,7 @@ type FormDeclaration struct {
 }
 
 // BucketForm — потребность в бакете: имя внутри сервиса (пусто — default),
-// объектное хранилище организации и размер (5Gi).
+// объектное хранилище владельца и размер (5Gi).
 type BucketForm struct {
 	Name   string
 	Server string
@@ -180,7 +180,7 @@ type BucketForm struct {
 
 // DatabaseForm — потребность в базе: имя внутри сервиса, тип СУБД и, при
 // необходимости, переменная с доступом. СУБД под сервис заводит платформа;
-// Server — прежний способ назвать подключённую СУБД организации.
+// Server — прежний способ назвать подключённую СУБД владельца.
 type DatabaseForm struct {
 	Name     string
 	Engine   string

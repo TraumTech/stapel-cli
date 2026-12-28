@@ -13,11 +13,10 @@ import (
 type LogoutUseCase struct {
 	sessions SessionStore
 	login    LoginRevoker
-	choices  OrganizationChoiceStore
 }
 
-func NewLogout(sessions SessionStore, login LoginRevoker, choices OrganizationChoiceStore) *LogoutUseCase {
-	return &LogoutUseCase{sessions: sessions, login: login, choices: choices}
+func NewLogout(sessions SessionStore, login LoginRevoker) *LogoutUseCase {
+	return &LogoutUseCase{sessions: sessions, login: login}
 }
 
 func (uc *LogoutUseCase) Execute(ctx context.Context) (*LogoutResult, error) {
@@ -40,10 +39,6 @@ func (uc *LogoutUseCase) Execute(ctx context.Context) (*LogoutResult, error) {
 	}
 	if err := uc.sessions.Delete(ctx); err != nil {
 		return nil, fmt.Errorf("delete credential: %w", err)
-	}
-	// Выбор организации принадлежит вошедшему: следующему он не достаётся.
-	if err := uc.choices.Clear(ctx); err != nil {
-		return nil, fmt.Errorf("clear organization choice: %w", err)
 	}
 	return &LogoutResult{WasLoggedIn: true}, nil
 }

@@ -32,7 +32,7 @@ func writeJSON(w http.ResponseWriter, body string) {
 func TestFetchProtocol_Published(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 		case "/services/" + svcID + "/protocol":
 			writeJSON(w, `{"published":true,"version_number":4,"format":"openapi","document":{"openapi":"3.1.0","paths":{}}}`)
@@ -52,7 +52,7 @@ func TestFetchProtocol_Published(t *testing.T) {
 
 func TestFetchProtocol_NotPublished(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/v2/organizations/current/services/"+svcID {
+		if r.URL.Path == "/v2/services/"+svcID {
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 			return
 		}
@@ -103,7 +103,7 @@ func TestFetchProtocol_Unreachable(t *testing.T) {
 func TestFetchProtocol_MethodsSentToPlatform(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 		case "/services/" + svcID + "/protocol":
 			assert.Equal(t, "GET /a,POST /b", r.URL.Query().Get("methods"))
@@ -122,7 +122,7 @@ func TestFetchProtocol_MethodsSentToPlatform(t *testing.T) {
 func TestFetchProtocol_NarrowingSkipped(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"paas-protocols"}`)
 		case "/services/" + svcID + "/protocol":
 			writeJSON(w, `{"published":true,"version_number":1,"format":"grpc","document_text":"syntax = \"proto3\";","narrowing_skipped":true}`)
@@ -138,7 +138,7 @@ func TestFetchProtocol_NarrowingSkipped(t *testing.T) {
 func TestFetchProtocol_PlatformRejectsMethods(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 		case "/services/" + svcID + "/protocol":
 			w.Header().Set("Content-Type", "application/problem+json")
@@ -157,7 +157,7 @@ func TestFetchProtocol_GRPCFromDocumentText(t *testing.T) {
 	proto := "syntax = \"proto3\";\npackage traumtech.paas_protocols.v1;"
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"paas-protocols"}`)
 		case "/services/" + svcID + "/protocol":
 			body, _ := json.Marshal(map[string]any{
@@ -181,7 +181,7 @@ func TestFetchProtocol_GRPCFromDocumentText(t *testing.T) {
 func TestFetchProtocol_UnknownFormat(t *testing.T) {
 	src := newSource(t, func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/v2/organizations/current/services/" + svcID:
+		case "/v2/services/" + svcID:
 			writeJSON(w, `{"id":"`+svcID+`","name":"payments"}`)
 		case "/services/" + svcID + "/protocol":
 			writeJSON(w, `{"published":true,"version_number":2,"format":"graphql","document_text":"whatever"}`)

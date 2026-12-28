@@ -111,9 +111,9 @@ func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 		lines = append(lines, m.String())
 	}
 	assert.Equal(t, []string{
-		"service svc (name in [service]) — not found in the organization; services are created at https://stapel.sh",
-		`domain zone inner (zone of port entry "admin" of process "svc") — not found in the organization; zones are created at https://stapel.sh/domains`,
-		`database server or storage s3 (server of bucket "files") — not found in the organization; database servers and storages are connected at https://stapel.sh/databases`,
+		"service svc (name in [service]) — not found on the platform; services are created at https://stapel.sh",
+		`domain zone inner (zone of port entry "admin" of process "svc") — not found on the platform; zones are created at https://stapel.sh/domains`,
+		`database server or storage s3 (server of bucket "files") — not found on the platform; database servers and storages are connected at https://stapel.sh/databases`,
 	}, lines)
 }
 

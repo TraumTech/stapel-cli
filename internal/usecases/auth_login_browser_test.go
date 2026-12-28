@@ -2,53 +2,51 @@ package usecases
 
 import (
 	"context"
+	"errors"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 
 	"github.com/TraumTech/paas-cli/internal/entities"
 )
 
-// Повторный вход того же человека (вход истёк) выбор организации не сбрасывает.
-func TestBrowserLoginExecute_SameUserKeepsOrganizationChoice(t *testing.T) {
+func TestBrowserLoginExecute_SavesCredential(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	authorizer := NewMockBrowserAuthorizer(ctrl)
 	sessions := NewMockSessionStore(ctrl)
-	choices := NewMockOrganizationChoiceStore(ctrl)
 
 	authorizer.EXPECT().Authorize(gomock.Any()).Return(oidcCredential(), nil)
-	sessions.EXPECT().Load(gomock.Any()).Return(oidcCredential(), nil)
 	sessions.EXPECT().Save(gomock.Any(), *oidcCredential()).Return(nil)
 
-	_, err := NewBrowserLogin(authorizer, sessions, choices).Execute(context.Background())
+	got, err := NewBrowserLogin(authorizer, sessions).Execute(context.Background())
 
 	require.NoError(t, err)
+	assert.Equal(t, "user@example.com", got.Email)
 }
 
-func TestBrowserLoginExecute_OtherUserClearsOrganizationChoice(t *testing.T) {
-	for name, previous := range map[string]*entities.Credential{
-		"was not signed in": nil,
-		"another person":    {Kind: entities.CredentialOIDC, Token: "t", Email: "other@example.com"},
-	} {
-		t.Run(name, func(t *testing.T) {
-			ctrl := gomock.NewController(t)
-			authorizer := NewMockBrowserAuthorizer(ctrl)
-			sessions := NewMockSessionStore(ctrl)
-			choices := NewMockOrganizationChoiceStore(ctrl)
+func TestBrowserLoginExecute_AuthorizeError_SavesNothing(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	authorizer := NewMockBrowserAuthorizer(ctrl)
+	sessions := NewMockSessionStore(ctrl)
 
-			authorizer.EXPECT().Authorize(gomock.Any()).Return(oidcCredential(), nil)
-			if previous == nil {
-				sessions.EXPECT().Load(gomock.Any()).Return(nil, entities.ErrNoSession)
-			} else {
-				sessions.EXPECT().Load(gomock.Any()).Return(previous, nil)
-			}
-			sessions.EXPECT().Save(gomock.Any(), *oidcCredential()).Return(nil)
-			choices.EXPECT().Clear(gomock.Any()).Return(nil)
+	authorizer.EXPECT().Authorize(gomock.Any()).Return(nil, entities.ErrAuthorizationDenied)
 
-			_, err := NewBrowserLogin(authorizer, sessions, choices).Execute(context.Background())
+	_, err := NewBrowserLogin(authorizer, sessions).Execute(context.Background())
 
-			require.NoError(t, err)
-		})
-	}
+	assert.ErrorIs(t, err, entities.ErrAuthorizationDenied)
+}
+
+func TestBrowserLoginExecute_SaveError(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	authorizer := NewMockBrowserAuthorizer(ctrl)
+	sessions := NewMockSessionStore(ctrl)
+
+	authorizer.EXPECT().Authorize(gomock.Any()).Return(oidcCredential(), nil)
+	sessions.EXPECT().Save(gomock.Any(), *oidcCredential()).Return(errors.New("disk full"))
+
+	_, err := NewBrowserLogin(authorizer, sessions).Execute(context.Background())
+
+	assert.ErrorContains(t, err, "disk full")
 }
