@@ -30,16 +30,16 @@ func servicesList(w http.ResponseWriter) {
 
 func TestResolveIDs_MapsFoundNames(t *testing.T) {
 	r := newResolver(t, func(w http.ResponseWriter, req *http.Request) {
-		assert.Equal(t, "/services", req.URL.Path)
-		// фильтр передаётся серверу повторяемым параметром name
-		assert.ElementsMatch(t, []string{"paas-backend", "billing"}, req.URL.Query()["name"])
+		assert.Equal(t, "/v2/organizations/current/services", req.URL.Path)
 		servicesList(w)
 	})
 
 	ids, err := r.ResolveIDs(context.Background(), []string{"paas-backend", "billing"})
 	require.NoError(t, err)
-	assert.Equal(t, backendID, ids["paas-backend"])
-	assert.Equal(t, "019ec073-0000-705b-b19e-000000000000", ids["billing"])
+	assert.Equal(t, map[string]string{
+		"paas-backend": backendID,
+		"billing":      "019ec073-0000-705b-b19e-000000000000",
+	}, ids)
 }
 
 func TestResolveIDs_MissingNameAbsentFromMap(t *testing.T) {
