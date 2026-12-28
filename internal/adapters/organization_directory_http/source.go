@@ -10,15 +10,17 @@ import (
 
 	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
 	"github.com/TraumTech/paas-cli/internal/entities"
-	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/paas-cli/pkg/platformapiv2"
 )
 
+const noUser = "00000000-0000-0000-0000-000000000000"
+
 type Source struct {
-	client *platformapi.ClientWithResponses
+	client *platformapiv2.ClientWithResponses
 }
 
 func New(baseURL string, httpClient *http.Client) (*Source, error) {
-	client, err := platformapi.NewClientWithResponses(baseURL, platformapi.WithHTTPClient(httpClient))
+	client, err := platformapiv2.NewClientWithResponses(baseURL, platformapiv2.WithHTTPClient(httpClient))
 	if err != nil {
 		return nil, fmt.Errorf("build platform client: %w", err)
 	}
@@ -33,9 +35,16 @@ func (s *Source) Organizations(ctx context.Context) ([]entities.Organization, er
 	if resp.StatusCode() != http.StatusOK || resp.JSON200 == nil {
 		return nil, platformhttp.StatusError(resp.StatusCode(), resp.Status(), resp.Body)
 	}
-	organizations := make([]entities.Organization, 0, len(resp.JSON200.Organizations))
-	for _, o := range resp.JSON200.Organizations {
-		organizations = append(organizations, entities.Organization{ID: o.Id.String(), Name: o.Name, Personal: o.Personal})
+	listed := platformapiv2.Value(resp.JSON200.Organizations)
+	organizations := make([]entities.Organization, 0, len(listed))
+	for _, o := range listed {
+		owner := platformapiv2.Value(o.PersonalUserId)
+		organizations = append(organizations, entities.Organization{
+			ID:   platformapiv2.Value(o.Id),
+			Name: platformapiv2.Value(o.Name),
+			// Личная организация несёт своего владельца; у остальных его нет.
+			Personal: owner != "" && owner != noUser,
+		})
 	}
 	return organizations, nil
 }
