@@ -95,16 +95,16 @@ func (s *Source) CreateFromRepository(ctx context.Context, name, repository stri
 }
 
 func (s *Source) ServiceByRepository(ctx context.Context, repositoryURL string) (string, error) {
-	resp, err := s.client.ListServicesWithResponse(ctx, nil)
+	resp, err := s.v2.ListServicesWithResponse(ctx)
 	if err != nil {
 		return "", platformhttp.RequestError(err)
 	}
 	if resp.StatusCode() != http.StatusOK || resp.JSON200 == nil {
 		return "", platformhttp.StatusError(resp.StatusCode(), resp.Status(), resp.Body)
 	}
-	for _, service := range *resp.JSON200 {
-		if service.RepoUrl != nil && strings.EqualFold(*service.RepoUrl, repositoryURL) {
-			return service.Name, nil
+	for _, service := range platformapiv2.Value(resp.JSON200) {
+		if repoURL := platformapiv2.Value(service.RepoUrl); repoURL != "" && strings.EqualFold(repoURL, repositoryURL) {
+			return platformapiv2.Value(service.Name), nil
 		}
 	}
 	return "", nil

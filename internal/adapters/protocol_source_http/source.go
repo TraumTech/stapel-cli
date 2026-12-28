@@ -11,15 +11,17 @@ import (
 	"github.com/TraumTech/paas-cli/internal/adapters/platformhttp"
 	"github.com/TraumTech/paas-cli/internal/entities"
 	"github.com/TraumTech/paas-cli/pkg/platformapi"
+	"github.com/TraumTech/paas-cli/pkg/platformapiv2"
 )
 
 // Source тянет опубликованный протокол сервиса из API платформы через
-// сгенерированный из контракта клиент (pkg/platformapi). Имя сервиса (для
-// раскладки на диске) берётся из GET /services/{id}, сам контракт — из
+// сгенерированные из контрактов клиенты. Имя сервиса (для раскладки на диске)
+// берётся из карточки сервиса второй версии API, сам контракт — из
 // GET /services/{id}/protocol. Сужение до методов выполняет платформа (CLI-09):
 // methods уходят параметром запроса, CLI получает уже частичный контракт.
 type Source struct {
 	client *platformapi.ClientWithResponses
+	v2     *platformapiv2.ClientWithResponses
 }
 
 func New(baseURL string, httpClient *http.Client) (*Source, error) {
@@ -27,7 +29,11 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 	if err != nil {
 		return nil, fmt.Errorf("build platform client: %w", err)
 	}
-	return &Source{client: client}, nil
+	v2, err := platformapiv2.NewClientWithResponses(baseURL, platformapiv2.WithHTTPClient(httpClient))
+	if err != nil {
+		return nil, fmt.Errorf("build platform v2 client: %w", err)
+	}
+	return &Source{client: client, v2: v2}, nil
 }
 
 func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, attributes []string) (*entities.Protocol, bool, bool, error) {
@@ -36,7 +42,7 @@ func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, a
 		return nil, false, false, fmt.Errorf("invalid service id %q: %w", serviceID, err)
 	}
 
-	svc, err := s.client.GetServiceWithResponse(ctx, id)
+	svc, err := s.v2.GetServiceWithResponse(ctx, id.String())
 	if err != nil {
 		return nil, false, false, platformhttp.RequestError(err)
 	}
@@ -47,7 +53,11 @@ func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, a
 	default:
 		return nil, false, false, fmt.Errorf("the platform responded %s", svc.Status())
 	}
-	if svc.JSON200 == nil || svc.JSON200.Name == "" {
+	if svc.JSON200 == nil {
+		return nil, false, false, fmt.Errorf("the platform did not return the service name")
+	}
+	serviceName := platformapiv2.Value(svc.JSON200.Name)
+	if serviceName == "" {
 		return nil, false, false, fmt.Errorf("the platform did not return the service name")
 	}
 
@@ -107,7 +117,7 @@ func (s *Source) FetchProtocol(ctx context.Context, serviceID string, methods, a
 
 	protocol := &entities.Protocol{
 		ServiceID:   serviceID,
-		ServiceName: svc.JSON200.Name,
+		ServiceName: serviceName,
 		Format:      format,
 		Document:    document,
 	}

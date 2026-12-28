@@ -81,6 +81,35 @@
       }
     },
     "/v2/organizations/current": {
+      "get": {
+        "operationId": "get-current-organization",
+        "summary": "The organization the call is made in",
+        "tags": [
+          "organizations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/traumtech.paas_services.v1.ResolveMemberOrganizationResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
       "patch": {
         "operationId": "rename-current-organization",
         "summary": "Rename the organization of the call",
@@ -1163,7 +1192,80 @@
         }
       }
     },
+    "/v2/organizations/current/services": {
+      "get": {
+        "operationId": "list-services",
+        "summary": "Organization services",
+        "tags": [
+          "services"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/apiv2.ServiceResponse"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/organizations/current/services/{service_id}": {
+      "get": {
+        "operationId": "get-service",
+        "summary": "Get a service by ID",
+        "tags": [
+          "services"
+        ],
+        "parameters": [
+          {
+            "name": "service_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/apiv2.ServiceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/composition.ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
       "patch": {
         "operationId": "rename-service",
         "summary": "Rename a service",
@@ -1812,6 +1914,27 @@
   },
   "components": {
     "schemas": {
+      "apiv2.ServiceResponse": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "repo_url": {
+            "type": "string"
+          },
+          "setup_url": {
+            "type": "string"
+          }
+        }
+      },
       "composition.FieldViolation": {
         "type": "object",
         "properties": {
@@ -2579,6 +2702,14 @@
         "properties": {
           "service": {
             "$ref": "#/components/schemas/traumtech.paas_services.v1.Service"
+          }
+        }
+      },
+      "traumtech.paas_services.v1.ResolveMemberOrganizationResponse": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.Organization"
           }
         }
       },

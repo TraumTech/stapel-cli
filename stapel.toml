@@ -6,15 +6,13 @@ name = "paas-cli"
 
 [[dependencies]]
 name = "paas-backend"  # продьюсер, на контракте которого собран клиент платформы
-# Организации пользователя, кластеры, окружения, доменные зоны, перечень СУБД
-# и подключения к хостингам кода CLI читает во второй версии API (/v2, снимок
-# protocols/paas-backend/openapi-v2.json): зависимостью она не объявляется,
-# файл сервиса несёт один контракт продьюсера.
+# Организации пользователя, сервисы, кластеры, окружения, доменные зоны,
+# перечень СУБД и подключения к хостингам кода CLI читает во второй версии API
+# (/v2, снимок protocols/paas-backend/openapi-v2.json): зависимостью она не
+# объявляется, файл сервиса несёт один контракт продьюсера.
 methods = [
     "GET /organizations/current/database-servers/operators/{engine}", # database_operator_http: манифест оператора СУБД и право платформы (DB-05)
     "POST /services", # service_init_http: stapel init заводит сервис поверх своего репозитория (TRA-586)
-    "GET /services", # service_resolver_http: резолв имени продьюсера в id
-    "GET /services/{id}", # protocol_source_http: метаданные сервиса перед получением контракта
     "GET /services/{id}/protocol", # protocol_source_http: получение контракта (sync/fetch)
     "GET /services/{id}/protocols", # registry_protocols_http: перечень протоколов сервиса в реестре (CLI-23)
     "GET /services/{id}/consumers", # registry_protocols_http: потребители сервиса — гейт исчезнувшего из манифеста протокола (CLI-23)
@@ -28,8 +26,6 @@ methods = [
 ]
 # Слой «Продукт» убран: отказ объявляется раньше, чем бэкенд уберёт поля из контракта.
 waived = [
-    "GET /services#response.200.product",
-    "GET /services/{id}#response.200.product",
     "POST /services#request.product_id",
     "POST /services#response.201.product",
 ]
