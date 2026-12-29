@@ -78,6 +78,23 @@ func TestBuildFormToAPI_WithoutDatabases(t *testing.T) {
 	assert.Nil(t, body.Replicas)
 }
 
+// Потоковость и CORS публичного входа (TRA-509, TRA-524) едут как объявлены.
+func TestBuildFormToAPI_StreamingAndCORS(t *testing.T) {
+	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
+		{Name: "web", Listen: 8080, Streaming: true,
+			CORS: entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent"}}},
+		{Name: "worker"},
+	}})
+
+	require.NotNil(t, body.Processes[0].Streaming)
+	assert.True(t, *body.Processes[0].Streaming)
+	require.NotNil(t, body.Processes[0].Cors)
+	assert.Equal(t, []string{"https://app.example.com"}, body.Processes[0].Cors.Origins)
+	assert.Equal(t, []string{"traceparent"}, *body.Processes[0].Cors.Headers)
+	assert.Nil(t, body.Processes[1].Streaming)
+	assert.Nil(t, body.Processes[1].Cors)
+}
+
 // Внутренние именованные порты (DEP-24) едут как есть; без них поле не
 // отправляется — старый edge принял бы лишнее поле за ошибку формы.
 func TestBuildFormToAPI_Ports(t *testing.T) {
@@ -91,61 +108,13 @@ func TestBuildFormToAPI_Ports(t *testing.T) {
 	assert.Nil(t, body.Processes[1].Ports)
 }
 
-func TestBuildFormToAPI_Routes(t *testing.T) {
-	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
-		{Name: "web", Listen: 8080, Zone: "main", Streaming: true, Ports: map[string]int{"mcp": 8081},
-			CORS:   entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent"}},
-			Routes: []entities.RouteForm{{Port: "mcp", Zone: "main", Prefix: "mcp", Streaming: true}}},
-		{Name: "worker"},
-	}})
-
-	require.NotNil(t, body.Processes[0].Streaming)
-	assert.True(t, *body.Processes[0].Streaming)
-	require.NotNil(t, body.Processes[0].Routes)
-	routes := *body.Processes[0].Routes
-	require.Len(t, routes, 1)
-	assert.Equal(t, "mcp", routes[0].Port)
-	assert.Equal(t, "main", routes[0].Zone)
-	assert.Equal(t, "mcp", *routes[0].Prefix)
-	assert.True(t, *routes[0].Streaming)
-	assert.Nil(t, body.Processes[1].Streaming)
-	assert.Nil(t, body.Processes[1].Routes)
-	require.NotNil(t, body.Processes[0].Cors)
-	assert.Equal(t, []string{"https://app.example.com"}, body.Processes[0].Cors.Origins)
-	assert.Equal(t, []string{"traceparent"}, *body.Processes[0].Cors.Headers)
-	assert.Nil(t, routes[0].Cors)
-	assert.Nil(t, body.Processes[1].Cors)
-}
-
-func TestBuildFormToAPI_Aliases(t *testing.T) {
-	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
-		{Name: "web", Listen: 8080, Zone: "old", Prefix: "api", Ports: map[string]int{"mcp": 8081},
-			Aliases: []entities.RouteAlias{{Zone: "new", Prefix: "api"}, {Zone: "new"}},
-			Routes: []entities.RouteForm{{Port: "mcp", Zone: "old", Prefix: "mcp",
-				Aliases: []entities.RouteAlias{{Zone: "new", Prefix: "mcp"}}}}},
-		{Name: "worker"},
-	}})
-
-	require.NotNil(t, body.Processes[0].Aliases)
-	aliases := *body.Processes[0].Aliases
-	require.Len(t, aliases, 2)
-	assert.Equal(t, "new", aliases[0].Zone)
-	assert.Equal(t, "api", *aliases[0].Prefix)
-	assert.Nil(t, aliases[1].Prefix, "an empty prefix is not sent")
-	routeAliases := *(*body.Processes[0].Routes)[0].Aliases
-	require.Len(t, routeAliases, 1)
-	assert.Equal(t, "mcp", *routeAliases[0].Prefix)
-	assert.Nil(t, body.Processes[1].Aliases)
-}
-
 func TestBuildFormToAPI_Access(t *testing.T) {
 	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
 		{Name: "web", Listen: 8080, Ports: map[string]int{"mcp": 8081},
 			Access: []entities.RouteAccess{
 				{Paths: []string{"/api/**"}, Methods: []string{"GET"}, Sources: []string{"paas"}},
 				{Paths: []string{"/registry/token"}, Passthrough: true},
-			},
-			Routes: []entities.RouteForm{{Port: "mcp", Zone: "main", Access: []entities.RouteAccess{{Paths: []string{"/**"}, Anonymous: true}}}}},
+			}},
 		{Name: "worker"},
 	}})
 
@@ -161,9 +130,5 @@ func TestBuildFormToAPI_Access(t *testing.T) {
 	assert.True(t, *passed.Passthrough)
 	assert.Nil(t, passed.Sources)
 	assert.Nil(t, passed.Anonymous)
-
-	routeRule := (*(*body.Processes[0].Routes)[0].Access)[0]
-	assert.Nil(t, routeRule.Sources)
-	assert.True(t, *routeRule.Anonymous)
 	assert.Nil(t, body.Processes[1].Access, "no rules — the field is not sent")
 }

@@ -64,28 +64,15 @@ type Process struct {
 	Command []string `toml:"command"`
 	CPU     string   `toml:"cpu"`
 	Memory  string   `toml:"memory"`
-	// zone/prefix — маршрут слушающего процесса (DEP-10): доменная зона
-	// владельца по имени и префикс под её базовым хостом.
-	Zone   string `toml:"zone"`
-	Prefix string `toml:"prefix"`
 	// ports — внутренние именованные порты (DEP-24): [processes.ports]
 	// с парами «имя = номер»; снаружи недоступны, соседям по кластеру — по имени.
 	Ports map[string]int `toml:"ports"`
-	// streaming — основной маршрут отдаёт потоковые ответы (TRA-509).
+	// streaming — публичный вход отдаёт потоковые ответы (TRA-509).
 	Streaming bool `toml:"streaming"`
-	// routes — дополнительные входы на внутренние порты (TRA-509).
-	Routes []Route `toml:"routes"`
 	// access — правила доступа слушающего порта (TRA-518).
 	Access []Access `toml:"access"`
-	// cors — сайты, с которых браузеру разрешён основной маршрут (TRA-524).
+	// cors — сайты, с которых браузеру разрешён публичный вход (TRA-524).
 	CORS CORS `toml:"cors"`
-	// aliases — дополнительные адреса основного маршрута (TRA-530).
-	Aliases []Alias `toml:"aliases"`
-}
-
-type Alias struct {
-	Zone   string `toml:"zone"`
-	Prefix string `toml:"prefix"`
 }
 
 type CORS struct {
@@ -100,17 +87,4 @@ type Access struct {
 	Anonymous bool     `toml:"anonymous"`
 	// passthrough — вход проверяет сам процесс (TRA-521).
 	Passthrough bool `toml:"passthrough"`
-}
-
-type Route struct {
-	Port      string `toml:"port"`
-	Zone      string `toml:"zone"`
-	Prefix    string `toml:"prefix"`
-	Streaming bool   `toml:"streaming"`
-	// access — правила доступа порта этого входа: [[processes.routes.access]].
-	Access []Access `toml:"access"`
-	// cors — [processes.routes.cors] под своим входом.
-	CORS CORS `toml:"cors"`
-	// aliases — [[processes.routes.aliases]] под своим входом.
-	Aliases []Alias `toml:"aliases"`
 }

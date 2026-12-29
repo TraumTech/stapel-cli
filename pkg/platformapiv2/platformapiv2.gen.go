@@ -175,16 +175,15 @@ type CompositionProblemDetails struct {
 
 // TraumtechPaasDatabasesV1Database defines model for traumtech.paas_databases.v1.Database.
 type TraumtechPaasDatabasesV1Database struct {
-	CreatedAt      *string `json:"created_at,omitempty"`
-	DbName         *string `json:"db_name,omitempty"`
-	Id             *string `json:"id,omitempty"`
-	Name           *string `json:"name,omitempty"`
-	OrganizationId *string `json:"organization_id,omitempty"`
-	OwnerId        *string `json:"owner_id,omitempty"`
-	RoleName       *string `json:"role_name,omitempty"`
-	ServerId       *string `json:"server_id,omitempty"`
-	ServerName     *string `json:"server_name,omitempty"`
-	ServiceName    *string `json:"service_name,omitempty"`
+	CreatedAt   *string `json:"created_at,omitempty"`
+	DbName      *string `json:"db_name,omitempty"`
+	Id          *string `json:"id,omitempty"`
+	Name        *string `json:"name,omitempty"`
+	OwnerId     *string `json:"owner_id,omitempty"`
+	RoleName    *string `json:"role_name,omitempty"`
+	ServerId    *string `json:"server_id,omitempty"`
+	ServerName  *string `json:"server_name,omitempty"`
+	ServiceName *string `json:"service_name,omitempty"`
 }
 
 // TraumtechPaasDatabasesV1ListDatabasesResponse defines model for traumtech.paas_databases.v1.ListDatabasesResponse.
@@ -211,7 +210,6 @@ type TraumtechPaasDatabasesV1Server struct {
 	Metrics         *TraumtechPaasDatabasesV1ServerMetrics `json:"metrics,omitempty"`
 	Name            *string                                `json:"name,omitempty"`
 	OperatorManaged *bool                                  `json:"operator_managed,omitempty"`
-	OrganizationId  *string                                `json:"organization_id,omitempty"`
 	OwnerId         *string                                `json:"owner_id,omitempty"`
 	OwnerService    *string                                `json:"owner_service,omitempty"`
 	Port            *int32                                 `json:"port,omitempty"`
@@ -269,7 +267,6 @@ type TraumtechPaasRepositoriesV1Connection struct {
 	AccountType    *string `json:"account_type,omitempty"`
 	Id             *string `json:"id,omitempty"`
 	InstallationId *string `json:"installation_id,omitempty"`
-	OrganizationId *string `json:"organization_id,omitempty"`
 	OwnerId        *string `json:"owner_id,omitempty"`
 	Provider       *string `json:"provider,omitempty"`
 }
@@ -297,13 +294,12 @@ type TraumtechPaasRepositoriesV1ListRepositoryBranchesResponse struct {
 
 // TraumtechPaasRepositoriesV1ServiceRepository defines model for traumtech.paas_repositories.v1.ServiceRepository.
 type TraumtechPaasRepositoriesV1ServiceRepository struct {
-	ConnectionId   *string `json:"connection_id,omitempty"`
-	FullName       *string `json:"full_name,omitempty"`
-	OrganizationId *string `json:"organization_id,omitempty"`
-	OwnerId        *string `json:"owner_id,omitempty"`
-	RepoUrl        *string `json:"repo_url,omitempty"`
-	ServiceId      *string `json:"service_id,omitempty"`
-	SetupUrl       *string `json:"setup_url,omitempty"`
+	ConnectionId *string `json:"connection_id,omitempty"`
+	FullName     *string `json:"full_name,omitempty"`
+	OwnerId      *string `json:"owner_id,omitempty"`
+	RepoUrl      *string `json:"repo_url,omitempty"`
+	ServiceId    *string `json:"service_id,omitempty"`
+	SetupUrl     *string `json:"setup_url,omitempty"`
 }
 
 // TraumtechPaasServicesV1AutoDeployOutcome defines model for traumtech.paas_services.v1.AutoDeployOutcome.
@@ -402,7 +398,6 @@ type TraumtechPaasServicesV1ListVersionsResponse struct {
 // TraumtechPaasServicesV1ProcessForm defines model for traumtech.paas_services.v1.ProcessForm.
 type TraumtechPaasServicesV1ProcessForm struct {
 	Access     *[]TraumtechPaasServicesV1RouteAccess `json:"access,omitempty"`
-	Aliases    *[]TraumtechPaasServicesV1RouteAlias  `json:"aliases,omitempty"`
 	Command    *[]string                             `json:"command,omitempty"`
 	Cors       *TraumtechPaasServicesV1RouteCORS     `json:"cors,omitempty"`
 	Cpu        *string                               `json:"cpu,omitempty"`
@@ -410,10 +405,7 @@ type TraumtechPaasServicesV1ProcessForm struct {
 	Memory     *string                               `json:"memory,omitempty"`
 	Name       *string                               `json:"name,omitempty"`
 	Ports      *map[string]int32                     `json:"ports,omitempty"`
-	Prefix     *string                               `json:"prefix,omitempty"`
-	Routes     *[]TraumtechPaasServicesV1RouteForm   `json:"routes,omitempty"`
 	Streaming  *bool                                 `json:"streaming,omitempty"`
-	Zone       *string                               `json:"zone,omitempty"`
 }
 
 // TraumtechPaasServicesV1PublishVersionResponse defines model for traumtech.paas_services.v1.PublishVersionResponse.
@@ -436,35 +428,17 @@ type TraumtechPaasServicesV1RouteAccess struct {
 	Sources     *[]string `json:"sources,omitempty"`
 }
 
-// TraumtechPaasServicesV1RouteAlias defines model for traumtech.paas_services.v1.RouteAlias.
-type TraumtechPaasServicesV1RouteAlias struct {
-	Prefix *string `json:"prefix,omitempty"`
-	Zone   *string `json:"zone,omitempty"`
-}
-
 // TraumtechPaasServicesV1RouteCORS defines model for traumtech.paas_services.v1.RouteCORS.
 type TraumtechPaasServicesV1RouteCORS struct {
 	Headers *[]string `json:"headers,omitempty"`
 	Origins *[]string `json:"origins,omitempty"`
 }
 
-// TraumtechPaasServicesV1RouteForm defines model for traumtech.paas_services.v1.RouteForm.
-type TraumtechPaasServicesV1RouteForm struct {
-	Access    *[]TraumtechPaasServicesV1RouteAccess `json:"access,omitempty"`
-	Aliases   *[]TraumtechPaasServicesV1RouteAlias  `json:"aliases,omitempty"`
-	Cors      *TraumtechPaasServicesV1RouteCORS     `json:"cors,omitempty"`
-	Port      *string                               `json:"port,omitempty"`
-	Prefix    *string                               `json:"prefix,omitempty"`
-	Streaming *bool                                 `json:"streaming,omitempty"`
-	Zone      *string                               `json:"zone,omitempty"`
-}
-
 // TraumtechPaasServicesV1Service defines model for traumtech.paas_services.v1.Service.
 type TraumtechPaasServicesV1Service struct {
-	Id             *string `json:"id,omitempty"`
-	Name           *string `json:"name,omitempty"`
-	OrganizationId *string `json:"organization_id,omitempty"`
-	OwnerId        *string `json:"owner_id,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	Name    *string `json:"name,omitempty"`
+	OwnerId *string `json:"owner_id,omitempty"`
 }
 
 // TraumtechPaasServicesV1SetAutoDeployRuleResponse defines model for traumtech.paas_services.v1.SetAutoDeployRuleResponse.
@@ -509,42 +483,9 @@ type TraumtechPaasWorkloadsV1ClusterKind string
 // TraumtechPaasWorkloadsV1ClusterTopology defines model for TraumtechPaasWorkloadsV1Cluster.Topology.
 type TraumtechPaasWorkloadsV1ClusterTopology string
 
-// TraumtechPaasWorkloadsV1CreateDomainZoneResponse defines model for traumtech.paas_workloads.v1.CreateDomainZoneResponse.
-type TraumtechPaasWorkloadsV1CreateDomainZoneResponse struct {
-	Zone *TraumtechPaasWorkloadsV1DomainZone `json:"zone,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1DeclaredRoute defines model for traumtech.paas_workloads.v1.DeclaredRoute.
-type TraumtechPaasWorkloadsV1DeclaredRoute struct {
-	Alias       *bool   `json:"alias,omitempty"`
-	Host        *string `json:"host,omitempty"`
-	PortName    *string `json:"port_name,omitempty"`
-	Prefix      *string `json:"prefix,omitempty"`
-	ProcessName *string `json:"process_name,omitempty"`
-	ServiceName *string `json:"service_name,omitempty"`
-	UpdatedAt   *string `json:"updated_at,omitempty"`
-	ZoneSlug    *string `json:"zone_slug,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1DomainZone defines model for traumtech.paas_workloads.v1.DomainZone.
-type TraumtechPaasWorkloadsV1DomainZone struct {
-	BaseHost  *string `json:"base_host,omitempty"`
-	CreatedAt *string `json:"created_at,omitempty"`
-	Name      *string `json:"name,omitempty"`
-	Slug      *string `json:"slug,omitempty"`
-	UpdatedAt *string `json:"updated_at,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1GetServiceConfigResponse defines model for traumtech.paas_workloads.v1.GetServiceConfigResponse.
 type TraumtechPaasWorkloadsV1GetServiceConfigResponse struct {
 	Config *TraumtechPaasWorkloadsV1ServiceConfig `json:"config,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1GetServiceRouteResponse defines model for traumtech.paas_workloads.v1.GetServiceRouteResponse.
-type TraumtechPaasWorkloadsV1GetServiceRouteResponse struct {
-	Addresses *[]TraumtechPaasWorkloadsV1ServiceAddress `json:"addresses,omitempty"`
-	Declared  *[]TraumtechPaasWorkloadsV1DeclaredRoute  `json:"declared,omitempty"`
-	Route     *TraumtechPaasWorkloadsV1ServiceRoute     `json:"route,omitempty"`
 }
 
 // TraumtechPaasWorkloadsV1ListClustersResponse defines model for traumtech.paas_workloads.v1.ListClustersResponse.
@@ -552,25 +493,9 @@ type TraumtechPaasWorkloadsV1ListClustersResponse struct {
 	Clusters *[]TraumtechPaasWorkloadsV1Cluster `json:"clusters,omitempty"`
 }
 
-// TraumtechPaasWorkloadsV1ListDomainZonesResponse defines model for traumtech.paas_workloads.v1.ListDomainZonesResponse.
-type TraumtechPaasWorkloadsV1ListDomainZonesResponse struct {
-	Zones *[]TraumtechPaasWorkloadsV1DomainZone `json:"zones,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1ListServiceRoutesResponse defines model for traumtech.paas_workloads.v1.ListServiceRoutesResponse.
-type TraumtechPaasWorkloadsV1ListServiceRoutesResponse struct {
-	Declared *[]TraumtechPaasWorkloadsV1DeclaredRoute `json:"declared,omitempty"`
-	Routes   *[]TraumtechPaasWorkloadsV1ServiceRoute  `json:"routes,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1PutServiceSecretResponse defines model for traumtech.paas_workloads.v1.PutServiceSecretResponse.
 type TraumtechPaasWorkloadsV1PutServiceSecretResponse struct {
 	Config *TraumtechPaasWorkloadsV1ServiceConfig `json:"config,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1ServiceAddress defines model for traumtech.paas_workloads.v1.ServiceAddress.
-type TraumtechPaasWorkloadsV1ServiceAddress struct {
-	Host *string `json:"host,omitempty"`
 }
 
 // TraumtechPaasWorkloadsV1ServiceConfig defines model for traumtech.paas_workloads.v1.ServiceConfig.
@@ -579,14 +504,6 @@ type TraumtechPaasWorkloadsV1ServiceConfig struct {
 	Replicas        *int32                                     `json:"replicas,omitempty"`
 	Secrets         *[]TraumtechPaasWorkloadsV1ServiceSecret   `json:"secrets,omitempty"`
 	Variables       *[]TraumtechPaasWorkloadsV1ServiceVariable `json:"variables,omitempty"`
-}
-
-// TraumtechPaasWorkloadsV1ServiceRoute defines model for traumtech.paas_workloads.v1.ServiceRoute.
-type TraumtechPaasWorkloadsV1ServiceRoute struct {
-	Prefix      *string `json:"prefix,omitempty"`
-	ServiceName *string `json:"service_name,omitempty"`
-	UpdatedAt   *string `json:"updated_at,omitempty"`
-	ZoneSlug    *string `json:"zone_slug,omitempty"`
 }
 
 // TraumtechPaasWorkloadsV1ServiceSecret defines model for traumtech.paas_workloads.v1.ServiceSecret.
@@ -601,36 +518,14 @@ type TraumtechPaasWorkloadsV1ServiceVariable struct {
 	Value *string `json:"value,omitempty"`
 }
 
-// TraumtechPaasWorkloadsV1SetDomainZoneHostResponse defines model for traumtech.paas_workloads.v1.SetDomainZoneHostResponse.
-type TraumtechPaasWorkloadsV1SetDomainZoneHostResponse struct {
-	Zone *TraumtechPaasWorkloadsV1DomainZone `json:"zone,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1SetServiceReplicasResponse defines model for traumtech.paas_workloads.v1.SetServiceReplicasResponse.
 type TraumtechPaasWorkloadsV1SetServiceReplicasResponse struct {
 	Config *TraumtechPaasWorkloadsV1ServiceConfig `json:"config,omitempty"`
 }
 
-// TraumtechPaasWorkloadsV1SetServiceRouteResponse defines model for traumtech.paas_workloads.v1.SetServiceRouteResponse.
-type TraumtechPaasWorkloadsV1SetServiceRouteResponse struct {
-	Addresses *[]TraumtechPaasWorkloadsV1ServiceAddress `json:"addresses,omitempty"`
-	Route     *TraumtechPaasWorkloadsV1ServiceRoute     `json:"route,omitempty"`
-}
-
 // TraumtechPaasWorkloadsV1SetServiceVariablesResponse defines model for traumtech.paas_workloads.v1.SetServiceVariablesResponse.
 type TraumtechPaasWorkloadsV1SetServiceVariablesResponse struct {
 	Config *TraumtechPaasWorkloadsV1ServiceConfig `json:"config,omitempty"`
-}
-
-// CreateDomainZoneJSONBody defines parameters for CreateDomainZone.
-type CreateDomainZoneJSONBody struct {
-	Name *string `json:"name,omitempty"`
-	Slug *string `json:"slug,omitempty"`
-}
-
-// SetDomainZoneHostJSONBody defines parameters for SetDomainZoneHost.
-type SetDomainZoneHostJSONBody struct {
-	BaseHost *string `json:"base_host,omitempty"`
 }
 
 // CreateScmConnectionJSONBody defines parameters for CreateScmConnection.
@@ -676,12 +571,6 @@ type AdoptServiceRepositoryJSONBody struct {
 	RepoName *string `json:"repo_name,omitempty"`
 }
 
-// SetServiceRouteJSONBody defines parameters for SetServiceRoute.
-type SetServiceRouteJSONBody struct {
-	Prefix   *string `json:"prefix,omitempty"`
-	ZoneSlug *string `json:"zone_slug,omitempty"`
-}
-
 // PublishVersionJSONBody defines parameters for PublishVersion.
 type PublishVersionJSONBody struct {
 	Branch         *string                             `json:"branch,omitempty"`
@@ -694,12 +583,6 @@ type PublishVersionJSONBody struct {
 type ListVersionsPageParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
-
-// CreateDomainZoneJSONRequestBody defines body for CreateDomainZone for application/json ContentType.
-type CreateDomainZoneJSONRequestBody CreateDomainZoneJSONBody
-
-// SetDomainZoneHostJSONRequestBody defines body for SetDomainZoneHost for application/json ContentType.
-type SetDomainZoneHostJSONRequestBody SetDomainZoneHostJSONBody
 
 // CreateScmConnectionJSONRequestBody defines body for CreateScmConnection for application/json ContentType.
 type CreateScmConnectionJSONRequestBody CreateScmConnectionJSONBody
@@ -721,9 +604,6 @@ type SetServiceVariablesJSONRequestBody SetServiceVariablesJSONBody
 
 // AdoptServiceRepositoryJSONRequestBody defines body for AdoptServiceRepository for application/json ContentType.
 type AdoptServiceRepositoryJSONRequestBody AdoptServiceRepositoryJSONBody
-
-// SetServiceRouteJSONRequestBody defines body for SetServiceRoute for application/json ContentType.
-type SetServiceRouteJSONRequestBody SetServiceRouteJSONBody
 
 // PublishVersionJSONRequestBody defines body for PublishVersion for application/json ContentType.
 type PublishVersionJSONRequestBody PublishVersionJSONBody
@@ -807,89 +687,41 @@ type ClientInterface interface {
 	// Corresponds with GET /v2/clusters (the `ListClusters` operationId).
 	ListClusters(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListDatabaseServers Organization database servers
+	// ListDatabaseServers Database servers of the owner
 	//
 	// Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 	ListDatabaseServers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListDomainZones Organization domain zones
-	//
-	// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
-	ListDomainZones(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateDomainZoneWithBody Create an organization domain zone
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-	CreateDomainZoneWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateDomainZone Create an organization domain zone
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-	CreateDomainZone(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteDomainZone Delete an unused domain zone
-	//
-	// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
-	DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteDomainZoneHost Remove the base host of a zone
-	//
-	// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
-	DeleteDomainZoneHost(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetDomainZoneHostWithBody Set the base host of a zone
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHostWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetDomainZoneHost Set the base host of a zone
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHost(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListScmConnections Organization connections to code hostings
+	// ListScmConnections SCM connections of the owner
 	//
 	// Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 	ListScmConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateScmConnectionWithBody Complete connecting the organization to a code hosting
+	// CreateScmConnectionWithBody Complete connecting to a code hosting
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnectionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateScmConnection Complete connecting the organization to a code hosting
+	// CreateScmConnection Complete connecting to a code hosting
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnection(ctx context.Context, body CreateScmConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateScmInstallIntent Start connecting the organization to a code hosting
+	// CreateScmInstallIntent Start connecting to a code hosting
 	//
 	// Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 	CreateScmInstallIntent(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListScmRepositories Repositories available to the organization connections
+	// ListScmRepositories Repositories available to the owner connections
 	//
 	// Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 	ListScmRepositories(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListServiceRoutes Organization service routes from both sources
-	//
-	// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
-	ListServiceRoutes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListServices Organization services
+	// ListServices Services of the owner
 	//
 	// Corresponds with GET /v2/services (the `ListServices` operationId).
 	ListServices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1018,30 +850,6 @@ type ClientInterface interface {
 	// Corresponds with GET /v2/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
 	ListServiceRepositoryBranches(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteServiceRoute Remove the service route
-	//
-	// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
-	DeleteServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetServiceRoute Service addresses: the assigned route and routes declared by deployed versions
-	//
-	// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
-	GetServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetServiceRouteWithBody Assign the service a prefix in a domain zone
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-	SetServiceRouteWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SetServiceRoute Assign the service a prefix in a domain zone
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-	SetServiceRoute(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListVersions Versions of a service
 	//
 	// Corresponds with GET /v2/services/{service_id}/versions (the `ListVersions` operationId).
@@ -1082,7 +890,7 @@ func (c *Client) ListClusters(ctx context.Context, reqEditors ...RequestEditorFn
 	return c.Client.Do(req)
 }
 
-// ListDatabaseServers Organization database servers
+// ListDatabaseServers Database servers of the owner
 //
 // Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 func (c *Client) ListDatabaseServers(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1097,120 +905,7 @@ func (c *Client) ListDatabaseServers(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// ListDomainZones Organization domain zones
-//
-// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
-func (c *Client) ListDomainZones(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListDomainZonesRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDomainZoneWithBody Create an organization domain zone
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-func (c *Client) CreateDomainZoneWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDomainZoneRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDomainZone Create an organization domain zone
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-func (c *Client) CreateDomainZone(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDomainZoneRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDomainZone Delete an unused domain zone
-//
-// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
-func (c *Client) DeleteDomainZone(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDomainZoneRequest(c.Server, slug)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDomainZoneHost Remove the base host of a zone
-//
-// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
-func (c *Client) DeleteDomainZoneHost(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDomainZoneHostRequest(c.Server, slug)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetDomainZoneHostWithBody Set the base host of a zone
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-func (c *Client) SetDomainZoneHostWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetDomainZoneHostRequestWithBody(c.Server, slug, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetDomainZoneHost Set the base host of a zone
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-func (c *Client) SetDomainZoneHost(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetDomainZoneHostRequest(c.Server, slug, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListScmConnections Organization connections to code hostings
+// ListScmConnections SCM connections of the owner
 //
 // Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 func (c *Client) ListScmConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1225,7 +920,7 @@ func (c *Client) ListScmConnections(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
-// CreateScmConnectionWithBody Complete connecting the organization to a code hosting
+// CreateScmConnectionWithBody Complete connecting to a code hosting
 //
 // Takes any type of body and a specified content type.
 //
@@ -1242,7 +937,7 @@ func (c *Client) CreateScmConnectionWithBody(ctx context.Context, contentType st
 	return c.Client.Do(req)
 }
 
-// CreateScmConnection Complete connecting the organization to a code hosting
+// CreateScmConnection Complete connecting to a code hosting
 //
 // Takes a body of the `application/json` content type.
 //
@@ -1259,7 +954,7 @@ func (c *Client) CreateScmConnection(ctx context.Context, body CreateScmConnecti
 	return c.Client.Do(req)
 }
 
-// CreateScmInstallIntent Start connecting the organization to a code hosting
+// CreateScmInstallIntent Start connecting to a code hosting
 //
 // Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 func (c *Client) CreateScmInstallIntent(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1274,7 +969,7 @@ func (c *Client) CreateScmInstallIntent(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-// ListScmRepositories Repositories available to the organization connections
+// ListScmRepositories Repositories available to the owner connections
 //
 // Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 func (c *Client) ListScmRepositories(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1289,22 +984,7 @@ func (c *Client) ListScmRepositories(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// ListServiceRoutes Organization service routes from both sources
-//
-// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
-func (c *Client) ListServiceRoutes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListServiceRoutesRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListServices Organization services
+// ListServices Services of the owner
 //
 // Corresponds with GET /v2/services (the `ListServices` operationId).
 func (c *Client) ListServices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1643,70 +1323,6 @@ func (c *Client) ListServiceRepositoryBranches(ctx context.Context, serviceId st
 	return c.Client.Do(req)
 }
 
-// DeleteServiceRoute Remove the service route
-//
-// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
-func (c *Client) DeleteServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteServiceRouteRequest(c.Server, serviceId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetServiceRoute Service addresses: the assigned route and routes declared by deployed versions
-//
-// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
-func (c *Client) GetServiceRoute(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetServiceRouteRequest(c.Server, serviceId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetServiceRouteWithBody Assign the service a prefix in a domain zone
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-func (c *Client) SetServiceRouteWithBody(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetServiceRouteRequestWithBody(c.Server, serviceId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SetServiceRoute Assign the service a prefix in a domain zone
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-func (c *Client) SetServiceRoute(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSetServiceRouteRequest(c.Server, serviceId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ListVersions Versions of a service
 //
 // Corresponds with GET /v2/services/{service_id}/versions (the `ListVersions` operationId).
@@ -1825,188 +1441,6 @@ func NewListDatabaseServersRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewListDomainZonesRequest constructs an http.Request for the ListDomainZones method
-func NewListDomainZonesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/domain-zones")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateDomainZoneRequest calls the generic CreateDomainZone builder with application/json body
-func NewCreateDomainZoneRequest(server string, body CreateDomainZoneJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateDomainZoneRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateDomainZoneRequestWithBody constructs an http.Request for the CreateDomainZone method, with any body, and a specified content type
-func NewCreateDomainZoneRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/domain-zones")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteDomainZoneRequest constructs an http.Request for the DeleteDomainZone method
-func NewDeleteDomainZoneRequest(server string, slug string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/domain-zones/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDeleteDomainZoneHostRequest constructs an http.Request for the DeleteDomainZoneHost method
-func NewDeleteDomainZoneHostRequest(server string, slug string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/domain-zones/%s/host", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSetDomainZoneHostRequest calls the generic SetDomainZoneHost builder with application/json body
-func NewSetDomainZoneHostRequest(server string, slug string, body SetDomainZoneHostJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSetDomainZoneHostRequestWithBody(server, slug, "application/json", bodyReader)
-}
-
-// NewSetDomainZoneHostRequestWithBody constructs an http.Request for the SetDomainZoneHost method, with any body, and a specified content type
-func NewSetDomainZoneHostRequestWithBody(server string, slug string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/domain-zones/%s/host", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewListScmConnectionsRequest constructs an http.Request for the ListScmConnections method
 func NewListScmConnectionsRequest(server string) (*http.Request, error) {
 	var err error
@@ -2111,33 +1545,6 @@ func NewListScmRepositoriesRequest(server string) (*http.Request, error) {
 	}
 
 	operationPath := fmt.Sprintf("/v2/scm-repositories")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListServiceRoutesRequest constructs an http.Request for the ListServiceRoutes method
-func NewListServiceRoutesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/service-routes")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2789,121 +2196,6 @@ func NewListServiceRepositoryBranchesRequest(server string, serviceId string) (*
 	return req, nil
 }
 
-// NewDeleteServiceRouteRequest constructs an http.Request for the DeleteServiceRoute method
-func NewDeleteServiceRouteRequest(server string, serviceId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/services/%s/route", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetServiceRouteRequest constructs an http.Request for the GetServiceRoute method
-func NewGetServiceRouteRequest(server string, serviceId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/services/%s/route", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSetServiceRouteRequest calls the generic SetServiceRoute builder with application/json body
-func NewSetServiceRouteRequest(server string, serviceId string, body SetServiceRouteJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSetServiceRouteRequestWithBody(server, serviceId, "application/json", bodyReader)
-}
-
-// NewSetServiceRouteRequestWithBody constructs an http.Request for the SetServiceRoute method, with any body, and a specified content type
-func NewSetServiceRouteRequestWithBody(server string, serviceId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "service_id", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v2/services/%s/route", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewListVersionsRequest constructs an http.Request for the ListVersions method
 func NewListVersionsRequest(server string, serviceId string) (*http.Request, error) {
 	var err error
@@ -3097,105 +2389,49 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v2/clusters (the `ListClusters` operationId).
 	ListClustersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListClustersResponse, error)
 
-	// ListDatabaseServersWithResponse Organization database servers
+	// ListDatabaseServersWithResponse Database servers of the owner
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v2/database-servers (the `ListDatabaseServers` operationId).
 	ListDatabaseServersWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDatabaseServersResponse, error)
 
-	// ListDomainZonesWithResponse Organization domain zones
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
-	ListDomainZonesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainZonesResponse, error)
-
-	// CreateDomainZoneWithBodyWithResponse Create an organization domain zone
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-	CreateDomainZoneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error)
-
-	// CreateDomainZoneWithResponse Create an organization domain zone
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-	CreateDomainZoneWithResponse(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error)
-
-	// DeleteDomainZoneWithResponse Delete an unused domain zone
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
-	DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error)
-
-	// DeleteDomainZoneHostWithResponse Remove the base host of a zone
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
-	DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error)
-
-	// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
-
-	// SetDomainZoneHostWithResponse Set the base host of a zone
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-	SetDomainZoneHostWithResponse(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error)
-
-	// ListScmConnectionsWithResponse Organization connections to code hostings
+	// ListScmConnectionsWithResponse SCM connections of the owner
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v2/scm-connections (the `ListScmConnections` operationId).
 	ListScmConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmConnectionsResponse, error)
 
-	// CreateScmConnectionWithBodyWithResponse Complete connecting the organization to a code hosting
+	// CreateScmConnectionWithBodyWithResponse Complete connecting to a code hosting
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnectionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScmConnectionResponse, error)
 
-	// CreateScmConnectionWithResponse Complete connecting the organization to a code hosting
+	// CreateScmConnectionWithResponse Complete connecting to a code hosting
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v2/scm-connections (the `CreateScmConnection` operationId).
 	CreateScmConnectionWithResponse(ctx context.Context, body CreateScmConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScmConnectionResponse, error)
 
-	// CreateScmInstallIntentWithResponse Start connecting the organization to a code hosting
+	// CreateScmInstallIntentWithResponse Start connecting to a code hosting
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v2/scm-connections/install-intent (the `CreateScmInstallIntent` operationId).
 	CreateScmInstallIntentWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*CreateScmInstallIntentResponse, error)
 
-	// ListScmRepositoriesWithResponse Repositories available to the organization connections
+	// ListScmRepositoriesWithResponse Repositories available to the owner connections
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v2/scm-repositories (the `ListScmRepositories` operationId).
 	ListScmRepositoriesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScmRepositoriesResponse, error)
 
-	// ListServiceRoutesWithResponse Organization service routes from both sources
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
-	ListServiceRoutesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListServiceRoutesResponse, error)
-
-	// ListServicesWithResponse Organization services
+	// ListServicesWithResponse Services of the owner
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -3342,34 +2578,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v2/services/{service_id}/repository/branches (the `ListServiceRepositoryBranches` operationId).
 	ListServiceRepositoryBranchesWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*ListServiceRepositoryBranchesResponse, error)
 
-	// DeleteServiceRouteWithResponse Remove the service route
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
-	DeleteServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteServiceRouteResponse, error)
-
-	// GetServiceRouteWithResponse Service addresses: the assigned route and routes declared by deployed versions
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
-	GetServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceRouteResponse, error)
-
-	// SetServiceRouteWithBodyWithResponse Assign the service a prefix in a domain zone
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-	SetServiceRouteWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error)
-
-	// SetServiceRouteWithResponse Assign the service a prefix in a domain zone
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-	SetServiceRouteWithResponse(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error)
-
 	// ListVersionsWithResponse Versions of a service
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -3489,232 +2697,6 @@ func (r ListDatabaseServersResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListDatabaseServersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListDomainZonesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1ListDomainZonesResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListDomainZonesResponse) GetJSON200() *TraumtechPaasWorkloadsV1ListDomainZonesResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListDomainZonesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListDomainZonesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListDomainZonesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListDomainZonesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListDomainZonesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateDomainZoneResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *TraumtechPaasWorkloadsV1CreateDomainZoneResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateDomainZoneResponse) GetJSON201() *TraumtechPaasWorkloadsV1CreateDomainZoneResponse {
-	return r.JSON201
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateDomainZoneResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateDomainZoneResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateDomainZoneResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateDomainZoneResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateDomainZoneResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteDomainZoneResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteDomainZoneResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteDomainZoneResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteDomainZoneResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteDomainZoneResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteDomainZoneResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteDomainZoneHostResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteDomainZoneHostResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteDomainZoneHostResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteDomainZoneHostResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteDomainZoneHostResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteDomainZoneHostResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SetDomainZoneHostResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1SetDomainZoneHostResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SetDomainZoneHostResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetDomainZoneHostResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r SetDomainZoneHostResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r SetDomainZoneHostResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SetDomainZoneHostResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SetDomainZoneHostResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SetDomainZoneHostResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -3907,54 +2889,6 @@ func (r ListScmRepositoriesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListScmRepositoriesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListServiceRoutesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1ListServiceRoutesResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListServiceRoutesResponse) GetJSON200() *TraumtechPaasWorkloadsV1ListServiceRoutesResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListServiceRoutesResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListServiceRoutesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListServiceRoutesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListServiceRoutesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListServiceRoutesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -4667,143 +3601,6 @@ func (r ListServiceRepositoryBranchesResponse) ContentType() string {
 	return ""
 }
 
-type DeleteServiceRouteResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteServiceRouteResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteServiceRouteResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteServiceRouteResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteServiceRouteResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteServiceRouteResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetServiceRouteResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1GetServiceRouteResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetServiceRouteResponse) GetJSON200() *TraumtechPaasWorkloadsV1GetServiceRouteResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetServiceRouteResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetServiceRouteResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetServiceRouteResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetServiceRouteResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetServiceRouteResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SetServiceRouteResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TraumtechPaasWorkloadsV1SetServiceRouteResponse
-	// ApplicationproblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationproblemJSONDefault *CompositionProblemDetails
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SetServiceRouteResponse) GetJSON200() *TraumtechPaasWorkloadsV1SetServiceRouteResponse {
-	return r.JSON200
-}
-
-// GetApplicationproblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r SetServiceRouteResponse) GetApplicationproblemJSONDefault() *CompositionProblemDetails {
-	return r.ApplicationproblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r SetServiceRouteResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SetServiceRouteResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SetServiceRouteResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SetServiceRouteResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListVersionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -4961,7 +3758,7 @@ func (c *ClientWithResponses) ListClustersWithResponse(ctx context.Context, reqE
 	return ParseListClustersResponse(rsp)
 }
 
-// ListDatabaseServersWithResponse Organization database servers
+// ListDatabaseServersWithResponse Database servers of the owner
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -4974,98 +3771,7 @@ func (c *ClientWithResponses) ListDatabaseServersWithResponse(ctx context.Contex
 	return ParseListDatabaseServersResponse(rsp)
 }
 
-// ListDomainZonesWithResponse Organization domain zones
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/domain-zones (the `ListDomainZones` operationId).
-func (c *ClientWithResponses) ListDomainZonesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainZonesResponse, error) {
-	rsp, err := c.ListDomainZones(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListDomainZonesResponse(rsp)
-}
-
-// CreateDomainZoneWithBodyWithResponse Create an organization domain zone
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-func (c *ClientWithResponses) CreateDomainZoneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error) {
-	rsp, err := c.CreateDomainZoneWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateDomainZoneResponse(rsp)
-}
-
-// CreateDomainZoneWithResponse Create an organization domain zone
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/domain-zones (the `CreateDomainZone` operationId).
-func (c *ClientWithResponses) CreateDomainZoneWithResponse(ctx context.Context, body CreateDomainZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDomainZoneResponse, error) {
-	rsp, err := c.CreateDomainZone(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateDomainZoneResponse(rsp)
-}
-
-// DeleteDomainZoneWithResponse Delete an unused domain zone
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/domain-zones/{slug} (the `DeleteDomainZone` operationId).
-func (c *ClientWithResponses) DeleteDomainZoneWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneResponse, error) {
-	rsp, err := c.DeleteDomainZone(ctx, slug, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteDomainZoneResponse(rsp)
-}
-
-// DeleteDomainZoneHostWithResponse Remove the base host of a zone
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/domain-zones/{slug}/host (the `DeleteDomainZoneHost` operationId).
-func (c *ClientWithResponses) DeleteDomainZoneHostWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*DeleteDomainZoneHostResponse, error) {
-	rsp, err := c.DeleteDomainZoneHost(ctx, slug, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteDomainZoneHostResponse(rsp)
-}
-
-// SetDomainZoneHostWithBodyWithResponse Set the base host of a zone
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-func (c *ClientWithResponses) SetDomainZoneHostWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
-	rsp, err := c.SetDomainZoneHostWithBody(ctx, slug, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetDomainZoneHostResponse(rsp)
-}
-
-// SetDomainZoneHostWithResponse Set the base host of a zone
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/domain-zones/{slug}/host (the `SetDomainZoneHost` operationId).
-func (c *ClientWithResponses) SetDomainZoneHostWithResponse(ctx context.Context, slug string, body SetDomainZoneHostJSONRequestBody, reqEditors ...RequestEditorFn) (*SetDomainZoneHostResponse, error) {
-	rsp, err := c.SetDomainZoneHost(ctx, slug, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetDomainZoneHostResponse(rsp)
-}
-
-// ListScmConnectionsWithResponse Organization connections to code hostings
+// ListScmConnectionsWithResponse SCM connections of the owner
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5078,7 +3784,7 @@ func (c *ClientWithResponses) ListScmConnectionsWithResponse(ctx context.Context
 	return ParseListScmConnectionsResponse(rsp)
 }
 
-// CreateScmConnectionWithBodyWithResponse Complete connecting the organization to a code hosting
+// CreateScmConnectionWithBodyWithResponse Complete connecting to a code hosting
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5091,7 +3797,7 @@ func (c *ClientWithResponses) CreateScmConnectionWithBodyWithResponse(ctx contex
 	return ParseCreateScmConnectionResponse(rsp)
 }
 
-// CreateScmConnectionWithResponse Complete connecting the organization to a code hosting
+// CreateScmConnectionWithResponse Complete connecting to a code hosting
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -5104,7 +3810,7 @@ func (c *ClientWithResponses) CreateScmConnectionWithResponse(ctx context.Contex
 	return ParseCreateScmConnectionResponse(rsp)
 }
 
-// CreateScmInstallIntentWithResponse Start connecting the organization to a code hosting
+// CreateScmInstallIntentWithResponse Start connecting to a code hosting
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5117,7 +3823,7 @@ func (c *ClientWithResponses) CreateScmInstallIntentWithResponse(ctx context.Con
 	return ParseCreateScmInstallIntentResponse(rsp)
 }
 
-// ListScmRepositoriesWithResponse Repositories available to the organization connections
+// ListScmRepositoriesWithResponse Repositories available to the owner connections
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5130,20 +3836,7 @@ func (c *ClientWithResponses) ListScmRepositoriesWithResponse(ctx context.Contex
 	return ParseListScmRepositoriesResponse(rsp)
 }
 
-// ListServiceRoutesWithResponse Organization service routes from both sources
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/service-routes (the `ListServiceRoutes` operationId).
-func (c *ClientWithResponses) ListServiceRoutesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListServiceRoutesResponse, error) {
-	rsp, err := c.ListServiceRoutes(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListServiceRoutesResponse(rsp)
-}
-
-// ListServicesWithResponse Organization services
+// ListServicesWithResponse Services of the owner
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -5416,58 +4109,6 @@ func (c *ClientWithResponses) ListServiceRepositoryBranchesWithResponse(ctx cont
 	return ParseListServiceRepositoryBranchesResponse(rsp)
 }
 
-// DeleteServiceRouteWithResponse Remove the service route
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/services/{service_id}/route (the `DeleteServiceRoute` operationId).
-func (c *ClientWithResponses) DeleteServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*DeleteServiceRouteResponse, error) {
-	rsp, err := c.DeleteServiceRoute(ctx, serviceId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteServiceRouteResponse(rsp)
-}
-
-// GetServiceRouteWithResponse Service addresses: the assigned route and routes declared by deployed versions
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/services/{service_id}/route (the `GetServiceRoute` operationId).
-func (c *ClientWithResponses) GetServiceRouteWithResponse(ctx context.Context, serviceId string, reqEditors ...RequestEditorFn) (*GetServiceRouteResponse, error) {
-	rsp, err := c.GetServiceRoute(ctx, serviceId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetServiceRouteResponse(rsp)
-}
-
-// SetServiceRouteWithBodyWithResponse Assign the service a prefix in a domain zone
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-func (c *ClientWithResponses) SetServiceRouteWithBodyWithResponse(ctx context.Context, serviceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error) {
-	rsp, err := c.SetServiceRouteWithBody(ctx, serviceId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetServiceRouteResponse(rsp)
-}
-
-// SetServiceRouteWithResponse Assign the service a prefix in a domain zone
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/services/{service_id}/route (the `SetServiceRoute` operationId).
-func (c *ClientWithResponses) SetServiceRouteWithResponse(ctx context.Context, serviceId string, body SetServiceRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServiceRouteResponse, error) {
-	rsp, err := c.SetServiceRoute(ctx, serviceId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSetServiceRouteResponse(rsp)
-}
-
 // ListVersionsWithResponse Versions of a service
 //
 // Returns a wrapper object for the known response body format(s).
@@ -5569,163 +4210,6 @@ func ParseListDatabaseServersResponse(rsp *http.Response) (*ListDatabaseServersR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TraumtechPaasDatabasesV1ListServersResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListDomainZonesResponse parses an HTTP response from a ListDomainZonesWithResponse call
-func ParseListDomainZonesResponse(rsp *http.Response) (*ListDomainZonesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListDomainZonesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1ListDomainZonesResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateDomainZoneResponse parses an HTTP response from a CreateDomainZoneWithResponse call
-func ParseCreateDomainZoneResponse(rsp *http.Response) (*CreateDomainZoneResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateDomainZoneResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest TraumtechPaasWorkloadsV1CreateDomainZoneResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteDomainZoneResponse parses an HTTP response from a DeleteDomainZoneWithResponse call
-func ParseDeleteDomainZoneResponse(rsp *http.Response) (*DeleteDomainZoneResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteDomainZoneResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteDomainZoneHostResponse parses an HTTP response from a DeleteDomainZoneHostWithResponse call
-func ParseDeleteDomainZoneHostResponse(rsp *http.Response) (*DeleteDomainZoneHostResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteDomainZoneHostResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSetDomainZoneHostResponse parses an HTTP response from a SetDomainZoneHostWithResponse call
-func ParseSetDomainZoneHostResponse(rsp *http.Response) (*SetDomainZoneHostResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SetDomainZoneHostResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1SetDomainZoneHostResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -5858,39 +4342,6 @@ func ParseListScmRepositoriesResponse(rsp *http.Response) (*ListScmRepositoriesR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TraumtechPaasRepositoriesV1ListAvailableRepositoriesResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListServiceRoutesResponse parses an HTTP response from a ListServiceRoutesWithResponse call
-func ParseListServiceRoutesResponse(rsp *http.Response) (*ListServiceRoutesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListServiceRoutesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1ListServiceRoutesResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -6378,101 +4829,6 @@ func ParseListServiceRepositoryBranchesResponse(rsp *http.Response) (*ListServic
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TraumtechPaasRepositoriesV1ListRepositoryBranchesResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteServiceRouteResponse parses an HTTP response from a DeleteServiceRouteWithResponse call
-func ParseDeleteServiceRouteResponse(rsp *http.Response) (*DeleteServiceRouteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteServiceRouteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetServiceRouteResponse parses an HTTP response from a GetServiceRouteWithResponse call
-func ParseGetServiceRouteResponse(rsp *http.Response) (*GetServiceRouteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetServiceRouteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1GetServiceRouteResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest CompositionProblemDetails
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationproblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSetServiceRouteResponse parses an HTTP response from a SetServiceRouteWithResponse call
-func ParseSetServiceRouteResponse(rsp *http.Response) (*SetServiceRouteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SetServiceRouteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TraumtechPaasWorkloadsV1SetServiceRouteResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

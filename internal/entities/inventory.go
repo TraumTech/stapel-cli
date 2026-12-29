@@ -9,15 +9,14 @@ import (
 const PlatformUIURL = "https://stapel.sh"
 
 // Inventory — что заведено на платформе из того, на что ссылается файл
-// сервиса: доменные зоны, СУБД и хранилища (TRA-556).
+// сервиса: СУБД и хранилища (TRA-556).
 type Inventory struct {
-	Zones   []string
 	Servers []string
 }
 
 // MissingReference — файл сервиса ссылается на то, чего на платформе нет.
 type MissingReference struct {
-	// What — чего нет: «domain zone main».
+	// What — чего нет: «database server main».
 	What string
 	// Where — где в файле на это ссылаются: «zone of process "web"».
 	Where string
@@ -33,29 +32,6 @@ func (m MissingReference) String() string {
 // как в файле: зоны процессов, СУБД баз, хранилища бакетов.
 func (d *FormDeclaration) MissingReferences(inventory Inventory) []MissingReference {
 	var missing []MissingReference
-
-	zone := func(name, where string) {
-		if name == "" || slices.Contains(inventory.Zones, name) {
-			return
-		}
-		missing = append(missing, MissingReference{
-			What:   "domain zone " + name,
-			Where:  where,
-			Remedy: "zones are created at " + PlatformUIURL + "/domains",
-		})
-	}
-	for _, p := range d.Processes {
-		zone(p.Zone, fmt.Sprintf("zone of process %q", p.Name))
-		for _, a := range p.Aliases {
-			zone(a.Zone, fmt.Sprintf("zone in aliases of process %q", p.Name))
-		}
-		for _, r := range p.Routes {
-			zone(r.Zone, fmt.Sprintf("zone of port entry %q of process %q", r.Port, p.Name))
-			for _, a := range r.Aliases {
-				zone(a.Zone, fmt.Sprintf("zone in aliases of port entry %q of process %q", r.Port, p.Name))
-			}
-		}
-	}
 
 	server := func(name, where string) {
 		if name == "" || slices.Contains(inventory.Servers, name) {

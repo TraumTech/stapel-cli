@@ -524,7 +524,7 @@ type AdoptServiceRepositoryInputBody struct {
 	// Examples: https://api.stapel.sh/schemas/AdoptServiceRepositoryInputBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// RepoName Name of an existing repository in the connected organization; with several connections — owner/name, to choose which of them to search (REPO-11)
+	// RepoName Name of an existing repository in the connected owner; with several connections — owner/name, to choose which of them to search (REPO-11)
 	RepoName string `json:"repo_name"`
 }
 
@@ -603,7 +603,7 @@ type BucketFormBody struct {
 	// Name Bucket name within the service (kebab-case); an empty string — the unnamed bucket, canonicalized by the platform to default
 	Name string `json:"name"`
 
-	// Server Name of the organization object storage to create the bucket in
+	// Server Name of the owner object storage to create the bucket in
 	Server string `json:"server"`
 
 	// Size How much space the bucket takes in the storage, in Kubernetes units (5Gi; Mi, Gi or Ti)
@@ -887,7 +887,7 @@ type CreateServiceInputBody struct {
 	// Repository Your own repository of the connection with a Dockerfile in the root (owner/name or name): the service is created on top of it, the platform puts the service file and the build pipeline into the stapel-setup branch; database is not applied in this case
 	Repository *string `json:"repository,omitempty"`
 
-	// ScmConnectionId Organization connection to the code hosting to create the repository in; empty — the only connection of the organization (required when there are several)
+	// ScmConnectionId Owner connection to the code hosting to create the repository in; empty — the only connection of the owner (required when there are several)
 	ScmConnectionId *openapi_types.UUID `json:"scm_connection_id,omitempty"`
 
 	// Template Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline. Empty — go. Not applied to your own repository
@@ -905,7 +905,7 @@ type DatabaseFormBody struct {
 	// Name Database name within the service (kebab-case); an empty string — the single unnamed database, canonicalized by the platform to default (DB-07)
 	Name string `json:"name"`
 
-	// Server Deprecated: name of the connected organization database server to create the database in; an empty string — the service gets its own database server, created by the platform
+	// Server Deprecated: name of the connected owner database server to create the database in; an empty string — the service gets its own database server, created by the platform
 	Server string `json:"server"`
 
 	// Variable Variable with the access; empty in the declaration — the default by the template POSTGRES_<NAME>_URL, for the unnamed database — POSTGRES_URL (DB-07)
@@ -939,7 +939,7 @@ type DeployOutputBody struct {
 	// Examples: https://api.stapel.sh/schemas/DeployOutputBody.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// ClusterName Cluster serving the organization placement
+	// ClusterName Cluster serving the owner placement
 	ClusterName string `json:"cluster_name"`
 
 	// DeploymentId Deployment in the service deployment history: it shows the progress by stage
@@ -1149,7 +1149,7 @@ type ObservabilityResponse struct {
 	// Examples: https://api.stapel.sh/schemas/ObservabilityResponse.json
 	Schema *string `json:"$schema,omitempty"`
 
-	// DashboardUrl Address of the service dashboard in Grafana, in the space of its organization
+	// DashboardUrl Address of the service dashboard in Grafana, in the space of its owner
 	DashboardUrl string `json:"dashboard_url"`
 }
 
@@ -1311,13 +1311,10 @@ type ProcessFormBody struct {
 	// Access Access rules of the listening port (TRA-518): with rules, a token-checking proxy is placed in front of the process and paths outside the rules are unavailable; empty — the port is open
 	Access *[]RouteAccessBody `json:"access,omitempty"`
 
-	// Aliases Additional addresses of the main route (TRA-530): the same port, the same access rules and CORS; not set without zone
-	Aliases *[]RouteAliasBody `json:"aliases,omitempty"`
-
 	// Command Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)
 	Command *[]string `json:"command,omitempty"`
 
-	// Cors Sites from which the browser is allowed to use the main route (TRA-524); not set without zone
+	// Cors Sites from which the browser is allowed to use the public entry (TRA-524)
 	Cors *RouteCORSBody `json:"cors,omitempty"`
 
 	// Cpu Default CPU allocation (Kubernetes notation, for example 100m)
@@ -1332,20 +1329,11 @@ type ProcessFormBody struct {
 	// Name Process name (kebab-case)
 	Name string `json:"name"`
 
-	// Ports Internal named ports 'name → number' (DEP-24): available in the cluster under their names, from outside — only through routes; the name listen is reserved for the listening port
+	// Ports Internal named ports 'name → number' (DEP-24): available in the cluster under their names; the name listen is reserved for the listening port
 	Ports *map[string]int64 `json:"ports,omitempty"`
 
-	// Prefix Prefix under the base host of the zone; empty — the base host itself
-	Prefix *string `json:"prefix,omitempty"`
-
-	// Routes Additional entries to internal ports (TRA-509)
-	Routes *[]RouteFormBody `json:"routes,omitempty"`
-
-	// Streaming The main route serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour
+	// Streaming The public entry serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour
 	Streaming *bool `json:"streaming,omitempty"`
-
-	// Zone Organization domain zone by name; empty — no route
-	Zone *string `json:"zone,omitempty"`
 }
 
 // ProcessStatusResponse defines model for ProcessStatusResponse.
@@ -1620,15 +1608,6 @@ type RouteAccessBody struct {
 	Sources *[]string `json:"sources,omitempty"`
 }
 
-// RouteAliasBody defines model for RouteAliasBody.
-type RouteAliasBody struct {
-	// Prefix Prefix under the base host of the zone; empty — the base host itself
-	Prefix *string `json:"prefix,omitempty"`
-
-	// Zone Organization domain zone by name
-	Zone string `json:"zone"`
-}
-
 // RouteCORSBody defines model for RouteCORSBody.
 type RouteCORSBody struct {
 	// Headers Request headers in addition to Authorization and Content-Type
@@ -1636,30 +1615,6 @@ type RouteCORSBody struct {
 
 	// Origins Sites of the form https://host[:port], without a path
 	Origins []string `json:"origins"`
-}
-
-// RouteFormBody defines model for RouteFormBody.
-type RouteFormBody struct {
-	// Access Access rules of the port of this entry (TRA-518)
-	Access *[]RouteAccessBody `json:"access,omitempty"`
-
-	// Aliases Additional addresses of this entry (TRA-530)
-	Aliases *[]RouteAliasBody `json:"aliases,omitempty"`
-
-	// Cors Sites from which the browser is allowed to use this entry (TRA-524)
-	Cors *RouteCORSBody `json:"cors,omitempty"`
-
-	// Port Name of an internal port from ports
-	Port string `json:"port"`
-
-	// Prefix Prefix under the base host of the zone; empty — the base host itself
-	Prefix *string `json:"prefix,omitempty"`
-
-	// Streaming The entry serves streaming responses: no buffering, connection for up to an hour
-	Streaming *bool `json:"streaming,omitempty"`
-
-	// Zone Organization domain zone by name
-	Zone string `json:"zone"`
 }
 
 // ServiceCreationEvent defines model for ServiceCreationEvent.
@@ -2238,7 +2193,7 @@ type ClientInterface interface {
 
 	// DeployVersionWithBody Deploy a service version
 	//
-	// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+	// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2247,7 +2202,7 @@ type ClientInterface interface {
 
 	// DeployVersion Deploy a service version
 	//
-	// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+	// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2263,7 +2218,7 @@ type ClientInterface interface {
 
 	// FollowWorkloadLogs Service output stream
 	//
-	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the organization is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 	//
 	// Corresponds with GET /services/{id}/logs/stream (the `FollowWorkloadLogs` operationId).
 	FollowWorkloadLogs(ctx context.Context, id openapi_types.UUID, params *FollowWorkloadLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2304,7 +2259,7 @@ type ClientInterface interface {
 
 	// AdoptServiceRepositoryWithBody Link an existing repository to a service
 	//
-	// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+	// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -2313,7 +2268,7 @@ type ClientInterface interface {
 
 	// AdoptServiceRepository Link an existing repository to a service
 	//
-	// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+	// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -2419,7 +2374,7 @@ type ClientInterface interface {
 
 	// GetServiceObservability Where to look at service metrics, logs and traces
 	//
-	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service owner with the service already selected. Sign-in to Grafana uses the platform account. The owner has no space yet (it was just created) or Grafana is not connected to the platform — 404.
 	//
 	// Corresponds with GET /services/{serviceID}/observability (the `GetServiceObservability` operationId).
 	GetServiceObservability(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2833,7 +2788,7 @@ func (c *Client) ListServiceDeployments(ctx context.Context, id openapi_types.UU
 
 // DeployVersionWithBody Deploy a service version
 //
-// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2852,7 +2807,7 @@ func (c *Client) DeployVersionWithBody(ctx context.Context, id openapi_types.UUI
 
 // DeployVersion Deploy a service version
 //
-// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2888,7 +2843,7 @@ func (c *Client) GetWorkloadLogs(ctx context.Context, id openapi_types.UUID, par
 
 // FollowWorkloadLogs Service output stream
 //
-// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the organization is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 //
 // Corresponds with GET /services/{id}/logs/stream (the `FollowWorkloadLogs` operationId).
 func (c *Client) FollowWorkloadLogs(ctx context.Context, id openapi_types.UUID, params *FollowWorkloadLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2999,7 +2954,7 @@ func (c *Client) ListProtocols(ctx context.Context, id openapi_types.UUID, reqEd
 
 // AdoptServiceRepositoryWithBody Link an existing repository to a service
 //
-// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 //
 // Takes any type of body and a specified content type.
 //
@@ -3018,7 +2973,7 @@ func (c *Client) AdoptServiceRepositoryWithBody(ctx context.Context, id openapi_
 
 // AdoptServiceRepository Link an existing repository to a service
 //
-// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -3284,7 +3239,7 @@ func (c *Client) ListVersionsPage(ctx context.Context, id openapi_types.UUID, pa
 
 // GetServiceObservability Where to look at service metrics, logs and traces
 //
-// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service owner with the service already selected. Sign-in to Grafana uses the platform account. The owner has no space yet (it was just created) or Grafana is not connected to the platform — 404.
 //
 // Corresponds with GET /services/{serviceID}/observability (the `GetServiceObservability` operationId).
 func (c *Client) GetServiceObservability(ctx context.Context, serviceID openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5621,7 +5576,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeployVersionWithBodyWithResponse Deploy a service version
 	//
-	// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+	// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5630,7 +5585,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeployVersionWithResponse Deploy a service version
 	//
-	// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+	// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5648,7 +5603,7 @@ type ClientWithResponsesInterface interface {
 
 	// FollowWorkloadLogsWithResponse Service output stream
 	//
-	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the organization is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5699,7 +5654,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdoptServiceRepositoryWithBodyWithResponse Link an existing repository to a service
 	//
-	// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+	// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5708,7 +5663,7 @@ type ClientWithResponsesInterface interface {
 
 	// AdoptServiceRepositoryWithResponse Link an existing repository to a service
 	//
-	// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+	// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -5832,7 +5787,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetServiceObservabilityWithResponse Where to look at service metrics, logs and traces
 	//
-	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+	// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service owner with the service already selected. Sign-in to Grafana uses the platform account. The owner has no space yet (it was just created) or Grafana is not connected to the platform — 404.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -8183,7 +8138,7 @@ func (c *ClientWithResponses) ListServiceDeploymentsWithResponse(ctx context.Con
 
 // DeployVersionWithBodyWithResponse Deploy a service version
 //
-// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8198,7 +8153,7 @@ func (c *ClientWithResponses) DeployVersionWithBodyWithResponse(ctx context.Cont
 
 // DeployVersionWithResponse Deploy a service version
 //
-// The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
+// The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8228,7 +8183,7 @@ func (c *ClientWithResponses) GetWorkloadLogsWithResponse(ctx context.Context, i
 
 // FollowWorkloadLogsWithResponse Service output stream
 //
-// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the organization is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -8321,7 +8276,7 @@ func (c *ClientWithResponses) ListProtocolsWithResponse(ctx context.Context, id 
 
 // AdoptServiceRepositoryWithBodyWithResponse Link an existing repository to a service
 //
-// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8336,7 +8291,7 @@ func (c *ClientWithResponses) AdoptServiceRepositoryWithBodyWithResponse(ctx con
 
 // AdoptServiceRepositoryWithResponse Link an existing repository to a service
 //
-// Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.
+// Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8556,7 +8511,7 @@ func (c *ClientWithResponses) ListVersionsPageWithResponse(ctx context.Context, 
 
 // GetServiceObservabilityWithResponse Where to look at service metrics, logs and traces
 //
-// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.
+// Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service owner with the service already selected. Sign-in to Grafana uses the platform account. The owner has no space yet (it was just created) or Grafana is not connected to the platform — 404.
 //
 // Returns a wrapper object for the known response body format(s).
 //

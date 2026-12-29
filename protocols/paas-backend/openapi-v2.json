@@ -39,7 +39,7 @@
     "/v2/database-servers": {
       "get": {
         "operationId": "list-database-servers",
-        "summary": "Organization database servers",
+        "summary": "Database servers of the owner",
         "tags": [
           "databases"
         ],
@@ -67,210 +67,10 @@
         }
       }
     },
-    "/v2/domain-zones": {
-      "get": {
-        "operationId": "list-domain-zones",
-        "summary": "Organization domain zones",
-        "tags": [
-          "domain-zones"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ListDomainZonesResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "operationId": "create-domain-zone",
-        "summary": "Create an organization domain zone",
-        "tags": [
-          "domain-zones"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "slug": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.CreateDomainZoneResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/domain-zones/{slug}": {
-      "delete": {
-        "operationId": "delete-domain-zone",
-        "summary": "Delete an unused domain zone",
-        "tags": [
-          "domain-zones"
-        ],
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/domain-zones/{slug}/host": {
-      "put": {
-        "operationId": "set-domain-zone-host",
-        "summary": "Set the base host of a zone",
-        "tags": [
-          "domain-zones"
-        ],
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "base_host": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetDomainZoneHostResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "operationId": "delete-domain-zone-host",
-        "summary": "Remove the base host of a zone",
-        "tags": [
-          "domain-zones"
-        ],
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v2/scm-connections": {
       "get": {
         "operationId": "list-scm-connections",
-        "summary": "Organization connections to code hostings",
+        "summary": "SCM connections of the owner",
         "tags": [
           "scm"
         ],
@@ -299,7 +99,7 @@
       },
       "post": {
         "operationId": "create-scm-connection",
-        "summary": "Complete connecting the organization to a code hosting",
+        "summary": "Complete connecting to a code hosting",
         "tags": [
           "scm"
         ],
@@ -352,7 +152,7 @@
     "/v2/scm-connections/install-intent": {
       "post": {
         "operationId": "create-scm-install-intent",
-        "summary": "Start connecting the organization to a code hosting",
+        "summary": "Start connecting to a code hosting",
         "tags": [
           "scm"
         ],
@@ -383,7 +183,7 @@
     "/v2/scm-repositories": {
       "get": {
         "operationId": "list-scm-repositories",
-        "summary": "Repositories available to the organization connections",
+        "summary": "Repositories available to the owner connections",
         "tags": [
           "scm"
         ],
@@ -411,41 +211,10 @@
         }
       }
     },
-    "/v2/service-routes": {
-      "get": {
-        "operationId": "list-service-routes",
-        "summary": "Organization service routes from both sources",
-        "tags": [
-          "service-routes"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ListServiceRoutesResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v2/services": {
       "get": {
         "operationId": "list-services",
-        "summary": "Organization services",
+        "summary": "Services of the owner",
         "tags": [
           "services"
         ],
@@ -1153,136 +922,6 @@
         }
       }
     },
-    "/v2/services/{service_id}/route": {
-      "get": {
-        "operationId": "get-service-route",
-        "summary": "Service addresses: the assigned route and routes declared by deployed versions",
-        "tags": [
-          "service-routes"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.GetServiceRouteResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "operationId": "set-service-route",
-        "summary": "Assign the service a prefix in a domain zone",
-        "tags": [
-          "service-routes"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "prefix": {
-                    "type": "string"
-                  },
-                  "zone_slug": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/traumtech.paas_workloads.v1.SetServiceRouteResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "operationId": "delete-service-route",
-        "summary": "Remove the service route",
-        "tags": [
-          "service-routes"
-        ],
-        "parameters": [
-          {
-            "name": "service_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/composition.ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v2/services/{service_id}/versions": {
       "get": {
         "operationId": "list-versions",
@@ -1520,9 +1159,6 @@
           "name": {
             "type": "string"
           },
-          "organization_id": {
-            "type": "string"
-          },
           "owner_id": {
             "type": "string"
           },
@@ -1611,9 +1247,6 @@
           },
           "operator_managed": {
             "type": "boolean"
-          },
-          "organization_id": {
-            "type": "string"
           },
           "owner_id": {
             "type": "string"
@@ -1728,9 +1361,6 @@
             "type": "string",
             "format": "int64"
           },
-          "organization_id": {
-            "type": "string"
-          },
           "owner_id": {
             "type": "string"
           },
@@ -1790,9 +1420,6 @@
             "type": "string"
           },
           "full_name": {
-            "type": "string"
-          },
-          "organization_id": {
             "type": "string"
           },
           "owner_id": {
@@ -2045,12 +1672,6 @@
               "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
             }
           },
-          "aliases": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAlias"
-            }
-          },
           "command": {
             "type": "array",
             "items": {
@@ -2080,20 +1701,8 @@
               "format": "int32"
             }
           },
-          "prefix": {
-            "type": "string"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteForm"
-            }
-          },
           "streaming": {
             "type": "boolean"
-          },
-          "zone": {
-            "type": "string"
           }
         }
       },
@@ -2145,17 +1754,6 @@
           }
         }
       },
-      "traumtech.paas_services.v1.RouteAlias": {
-        "type": "object",
-        "properties": {
-          "prefix": {
-            "type": "string"
-          },
-          "zone": {
-            "type": "string"
-          }
-        }
-      },
       "traumtech.paas_services.v1.RouteCORS": {
         "type": "object",
         "properties": {
@@ -2173,38 +1771,6 @@
           }
         }
       },
-      "traumtech.paas_services.v1.RouteForm": {
-        "type": "object",
-        "properties": {
-          "access": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
-            }
-          },
-          "aliases": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAlias"
-            }
-          },
-          "cors": {
-            "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteCORS"
-          },
-          "port": {
-            "type": "string"
-          },
-          "prefix": {
-            "type": "string"
-          },
-          "streaming": {
-            "type": "boolean"
-          },
-          "zone": {
-            "type": "string"
-          }
-        }
-      },
       "traumtech.paas_services.v1.Service": {
         "type": "object",
         "properties": {
@@ -2212,9 +1778,6 @@
             "type": "string"
           },
           "name": {
-            "type": "string"
-          },
-          "organization_id": {
             "type": "string"
           },
           "owner_id": {
@@ -2325,88 +1888,11 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.CreateDomainZoneResponse": {
-        "type": "object",
-        "properties": {
-          "zone": {
-            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZone"
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.DeclaredRoute": {
-        "type": "object",
-        "properties": {
-          "alias": {
-            "type": "boolean"
-          },
-          "host": {
-            "type": "string"
-          },
-          "port_name": {
-            "type": "string"
-          },
-          "prefix": {
-            "type": "string"
-          },
-          "process_name": {
-            "type": "string"
-          },
-          "service_name": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
-          },
-          "zone_slug": {
-            "type": "string"
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.DomainZone": {
-        "type": "object",
-        "properties": {
-          "base_host": {
-            "type": "string"
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "slug": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.GetServiceConfigResponse": {
         "type": "object",
         "properties": {
           "config": {
             "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceConfig"
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.GetServiceRouteResponse": {
-        "type": "object",
-        "properties": {
-          "addresses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceAddress"
-            }
-          },
-          "declared": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DeclaredRoute"
-            }
-          },
-          "route": {
-            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceRoute"
           }
         }
       },
@@ -2421,47 +1907,11 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.ListDomainZonesResponse": {
-        "type": "object",
-        "properties": {
-          "zones": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZone"
-            }
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.ListServiceRoutesResponse": {
-        "type": "object",
-        "properties": {
-          "declared": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DeclaredRoute"
-            }
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceRoute"
-            }
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.PutServiceSecretResponse": {
         "type": "object",
         "properties": {
           "config": {
             "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceConfig"
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.ServiceAddress": {
-        "type": "object",
-        "properties": {
-          "host": {
-            "type": "string"
           }
         }
       },
@@ -2490,23 +1940,6 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.ServiceRoute": {
-        "type": "object",
-        "properties": {
-          "prefix": {
-            "type": "string"
-          },
-          "service_name": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
-          },
-          "zone_slug": {
-            "type": "string"
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.ServiceSecret": {
         "type": "object",
         "properties": {
@@ -2529,33 +1962,11 @@
           }
         }
       },
-      "traumtech.paas_workloads.v1.SetDomainZoneHostResponse": {
-        "type": "object",
-        "properties": {
-          "zone": {
-            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.DomainZone"
-          }
-        }
-      },
       "traumtech.paas_workloads.v1.SetServiceReplicasResponse": {
         "type": "object",
         "properties": {
           "config": {
             "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceConfig"
-          }
-        }
-      },
-      "traumtech.paas_workloads.v1.SetServiceRouteResponse": {
-        "type": "object",
-        "properties": {
-          "addresses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceAddress"
-            }
-          },
-          "route": {
-            "$ref": "#/components/schemas/traumtech.paas_workloads.v1.ServiceRoute"
           }
         }
       },

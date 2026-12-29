@@ -102,15 +102,6 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 			memory := p.Memory
 			body.Memory = &memory
 		}
-		// Маршрут (DEP-10) едет с версией; префикс без зоны платформа отклонит.
-		if p.Zone != "" {
-			zone := p.Zone
-			body.Zone = &zone
-		}
-		if p.Prefix != "" {
-			prefix := p.Prefix
-			body.Prefix = &prefix
-		}
 		if len(p.Ports) > 0 {
 			ports := make(map[string]int64, len(p.Ports))
 			for name, port := range p.Ports {
@@ -118,10 +109,9 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 			}
 			body.Ports = &ports
 		}
-		body.Streaming, body.Routes = routesBody(p)
+		body.Streaming = streamingBody(p)
 		body.Access = accessBody(p.Access)
 		body.Cors = corsBody(p.CORS)
-		body.Aliases = aliasesBody(p.Aliases)
 		out.Processes = append(out.Processes, body)
 	}
 	return out
@@ -222,14 +212,6 @@ func buildFormToAPI(form *entities.FormDeclaration) *platformapi.BuildFormBody {
 			memory := p.Memory
 			process.Memory = &memory
 		}
-		if p.Zone != "" {
-			zone := p.Zone
-			process.Zone = &zone
-		}
-		if p.Prefix != "" {
-			prefix := p.Prefix
-			process.Prefix = &prefix
-		}
 		if len(p.Ports) > 0 {
 			ports := make(map[string]int64, len(p.Ports))
 			for name, port := range p.Ports {
@@ -237,10 +219,9 @@ func buildFormToAPI(form *entities.FormDeclaration) *platformapi.BuildFormBody {
 			}
 			process.Ports = &ports
 		}
-		process.Streaming, process.Routes = routesBody(p)
+		process.Streaming = streamingBody(p)
 		process.Access = accessBody(p.Access)
 		process.Cors = corsBody(p.CORS)
-		process.Aliases = aliasesBody(p.Aliases)
 		out.Processes = append(out.Processes, process)
 	}
 
@@ -332,51 +313,14 @@ func buildDependenciesToAPI(dependencies []entities.BuildDependency) (*[]platfor
 	return &out, nil
 }
 
-// routesBody — потоковость основного маршрута и дополнительные входы
-// (TRA-509); не объявлены — поля не отправляются.
-func routesBody(p entities.ProcessForm) (*bool, *[]platformapi.RouteFormBody) {
-	var streaming *bool
-	if p.Streaming {
-		streaming = &p.Streaming
-	}
-	if len(p.Routes) == 0 {
-		return streaming, nil
-	}
-	routes := make([]platformapi.RouteFormBody, 0, len(p.Routes))
-	for _, r := range p.Routes {
-		route := platformapi.RouteFormBody{Port: r.Port, Zone: r.Zone}
-		if r.Prefix != "" {
-			prefix := r.Prefix
-			route.Prefix = &prefix
-		}
-		if r.Streaming {
-			on := true
-			route.Streaming = &on
-		}
-		route.Access = accessBody(r.Access)
-		route.Cors = corsBody(r.CORS)
-		route.Aliases = aliasesBody(r.Aliases)
-		routes = append(routes, route)
-	}
-	return streaming, &routes
-}
-
-// aliasesBody — дополнительные адреса входа (TRA-530); не объявлены — поле
+// streamingBody — потоковость публичного входа (TRA-509); не объявлена — поле
 // не отправляется.
-func aliasesBody(in []entities.RouteAlias) *[]platformapi.RouteAliasBody {
-	if len(in) == 0 {
+func streamingBody(p entities.ProcessForm) *bool {
+	if !p.Streaming {
 		return nil
 	}
-	out := make([]platformapi.RouteAliasBody, 0, len(in))
-	for _, a := range in {
-		alias := platformapi.RouteAliasBody{Zone: a.Zone}
-		if a.Prefix != "" {
-			prefix := a.Prefix
-			alias.Prefix = &prefix
-		}
-		out = append(out, alias)
-	}
-	return &out
+	on := true
+	return &on
 }
 
 // corsBody — CORS входа (TRA-524); не объявлен — поле не отправляется.

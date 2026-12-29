@@ -1,5 +1,5 @@
 // Package inventoryhttp — выходной адаптер: что заведено на платформе
-// (доменные зоны, СУБД и хранилища) для сверки файла сервиса (TRA-556).
+// (СУБД и хранилища) для сверки файла сервиса (TRA-556).
 // Только чтение.
 package inventoryhttp
 
@@ -27,17 +27,6 @@ func New(baseURL string, httpClient *http.Client) (*Source, error) {
 
 func (s *Source) Inventory(ctx context.Context) (*entities.Inventory, error) {
 	inventory := &entities.Inventory{}
-
-	zones, err := s.v2.ListDomainZonesWithResponse(ctx)
-	if err != nil {
-		return nil, platformhttp.RequestError(err)
-	}
-	if zones.StatusCode() != http.StatusOK || zones.JSON200 == nil {
-		return nil, platformhttp.StatusError(zones.StatusCode(), zones.Status(), zones.Body)
-	}
-	for _, z := range platformapiv2.Value(zones.JSON200.Zones) {
-		inventory.Zones = append(inventory.Zones, platformapiv2.Value(z.Slug))
-	}
 
 	servers, err := s.v2.ListDatabaseServersWithResponse(ctx)
 	if err != nil {

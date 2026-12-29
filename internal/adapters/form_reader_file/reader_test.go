@@ -22,9 +22,6 @@ listen = 9090
 command = ["./app", "serve"]
 cpu = "100m"
 memory = "128Mi"
-zone = "main"
-prefix = "api"
-
 [processes.ports]
 admin = 4434
 metrics = 8003
@@ -38,7 +35,7 @@ name = "worker"
 	require.NoError(t, err)
 	require.NotNil(t, form)
 	assert.Equal(t, []entities.ProcessForm{
-		{Name: "server", Listen: 9090, Command: []string{"./app", "serve"}, CPU: "100m", Memory: "128Mi", Zone: "main", Prefix: "api", Ports: map[string]int{"admin": 4434, "metrics": 8003}},
+		{Name: "server", Listen: 9090, Command: []string{"./app", "serve"}, CPU: "100m", Memory: "128Mi", Ports: map[string]int{"admin": 4434, "metrics": 8003}},
 		{Name: "worker"},
 	}, form.Processes)
 }
@@ -167,88 +164,14 @@ listen = 9090
 	assert.Equal(t, 2, form.Replicas)
 }
 
-// Дополнительные входы на внутренние порты и потоковость (TRA-509).
-func TestReadFormRoutes(t *testing.T) {
+// Правила доступа и CORS слушающего порта (TRA-518, TRA-524).
+func TestReadFormAccessAndCORS(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
 [[processes]]
 name = "web"
 listen = 8080
 command = ["/app"]
-zone = "nomadvisa"
-prefix = "api"
-
-[processes.ports]
-mcp = 8081
-
-[[processes.routes]]
-port = "mcp"
-zone = "nomadvisa"
-prefix = "mcp"
-streaming = true
-`), 0o644))
-
-	form, err := New().Read(context.Background(), path)
-
-	require.NoError(t, err)
-	require.Len(t, form.Processes, 1)
-	assert.False(t, form.Processes[0].Streaming)
-	assert.Equal(t, []entities.RouteForm{{Port: "mcp", Zone: "nomadvisa", Prefix: "mcp", Streaming: true}}, form.Processes[0].Routes)
-}
-
-// Дополнительные адреса основного и дополнительного входов (TRA-530).
-func TestReadFormAliases(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "paas.toml")
-	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "web"
-listen = 8080
-command = ["/app"]
-zone = "old"
-prefix = "api"
-
-[[processes.aliases]]
-zone = "new"
-prefix = "api"
-
-[[processes.aliases]]
-zone = "new"
-
-[processes.ports]
-mcp = 8081
-
-[[processes.routes]]
-port = "mcp"
-zone = "old"
-prefix = "mcp"
-
-[[processes.routes.aliases]]
-zone = "new"
-prefix = "mcp"
-`), 0o644))
-
-	form, err := New().Read(context.Background(), path)
-
-	require.NoError(t, err)
-	require.Len(t, form.Processes, 1)
-	assert.Equal(t, []entities.RouteAlias{{Zone: "new", Prefix: "api"}, {Zone: "new"}}, form.Processes[0].Aliases)
-	assert.Equal(t, []entities.RouteForm{{Port: "mcp", Zone: "old", Prefix: "mcp",
-		Aliases: []entities.RouteAlias{{Zone: "new", Prefix: "mcp"}}}}, form.Processes[0].Routes)
-}
-
-// Правила доступа основного и дополнительного входов (TRA-518).
-func TestReadFormAccess(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "paas.toml")
-	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "web"
-listen = 8080
-command = ["/app"]
-zone = "main"
-prefix = "api"
-
-[processes.ports]
-mcp = 8081
 
 [[processes.access]]
 paths = ["/docs", "/schemas/**"]
@@ -256,23 +179,13 @@ methods = ["GET"]
 anonymous = true
 
 [[processes.access]]
-paths = ["/users/*/orders"]
-sources = ["paas"]
-
-[[processes.access]]
 paths = ["/registry/token"]
 methods = ["GET"]
 passthrough = true
 
-[[processes.routes]]
-port = "mcp"
-zone = "main"
-prefix = "mcp"
-
-[[processes.routes.access]]
-paths = ["/**"]
-sources = ["paas"]
-anonymous = true
+[processes.cors]
+origins = ["https://app.example.com"]
+headers = ["traceparent", "X-Request-Id"]
 `), 0o644))
 
 	form, err := New().Read(context.Background(), path)
@@ -281,49 +194,9 @@ anonymous = true
 	require.Len(t, form.Processes, 1)
 	assert.Equal(t, []entities.RouteAccess{
 		{Paths: []string{"/docs", "/schemas/**"}, Methods: []string{"GET"}, Anonymous: true},
-		{Paths: []string{"/users/*/orders"}, Sources: []string{"paas"}},
 		{Paths: []string{"/registry/token"}, Methods: []string{"GET"}, Passthrough: true},
 	}, form.Processes[0].Access)
-	require.Len(t, form.Processes[0].Routes, 1)
-	assert.Equal(t, []entities.RouteAccess{
-		{Paths: []string{"/**"}, Sources: []string{"paas"}, Anonymous: true},
-	}, form.Processes[0].Routes[0].Access)
-}
-
-// CORS основного и дополнительного входов (TRA-524).
-func TestReadFormCORS(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "paas.toml")
-	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "web"
-listen = 8080
-command = ["/app"]
-zone = "main"
-prefix = "api"
-
-[processes.ports]
-mcp = 8081
-
-[processes.cors]
-origins = ["https://app.example.com"]
-headers = ["traceparent", "X-Request-Id"]
-
-[[processes.routes]]
-port = "mcp"
-zone = "main"
-prefix = "mcp"
-
-[processes.routes.cors]
-origins = ["https://agent.example.com"]
-`), 0o644))
-
-	form, err := New().Read(context.Background(), path)
-
-	require.NoError(t, err)
-	require.Len(t, form.Processes, 1)
 	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent", "X-Request-Id"}}, form.Processes[0].CORS)
-	require.Len(t, form.Processes[0].Routes, 1)
-	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://agent.example.com"}}, form.Processes[0].Routes[0].CORS)
 }
 
 // TRA-555/AC-1…AC-3: без явного пути форма берётся из stapel.toml, при его

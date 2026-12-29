@@ -14,7 +14,7 @@
             "type": "string"
           },
           "repo_name": {
-            "description": "Name of an existing repository in the connected organization; with several connections — owner/name, to choose which of them to search (REPO-11)",
+            "description": "Name of an existing repository in the connected owner; with several connections — owner/name, to choose which of them to search (REPO-11)",
             "type": "string"
           }
         },
@@ -176,7 +176,7 @@
             "type": "string"
           },
           "server": {
-            "description": "Name of the organization object storage to create the bucket in",
+            "description": "Name of the owner object storage to create the bucket in",
             "type": "string"
           },
           "size": {
@@ -791,7 +791,7 @@
             "type": "string"
           },
           "scm_connection_id": {
-            "description": "Organization connection to the code hosting to create the repository in; empty — the only connection of the organization (required when there are several)",
+            "description": "Owner connection to the code hosting to create the repository in; empty — the only connection of the owner (required when there are several)",
             "format": "uuid",
             "type": "string"
           },
@@ -824,7 +824,7 @@
             "type": "string"
           },
           "server": {
-            "description": "Deprecated: name of the connected organization database server to create the database in; an empty string — the service gets its own database server, created by the platform",
+            "description": "Deprecated: name of the connected owner database server to create the database in; an empty string — the service gets its own database server, created by the platform",
             "type": "string"
           },
           "variable": {
@@ -884,7 +884,7 @@
             "type": "string"
           },
           "cluster_name": {
-            "description": "Cluster serving the organization placement",
+            "description": "Cluster serving the owner placement",
             "type": "string"
           },
           "deployment_id": {
@@ -1311,7 +1311,7 @@
             "type": "string"
           },
           "dashboard_url": {
-            "description": "Address of the service dashboard in Grafana, in the space of its organization",
+            "description": "Address of the service dashboard in Grafana, in the space of its owner",
             "format": "uri",
             "type": "string"
           }
@@ -1668,13 +1668,6 @@
             },
             "type": "array"
           },
-          "aliases": {
-            "description": "Additional addresses of the main route (TRA-530): the same port, the same access rules and CORS; not set without zone",
-            "items": {
-              "$ref": "#/components/schemas/RouteAliasBody"
-            },
-            "type": "array"
-          },
           "command": {
             "description": "Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)",
             "items": {
@@ -1684,7 +1677,7 @@
           },
           "cors": {
             "$ref": "#/components/schemas/RouteCORSBody",
-            "description": "Sites from which the browser is allowed to use the main route (TRA-524); not set without zone"
+            "description": "Sites from which the browser is allowed to use the public entry (TRA-524)"
           },
           "cpu": {
             "description": "Default CPU allocation (Kubernetes notation, for example 100m)",
@@ -1708,27 +1701,12 @@
               "format": "int64",
               "type": "integer"
             },
-            "description": "Internal named ports 'name → number' (DEP-24): available in the cluster under their names, from outside — only through routes; the name listen is reserved for the listening port",
+            "description": "Internal named ports 'name → number' (DEP-24): available in the cluster under their names; the name listen is reserved for the listening port",
             "type": "object"
           },
-          "prefix": {
-            "description": "Prefix under the base host of the zone; empty — the base host itself",
-            "type": "string"
-          },
-          "routes": {
-            "description": "Additional entries to internal ports (TRA-509)",
-            "items": {
-              "$ref": "#/components/schemas/RouteFormBody"
-            },
-            "type": "array"
-          },
           "streaming": {
-            "description": "The main route serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour",
+            "description": "The public entry serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour",
             "type": "boolean"
-          },
-          "zone": {
-            "description": "Organization domain zone by name; empty — no route",
-            "type": "string"
           }
         },
         "required": [
@@ -2466,23 +2444,6 @@
         ],
         "type": "object"
       },
-      "RouteAliasBody": {
-        "additionalProperties": false,
-        "properties": {
-          "prefix": {
-            "description": "Prefix under the base host of the zone; empty — the base host itself",
-            "type": "string"
-          },
-          "zone": {
-            "description": "Organization domain zone by name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "zone"
-        ],
-        "type": "object"
-      },
       "RouteCORSBody": {
         "additionalProperties": false,
         "properties": {
@@ -2503,50 +2464,6 @@
         },
         "required": [
           "origins"
-        ],
-        "type": "object"
-      },
-      "RouteFormBody": {
-        "additionalProperties": false,
-        "properties": {
-          "access": {
-            "description": "Access rules of the port of this entry (TRA-518)",
-            "items": {
-              "$ref": "#/components/schemas/RouteAccessBody"
-            },
-            "type": "array"
-          },
-          "aliases": {
-            "description": "Additional addresses of this entry (TRA-530)",
-            "items": {
-              "$ref": "#/components/schemas/RouteAliasBody"
-            },
-            "type": "array"
-          },
-          "cors": {
-            "$ref": "#/components/schemas/RouteCORSBody",
-            "description": "Sites from which the browser is allowed to use this entry (TRA-524)"
-          },
-          "port": {
-            "description": "Name of an internal port from ports",
-            "type": "string"
-          },
-          "prefix": {
-            "description": "Prefix under the base host of the zone; empty — the base host itself",
-            "type": "string"
-          },
-          "streaming": {
-            "description": "The entry serves streaming responses: no buffering, connection for up to an hour",
-            "type": "boolean"
-          },
-          "zone": {
-            "description": "Organization domain zone by name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "port",
-          "zone"
         ],
         "type": "object"
       },
@@ -3067,12 +2984,12 @@
         "operationId": "get-database-server-backups",
         "parameters": [
           {
-            "description": "Organization database server created by the platform in a cluster",
+            "description": "Owner database server created by the platform in a cluster",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Organization database server created by the platform in a cluster",
+              "description": "Owner database server created by the platform in a cluster",
               "format": "uuid",
               "type": "string"
             }
@@ -3110,12 +3027,12 @@
         "operationId": "enable-database-server-backups",
         "parameters": [
           {
-            "description": "Organization database server created by the platform in a cluster",
+            "description": "Owner database server created by the platform in a cluster",
             "in": "path",
             "name": "id",
             "required": true,
             "schema": {
-              "description": "Organization database server created by the platform in a cluster",
+              "description": "Owner database server created by the platform in a cluster",
               "format": "uuid",
               "type": "string"
             }
@@ -3868,7 +3785,7 @@
         ]
       },
       "post": {
-        "description": "The platform generates manifests from the spec and applies them to the cluster of the organization (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.",
+        "description": "The platform generates manifests from the spec and applies them to the cluster of the owner (DEP-04): the service namespace, registry credentials, a Deployment and a Service. Either a version is deployed (legacy path) or a build — then the deployment itself creates the version and publishes the build contract to it (DEP-19). The progress of an accepted deployment by stage is in the service deployment history (list-service-deployments). Idempotent: a repeat brings the cluster to the same state; nothing is deployed without a spec.",
         "operationId": "deploy-version",
         "parameters": [
           {
@@ -3994,7 +3911,7 @@
     },
     "/services/{id}/logs/stream": {
       "get": {
-        "description": "Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the organization is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.",
+        "description": "Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.",
         "operationId": "follow-workload-logs",
         "parameters": [
           {
@@ -4387,7 +4304,7 @@
     },
     "/services/{id}/repository": {
       "post": {
-        "description": "Links an existing repository of the connected organization to a service created before repositories were created automatically (REPO-02). Linking is one-time.",
+        "description": "Links an existing repository of the connected owner to a service created before repositories were created automatically (REPO-02). Linking is one-time.",
         "operationId": "adopt-service-repository",
         "parameters": [
           {
@@ -5162,16 +5079,16 @@
     },
     "/services/{serviceID}/observability": {
       "get": {
-        "description": "Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service organization with the service already selected. Sign-in to Grafana uses the platform account. The organization has no space yet (it was just created) or Grafana is not connected to the platform — 404.",
+        "description": "Address of the ready-made service dashboard in Grafana (TRA-609): it opens in the space of the service owner with the service already selected. Sign-in to Grafana uses the platform account. The owner has no space yet (it was just created) or Grafana is not connected to the platform — 404.",
         "operationId": "get-service-observability",
         "parameters": [
           {
-            "description": "Organization service",
+            "description": "Owner service",
             "in": "path",
             "name": "serviceID",
             "required": true,
             "schema": {
-              "description": "Organization service",
+              "description": "Owner service",
               "format": "uuid",
               "type": "string"
             }

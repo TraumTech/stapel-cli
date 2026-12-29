@@ -61,7 +61,7 @@ var checkedManifest = &entities.Manifest{Service: &entities.ManifestService{Name
 func TestCheckServiceFile_NotSignedInSkipsPlatform(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "svc", Zone: "nowhere"}},
+		Processes: []entities.ProcessForm{{Name: "svc"}},
 	})
 
 	result, err := f.run(false)
@@ -76,11 +76,11 @@ func TestCheckServiceFile_NotSignedInSkipsPlatform(t *testing.T) {
 func TestCheckServiceFile_AllReferencesExist(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "svc", Zone: "main"}},
+		Processes: []entities.ProcessForm{{Name: "svc"}},
 		Databases: []entities.DatabaseForm{{Name: "main", Server: "pg"}},
 	})
 	f.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"svc"}).Return(map[string]string{"svc": "id"}, nil)
-	f.inventory.inventory = entities.Inventory{Zones: []string{"main"}, Servers: []string{"pg"}}
+	f.inventory.inventory = entities.Inventory{Servers: []string{"pg"}}
 
 	result, err := f.run(true)
 
@@ -93,15 +93,12 @@ func TestCheckServiceFile_AllReferencesExist(t *testing.T) {
 func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{
-			Name: "svc", Zone: "main",
-			Routes: []entities.RouteForm{{Port: "admin", Zone: "inner"}},
-		}},
+		Processes: []entities.ProcessForm{{Name: "svc"}},
 		Databases: []entities.DatabaseForm{{Name: "main", Server: "pg"}},
 		Buckets:   []entities.BucketForm{{Name: "files", Server: "s3"}},
 	})
 	f.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"svc"}).Return(map[string]string{}, nil)
-	f.inventory.inventory = entities.Inventory{Zones: []string{"main"}, Servers: []string{"pg"}}
+	f.inventory.inventory = entities.Inventory{Servers: []string{"pg"}}
 
 	result, err := f.run(true)
 
@@ -112,12 +109,10 @@ func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 	}
 	assert.Equal(t, []string{
 		"service svc (name in [service]) — not found on the platform; services are created at https://stapel.sh",
-		`domain zone inner (zone of port entry "admin" of process "svc") — not found on the platform; zones are created at https://stapel.sh/domains`,
 		`database server or storage s3 (server of bucket "files") — not found on the platform; database servers and storages are connected at https://stapel.sh/databases`,
 	}, lines)
 }
 
-// TRA-556/AC-6: файла нет — сказано, какой ожидается и где.
 func TestCheckServiceFile_MissingFile(t *testing.T) {
 	f := newCheckFixture(t)
 	require.NoError(t, os.Remove(f.path))

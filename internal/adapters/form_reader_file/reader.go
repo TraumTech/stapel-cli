@@ -20,17 +20,6 @@ func New() *Reader {
 	return &Reader{}
 }
 
-func aliasForms(in []servicefile.Alias) []entities.RouteAlias {
-	if len(in) == 0 {
-		return nil
-	}
-	out := make([]entities.RouteAlias, 0, len(in))
-	for _, a := range in {
-		out = append(out, entities.RouteAlias(a))
-	}
-	return out
-}
-
 func accessForms(in []servicefile.Access) []entities.RouteAccess {
 	if len(in) == 0 {
 		return nil
@@ -73,18 +62,10 @@ func (r *Reader) Read(_ context.Context, path string) (*entities.FormDeclaration
 			Command:   p.Command,
 			CPU:       p.CPU,
 			Memory:    p.Memory,
-			Zone:      p.Zone,
-			Prefix:    p.Prefix,
 			Ports:     p.Ports,
 			Streaming: p.Streaming,
 			Access:    accessForms(p.Access),
 			CORS:      entities.RouteCORS(p.CORS),
-			Aliases:   aliasForms(p.Aliases),
-		}
-		for _, r := range p.Routes {
-			process.Routes = append(process.Routes, entities.RouteForm{
-				Port: r.Port, Zone: r.Zone, Prefix: r.Prefix, Streaming: r.Streaming, Access: accessForms(r.Access), CORS: entities.RouteCORS(r.CORS), Aliases: aliasForms(r.Aliases),
-			})
 		}
 		declaration.Processes = append(declaration.Processes, process)
 	}

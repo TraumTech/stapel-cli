@@ -57,7 +57,7 @@ func (c *Command) run(ctx context.Context, cmd *cli.Command) error {
 	}
 	if result.PlatformSkipped {
 		fmt.Fprintf(out, "✓ %s: the file is fine (service %s)\n", result.Path, result.Service)
-		fmt.Fprintln(out, "  Validation against the platform skipped: not signed in. Sign in — `stapel auth login` — and the command will check that the service, domain zones and database servers or storages from the file exist on the platform.")
+		fmt.Fprintln(out, "  Validation against the platform skipped: not signed in. Sign in — `stapel auth login` — and the command will check that the service and database servers or storages from the file exist on the platform.")
 	} else {
 		fmt.Fprintf(out, "✓ %s: the file is fine (service %s); everything it refers to exists on the platform\n", result.Path, result.Service)
 	}

@@ -40,35 +40,20 @@ type FormVariable struct {
 }
 
 // ProcessForm — один процесс сервиса. Listen 0 — воркер (ничего не слушает).
-// Zone/Prefix — маршрут слушающего процесса (DEP-10): адрес объявляется в
-// манифесте и едет с версией, а не назначается в интерфейсе.
 type ProcessForm struct {
 	Name    string
 	Listen  int
 	Command []string
 	CPU     string
 	Memory  string
-	Zone    string
-	Prefix  string
 	// Ports — внутренние именованные порты (DEP-24); правила — у платформы.
 	Ports map[string]int
-	// Streaming — основной маршрут отдаёт потоковые ответы (TRA-509).
+	// Streaming — публичный вход отдаёт потоковые ответы (TRA-509).
 	Streaming bool
-	// Routes — дополнительные входы на внутренние порты (TRA-509).
-	Routes []RouteForm
 	// Access — правила доступа слушающего порта (TRA-518); правила — у платформы.
 	Access []RouteAccess
-	// CORS — сайты, с которых браузеру разрешён основной маршрут (TRA-524).
+	// CORS — сайты, с которых браузеру разрешён публичный вход (TRA-524).
 	CORS RouteCORS
-	// Aliases — дополнительные адреса основного маршрута (TRA-530).
-	Aliases []RouteAlias
-}
-
-// RouteAlias — ещё один адрес того же входа: тот же порт, те же правила
-// доступа и CORS; правила — у платформы.
-type RouteAlias struct {
-	Zone   string
-	Prefix string
 }
 
 // RouteCORS — CORS входа: сайты и заголовки запроса сверх Authorization и
@@ -87,18 +72,6 @@ type RouteAccess struct {
 	Sources     []string
 	Anonymous   bool
 	Passthrough bool
-}
-
-// RouteForm — дополнительный вход процесса: внутренний порт по имени из
-// Ports публикуется по своему адресу в зоне.
-type RouteForm struct {
-	Port      string
-	Zone      string
-	Prefix    string
-	Streaming bool
-	Access    []RouteAccess
-	CORS      RouteCORS
-	Aliases   []RouteAlias
 }
 
 // Build — сборка ветки на платформе (DEP-18): артефакт сборки.

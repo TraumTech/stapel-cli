@@ -70,8 +70,8 @@ enabled = true
 		{Line: 1, Key: "servise", Hint: "did you mean service"},
 		{Line: 4, Key: "processes.lisen", Hint: "did you mean listen"},
 		{Line: 5, Key: "processes.replicas", Hint: "key replicas is set in the file root"},
-		{Line: 6, Key: "processes.bogus", Hint: "allowed keys here: name, listen, command, cpu, memory, zone, prefix, ports, streaming, routes, access, cors, aliases"},
-		{Line: 9, Key: "processes.routes.prot", Hint: "did you mean port"},
+		{Line: 6, Key: "processes.bogus", Hint: "allowed keys here: name, listen, command, cpu, memory, ports, streaming, access, cors"},
+		{Line: 8, Key: "processes.routes", Section: true, Hint: "allowed keys here: name, listen, command, cpu, memory, ports, streaming, access, cors"},
 		{Line: 11, Key: "metrics", Section: true, Hint: "allowed keys here: service, protocols, destination, dependencies, processes, databases, buckets, variables, replicas"},
 	}, keys)
 }
