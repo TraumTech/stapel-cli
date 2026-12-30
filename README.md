@@ -14,7 +14,7 @@ CLI платформы Stapel. Раньше команда называлась 
 архитектуру (Apple Silicon / Intel), скачивает актуальный релиз и ставит бинарь:
 
 ```sh
-curl -fsSL https://api.stapel.sh/cli/install.sh | sh
+curl -fsSL https://cli.stapel.sh | sh
 ```
 
 Ставится без `sudo` в `~/.local/bin` (каталог переопределяется переменной
