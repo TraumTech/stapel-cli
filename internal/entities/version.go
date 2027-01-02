@@ -18,12 +18,25 @@ type Version struct {
 	CreatedAt time.Time
 }
 
-// VersionForm — форма сервиса из файла сервиса (DEP-02): набор процессов, из
-// которых платформа сгенерирует манифесты выкатки. Публикуется вместе с
-// версией и адресом образа; правила валидации — у платформы, CLI только
-// собирает и передаёт.
+// VersionForm — форма сервиса из файла сервиса (DEP-02): один безымянный
+// процесс, из которого платформа сгенерирует манифесты выкатки. Публикуется
+// вместе с версией и адресом образа; правила валидации — у платформы, CLI
+// только собирает и передаёт.
 type VersionForm struct {
-	Processes []ProcessForm
+	// Listen 0 — воркер (ничего не слушает).
+	Listen int
+	// Command пуст — команда самого образа.
+	Command []string
+	CPU     string
+	Memory  string
+	// Ports — внутренние именованные порты (DEP-24); правила — у платформы.
+	Ports map[string]int
+	// Streaming — публичный вход отдаёт потоковые ответы (TRA-509).
+	Streaming bool
+	// Access — правила доступа слушающего порта (TRA-518); правила — у платформы.
+	Access []RouteAccess
+	// CORS — сайты, с которых браузеру разрешён публичный вход (TRA-524).
+	CORS RouteCORS
 	// Databases/Buckets — потребности в базах и бакетах, объявленные манифестом.
 	Databases []DatabaseForm
 	Buckets   []BucketForm
@@ -37,23 +50,6 @@ type VersionForm struct {
 type FormVariable struct {
 	Name  string
 	Value string
-}
-
-// ProcessForm — один процесс сервиса. Listen 0 — воркер (ничего не слушает).
-type ProcessForm struct {
-	Name    string
-	Listen  int
-	Command []string
-	CPU     string
-	Memory  string
-	// Ports — внутренние именованные порты (DEP-24); правила — у платформы.
-	Ports map[string]int
-	// Streaming — публичный вход отдаёт потоковые ответы (TRA-509).
-	Streaming bool
-	// Access — правила доступа слушающего порта (TRA-518); правила — у платформы.
-	Access []RouteAccess
-	// CORS — сайты, с которых браузеру разрешён публичный вход (TRA-524).
-	CORS RouteCORS
 }
 
 // RouteCORS — CORS входа: сайты и заголовки запроса сверх Authorization и
@@ -128,10 +124,17 @@ func (r VersionRequest) Validate() error {
 	return nil
 }
 
-// FormDeclaration — форма, как она объявлена в файле сервиса: процессы,
-// потребности в базах и бакетах, переменные и число реплик.
+// FormDeclaration — форма, как она объявлена в файле сервиса: единственный
+// процесс, потребности в базах и бакетах, переменные и число реплик.
 type FormDeclaration struct {
-	Processes []ProcessForm
+	Listen    int
+	Command   []string
+	CPU       string
+	Memory    string
+	Ports     map[string]int
+	Streaming bool
+	Access    []RouteAccess
+	CORS      RouteCORS
 	// Databases — потребности в базах (DB-03), как объявлены [[databases]].
 	// Правила объявления и его сверка с подключёнными СУБД — у платформы.
 	Databases []DatabaseForm
@@ -165,7 +168,14 @@ type DatabaseForm struct {
 // есть, без слияния и переопределений.
 func (d *FormDeclaration) Resolve() *VersionForm {
 	form := &VersionForm{
-		Processes: d.Processes,
+		Listen:    d.Listen,
+		Command:   d.Command,
+		CPU:       d.CPU,
+		Memory:    d.Memory,
+		Ports:     d.Ports,
+		Streaming: d.Streaming,
+		Access:    d.Access,
+		CORS:      d.CORS,
 		Databases: d.Databases,
 		Buckets:   d.Buckets,
 		Replicas:  d.Replicas,

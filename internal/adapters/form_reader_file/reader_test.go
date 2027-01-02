@@ -16,28 +16,27 @@ func TestReadForm(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "server"
 listen = 9090
 command = ["./app", "serve"]
 cpu = "100m"
 memory = "128Mi"
-[processes.ports]
+streaming = true
+
+[ports]
 admin = 4434
 metrics = 8003
-
-[[processes]]
-name = "worker"
 `), 0o644))
 
 	form, err := New().Read(context.Background(), path)
 
 	require.NoError(t, err)
 	require.NotNil(t, form)
-	assert.Equal(t, []entities.ProcessForm{
-		{Name: "server", Listen: 9090, Command: []string{"./app", "serve"}, CPU: "100m", Memory: "128Mi", Ports: map[string]int{"admin": 4434, "metrics": 8003}},
-		{Name: "worker"},
-	}, form.Processes)
+	assert.Equal(t, 9090, form.Listen)
+	assert.Equal(t, []string{"./app", "serve"}, form.Command)
+	assert.Equal(t, "100m", form.CPU)
+	assert.Equal(t, "128Mi", form.Memory)
+	assert.Equal(t, map[string]int{"admin": 4434, "metrics": 8003}, form.Ports)
+	assert.True(t, form.Streaming)
 }
 
 // Отсутствие paas.toml — штатная ветка «формы нет», не ошибка.
@@ -51,16 +50,16 @@ func TestReadFormMissingFile(t *testing.T) {
 func TestReadFormBadTOML(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
-	require.NoError(t, os.WriteFile(path, []byte("[[processes"), 0o644))
+	require.NoError(t, os.WriteFile(path, []byte("[ports"), 0o644))
 
 	_, err := New().Read(context.Background(), path)
 
 	assert.Error(t, err)
 }
 
-// Единый манифест: paas.toml без [[processes]] (только [service]/deps) — это
-// «формы нет», а не пустая форма, требующая образ.
-func TestReadFormManifestWithoutProcesses(t *testing.T) {
+// Единый манифест: paas.toml без полей процесса и значений формы (только
+// [service]/deps) — это «формы нет», а не пустая форма, требующая образ.
+func TestReadFormManifestWithoutForm(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte("[service]\nname = \"svc\"\n"), 0o644))
@@ -77,8 +76,6 @@ func TestReadFormDatabases(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "server"
 listen = 9090
 
 [[databases]]
@@ -97,6 +94,7 @@ variable = "REPORTS_DSN"
 
 	require.NoError(t, err)
 	require.NotNil(t, declaration)
+	assert.Equal(t, 9090, declaration.Listen)
 	assert.Equal(t, []entities.DatabaseForm{
 		{Name: "main", Engine: "postgres", Server: "paas-postgres"},
 		{Name: "reports", Engine: "postgres", Server: "paas-postgres", Variable: "REPORTS_DSN"},
@@ -109,8 +107,6 @@ func TestReadFormBuckets(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "server"
 listen = 9090
 
 [[buckets]]
@@ -139,14 +135,11 @@ func TestReadFormVariablesAndReplicas(t *testing.T) {
 	path := filepath.Join(dir, "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
 replicas = 2
+listen = 9090
 
 [variables]
 LOG_LEVEL = "warn"
 REGION = "ru"
-
-[[processes]]
-name = "server"
-listen = 9090
 `), 0o600))
 
 	declaration, err := New().Read(context.Background(), path)
@@ -162,28 +155,27 @@ listen = 9090
 		{Name: "REGION", Value: "ru"},
 	}, form.Variables)
 	assert.Equal(t, 2, form.Replicas)
+	assert.Equal(t, 9090, form.Listen)
 }
 
 // Правила доступа и CORS слушающего порта (TRA-518, TRA-524).
 func TestReadFormAccessAndCORS(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "paas.toml")
 	require.NoError(t, os.WriteFile(path, []byte(`
-[[processes]]
-name = "web"
 listen = 8080
 command = ["/app"]
 
-[[processes.access]]
+[[access]]
 paths = ["/docs", "/schemas/**"]
 methods = ["GET"]
 anonymous = true
 
-[[processes.access]]
+[[access]]
 paths = ["/registry/token"]
 methods = ["GET"]
 passthrough = true
 
-[processes.cors]
+[cors]
 origins = ["https://app.example.com"]
 headers = ["traceparent", "X-Request-Id"]
 `), 0o644))
@@ -191,19 +183,19 @@ headers = ["traceparent", "X-Request-Id"]
 	form, err := New().Read(context.Background(), path)
 
 	require.NoError(t, err)
-	require.Len(t, form.Processes, 1)
+	require.NotNil(t, form)
 	assert.Equal(t, []entities.RouteAccess{
 		{Paths: []string{"/docs", "/schemas/**"}, Methods: []string{"GET"}, Anonymous: true},
 		{Paths: []string{"/registry/token"}, Methods: []string{"GET"}, Passthrough: true},
-	}, form.Processes[0].Access)
-	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent", "X-Request-Id"}}, form.Processes[0].CORS)
+	}, form.Access)
+	assert.Equal(t, entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent", "X-Request-Id"}}, form.CORS)
 }
 
 // TRA-555/AC-1…AC-3: без явного пути форма берётся из stapel.toml, при его
 // отсутствии — из прежнего paas.toml.
 func TestReadFormResolvesServiceFile(t *testing.T) {
 	form := func(name string) []byte {
-		return []byte("[[processes]]\nname = \"" + name + "\"\ncommand = [\"/app\"]\n")
+		return []byte("cpu = \"" + name + "\"\ncommand = [\"/app\"]\n")
 	}
 	cases := map[string]struct {
 		files map[string]string
@@ -216,13 +208,13 @@ func TestReadFormResolvesServiceFile(t *testing.T) {
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
 			t.Chdir(t.TempDir())
-			for file, process := range tc.files {
-				require.NoError(t, os.WriteFile(file, form(process), 0o644))
+			for file, cpu := range tc.files {
+				require.NoError(t, os.WriteFile(file, form(cpu), 0o644))
 			}
 			got, err := New().Read(context.Background(), "")
 			require.NoError(t, err)
 			require.NotNil(t, got)
-			assert.Equal(t, tc.want, got.Processes[0].Name)
+			assert.Equal(t, tc.want, got.CPU)
 		})
 	}
 }
@@ -237,10 +229,10 @@ func TestReadFormNoServiceFile(t *testing.T) {
 // TRA-554/AC-1: незнакомый ключ формы — ошибка чтения, а не молчаливый пропуск.
 func TestReadFormUnknownKey(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "paas.toml")
-	require.NoError(t, os.WriteFile(path, []byte("[[processes]]\nname = \"server\"\nreplicas = 2\n"), 0o644))
+	require.NoError(t, os.WriteFile(path, []byte("listen = 8080\nbogus = true\n"), 0o644))
 
 	_, err := New().Read(context.Background(), path)
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "line 3: processes.replicas — key replicas is set in the file root")
+	assert.Contains(t, err.Error(), "line 2: bogus — allowed keys here:")
 }

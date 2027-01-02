@@ -18,7 +18,7 @@ func unknownKeys(t *testing.T, source string) []UnknownKey {
 
 // TRA-554/AC-1, AC-2: незнакомый ключ — ошибка с ключом, строкой и подсказкой.
 func TestDecodeUnknownKeyNamesLineAndSuggestion(t *testing.T) {
-	source := "replica = 2\n\n[[processes]]\nname = \"server\"\n"
+	source := "replica = 2\n\nlisten = 8080\n"
 
 	_, err := Decode("stapel.toml", []byte(source))
 
@@ -40,9 +40,24 @@ func TestDecodeUnknownSection(t *testing.T) {
 	assert.Len(t, unknownKeys(t, source), 1)
 }
 
-// Секции окружений удалены из формата: файл с [env.*] отклоняется как незнакомый.
+// Массив процессов удалён из формата: файл с [[processes]] отклоняется как
+// незнакомая секция (TRA-671/AC-1).
+func TestDecodeRejectsProcessesSection(t *testing.T) {
+	source := "[[processes]]\nname = \"server\"\nlisten = 8080\n"
+
+	_, err := Decode("stapel.toml", []byte(source))
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "section [processes]")
+	keys := unknownKeys(t, source)
+	require.Len(t, keys, 1)
+	assert.True(t, keys[0].Section)
+	assert.Equal(t, "processes", keys[0].Key)
+}
+
+// Секции окружений удалены из формата: файл с [env.*] отклоняется как незнакомая.
 func TestDecodeRejectsEnvironmentSection(t *testing.T) {
-	source := "[[processes]]\nname = \"server\"\n\n[env.prod]\nreplicas = 2\n"
+	source := "listen = 8080\n\n[env.prod]\nreplicas = 2\n"
 
 	_, err := Decode("stapel.toml", []byte(source))
 
@@ -54,25 +69,26 @@ func TestDecodeRejectsEnvironmentSection(t *testing.T) {
 func TestDecodeReportsEveryUnknownKey(t *testing.T) {
 	keys := unknownKeys(t, `servise = "x"
 
-[[processes]]
 lisen = 8080
-replicas = 2
 bogus = true
 
-[[processes.routes]]
-prot = "admin"
+[cors]
+bogus = true
 
-[metrics]
+[[access]]
+bogus = true
+
+[left]
 enabled = true
 `)
 
 	assert.Equal(t, []UnknownKey{
 		{Line: 1, Key: "servise", Hint: "did you mean service"},
-		{Line: 4, Key: "processes.lisen", Hint: "did you mean listen"},
-		{Line: 5, Key: "processes.replicas", Hint: "key replicas is set in the file root"},
-		{Line: 6, Key: "processes.bogus", Hint: "allowed keys here: name, listen, command, cpu, memory, ports, streaming, access, cors"},
-		{Line: 8, Key: "processes.routes", Section: true, Hint: "allowed keys here: name, listen, command, cpu, memory, ports, streaming, access, cors"},
-		{Line: 11, Key: "metrics", Section: true, Hint: "allowed keys here: service, protocols, destination, dependencies, processes, databases, buckets, variables, replicas"},
+		{Line: 3, Key: "lisen", Hint: "did you mean listen"},
+		{Line: 4, Key: "bogus", Hint: "allowed keys here: service, protocols, destination, dependencies, listen, command, cpu, memory, ports, streaming, access, cors, databases, buckets, variables, replicas"},
+		{Line: 7, Key: "cors.bogus", Hint: "allowed keys here: origins, headers"},
+		{Line: 10, Key: "access.bogus", Hint: "allowed keys here: paths, methods, sources, anonymous, passthrough"},
+		{Line: 12, Key: "left", Section: true, Hint: "allowed keys here: service, protocols, destination, dependencies, listen, command, cpu, memory, ports, streaming, access, cors, databases, buckets, variables, replicas"},
 	}, keys)
 }
 
@@ -80,6 +96,7 @@ enabled = true
 func TestDecodeAcceptsFreeNames(t *testing.T) {
 	file, err := Decode("stapel.toml", []byte(`
 replicas = 2
+listen = 8080
 
 [variables]
 ANY_NAME = "v"
@@ -87,11 +104,7 @@ ANY_NAME = "v"
 [service]
 name = "svc"
 
-[[processes]]
-name = "server"
-listen = 8080
-
-[processes.ports]
+[ports]
 anything = 9000
 `))
 
@@ -99,15 +112,17 @@ anything = 9000
 	assert.Equal(t, "svc", file.Service.Name)
 	assert.Equal(t, 2, file.Replicas)
 	assert.Equal(t, map[string]string{"ANY_NAME": "v"}, file.Variables)
-	assert.Equal(t, map[string]int{"anything": 9000}, file.Processes[0].Ports)
+	require.NotNil(t, file.Listen)
+	assert.Equal(t, 8080, *file.Listen)
+	assert.Equal(t, map[string]int{"anything": 9000}, file.Ports)
 }
 
 func TestDecodeWrongValueType(t *testing.T) {
 	for source, want := range map[string]string{
-		"[[processes]]\nlisten = \"8080\"\n":   "stapel.toml: line 2: processes.listen — expected an integer",
-		"[[processes]]\ncommand = \"./app\"\n": "stapel.toml: line 2: processes.command — expected a list of strings",
-		"[variables]\nA = 1\n":                 "stapel.toml: line 2: variables.A — expected a quoted string",
-		"processes = 1\n":                      "stapel.toml: line 1: processes — expected a list of sections [[...]]",
+		"listen = \"8080\"\n":   "stapel.toml: line 1: listen — expected an integer",
+		"command = \"./app\"\n": "stapel.toml: line 1: command — expected a list of strings",
+		"[variables]\nA = 1\n":  "stapel.toml: line 2: variables.A — expected a quoted string",
+		"ports = 1\n":           "stapel.toml: line 1: ports — expected a section",
 	} {
 		_, err := Decode("stapel.toml", []byte(source))
 		assert.EqualError(t, err, want)
@@ -115,7 +130,7 @@ func TestDecodeWrongValueType(t *testing.T) {
 }
 
 func TestDecodeBrokenSyntaxNamesLine(t *testing.T) {
-	_, err := Decode("stapel.toml", []byte("[service]\nname = \"a\"\n[[processes\n"))
+	_, err := Decode("stapel.toml", []byte("[service]\nname = \"a\"\n[cors\n"))
 
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "stapel.toml is not valid TOML: line 3")

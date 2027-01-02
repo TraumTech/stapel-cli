@@ -49,25 +49,20 @@ func (r *Reader) Read(_ context.Context, path string) (*entities.FormDeclaration
 	}
 
 	// Файл сервиса — единый манифест (CLI-22): файл есть у каждого сервиса, но
-	// форма — только у объявивших процессы. Нет процессов — нет формы.
-	if len(file.Processes) == 0 {
+	// форма — только у объявивших поля процесса или значения формы.
+	if !file.HasForm() {
 		return nil, nil
 	}
 
-	declaration := &entities.FormDeclaration{}
-	for _, p := range file.Processes {
-		process := entities.ProcessForm{
-			Name:      p.Name,
-			Listen:    p.Listen,
-			Command:   p.Command,
-			CPU:       p.CPU,
-			Memory:    p.Memory,
-			Ports:     p.Ports,
-			Streaming: p.Streaming,
-			Access:    accessForms(p.Access),
-			CORS:      entities.RouteCORS(p.CORS),
-		}
-		declaration.Processes = append(declaration.Processes, process)
+	declaration := &entities.FormDeclaration{
+		Listen:    derefInt(file.Listen),
+		Command:   file.Command,
+		CPU:       file.CPU,
+		Memory:    file.Memory,
+		Ports:     file.Ports,
+		Streaming: file.Streaming,
+		Access:    accessForms(file.Access),
+		CORS:      entities.RouteCORS(file.CORS),
 	}
 	for _, d := range file.Databases {
 		declaration.Databases = append(declaration.Databases, entities.DatabaseForm{
@@ -88,4 +83,11 @@ func (r *Reader) Read(_ context.Context, path string) (*entities.FormDeclaration
 	}
 	declaration.Replicas = file.Replicas
 	return declaration, nil
+}
+
+func derefInt(v *int) int {
+	if v == nil {
+		return 0
+	}
+	return *v
 }

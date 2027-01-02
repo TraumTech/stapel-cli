@@ -181,15 +181,12 @@ func NewServiceFile(service string, port int) SetupFile {
 		Purpose: "service file",
 		Content: fmt.Sprintf(`# stapel.toml — the service file for the platform: the name the service is registered under and
 # what it listens on. The platform takes the start command from the image (ENTRYPOINT and CMD
-# of the Dockerfile); the command field is only needed when several processes are started
-# from one image.
+# of the Dockerfile); command overrides it when the image has no start command.
+listen = %d
+
 [service]
 name = %q
-
-[[processes]]
-name = %q
-listen = %d
-`, service, service, port),
+`, port, service),
 	}
 }
 

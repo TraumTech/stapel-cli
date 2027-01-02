@@ -70,7 +70,9 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 	if form == nil {
 		return nil
 	}
-	out := &platformapi.VersionFormBody{Processes: make([]platformapi.ProcessFormBody, 0, len(form.Processes))}
+	out := &platformapi.VersionFormBody{}
+	fillFormFields(&out.ListenPort, &out.Command, &out.Cpu, &out.Memory, &out.Ports, &out.Streaming, &out.Access, &out.Cors,
+		form.Listen, form.Command, form.CPU, form.Memory, form.Ports, form.Streaming, form.Access, form.CORS)
 	if len(form.Variables) > 0 {
 		variables := make([]platformapi.FormVariableBody, 0, len(form.Variables))
 		for _, v := range form.Variables {
@@ -84,37 +86,40 @@ func formToAPI(form *entities.VersionForm) *platformapi.VersionFormBody {
 	}
 	out.Databases = databasesToAPI(form.Databases)
 	out.Buckets = bucketsToAPI(form.Buckets)
-	for _, p := range form.Processes {
-		body := platformapi.ProcessFormBody{Name: p.Name}
-		if p.Listen != 0 {
-			port := int64(p.Listen)
-			body.ListenPort = &port
-		}
-		if len(p.Command) > 0 {
-			command := p.Command
-			body.Command = &command
-		}
-		if p.CPU != "" {
-			cpu := p.CPU
-			body.Cpu = &cpu
-		}
-		if p.Memory != "" {
-			memory := p.Memory
-			body.Memory = &memory
-		}
-		if len(p.Ports) > 0 {
-			ports := make(map[string]int64, len(p.Ports))
-			for name, port := range p.Ports {
-				ports[name] = int64(port)
-			}
-			body.Ports = &ports
-		}
-		body.Streaming = streamingBody(p)
-		body.Access = accessBody(p.Access)
-		body.Cors = corsBody(p.CORS)
-		out.Processes = append(out.Processes, body)
-	}
 	return out
+}
+
+// fillFormFields переносит поля единственного процесса в тело контракта.
+func fillFormFields(listenPort **int64, command **[]string, cpu, memory **string, ports **map[string]int64, streaming **bool,
+	access **[]platformapi.RouteAccessBody, cors **platformapi.RouteCORSBody,
+	listen int, cmd []string, cpuValue, memoryValue string, portsValue map[string]int, streamingValue bool,
+	accessValue []entities.RouteAccess, corsValue entities.RouteCORS) {
+	if listen != 0 {
+		port := int64(listen)
+		*listenPort = &port
+	}
+	if len(cmd) > 0 {
+		*command = &cmd
+	}
+	if cpuValue != "" {
+		*cpu = &cpuValue
+	}
+	if memoryValue != "" {
+		*memory = &memoryValue
+	}
+	if len(portsValue) > 0 {
+		portsMap := make(map[string]int64, len(portsValue))
+		for name, port := range portsValue {
+			portsMap[name] = int64(port)
+		}
+		*ports = &portsMap
+	}
+	if streamingValue {
+		on := true
+		*streaming = &on
+	}
+	*access = accessBody(accessValue)
+	*cors = corsBody(corsValue)
 }
 
 func mapVersion(v *platformapi.VersionResponse) *entities.Version {
@@ -193,37 +198,9 @@ func buildFormToAPI(form *entities.FormDeclaration) *platformapi.BuildFormBody {
 	if form == nil {
 		return nil
 	}
-	out := &platformapi.BuildFormBody{Processes: []platformapi.ProcessFormBody{}}
-	for _, p := range form.Processes {
-		process := platformapi.ProcessFormBody{Name: p.Name}
-		if p.Listen != 0 {
-			port := int64(p.Listen)
-			process.ListenPort = &port
-		}
-		if len(p.Command) > 0 {
-			command := p.Command
-			process.Command = &command
-		}
-		if p.CPU != "" {
-			cpu := p.CPU
-			process.Cpu = &cpu
-		}
-		if p.Memory != "" {
-			memory := p.Memory
-			process.Memory = &memory
-		}
-		if len(p.Ports) > 0 {
-			ports := make(map[string]int64, len(p.Ports))
-			for name, port := range p.Ports {
-				ports[name] = int64(port)
-			}
-			process.Ports = &ports
-		}
-		process.Streaming = streamingBody(p)
-		process.Access = accessBody(p.Access)
-		process.Cors = corsBody(p.CORS)
-		out.Processes = append(out.Processes, process)
-	}
+	out := &platformapi.BuildFormBody{}
+	fillFormFields(&out.ListenPort, &out.Command, &out.Cpu, &out.Memory, &out.Ports, &out.Streaming, &out.Access, &out.Cors,
+		form.Listen, form.Command, form.CPU, form.Memory, form.Ports, form.Streaming, form.Access, form.CORS)
 
 	// Базы (DB-03) — в порядке объявления: он и так детерминирован файлом.
 	out.Databases = databasesToAPI(form.Databases)
@@ -311,16 +288,6 @@ func buildDependenciesToAPI(dependencies []entities.BuildDependency) (*[]platfor
 		out = append(out, body)
 	}
 	return &out, nil
-}
-
-// streamingBody — потоковость публичного входа (TRA-509); не объявлена — поле
-// не отправляется.
-func streamingBody(p entities.ProcessForm) *bool {
-	if !p.Streaming {
-		return nil
-	}
-	on := true
-	return &on
 }
 
 // corsBody — CORS входа (TRA-524); не объявлен — поле не отправляется.

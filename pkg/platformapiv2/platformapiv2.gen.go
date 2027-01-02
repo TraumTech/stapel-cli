@@ -353,11 +353,18 @@ type TraumtechPaasServicesV1BuildDependency struct {
 
 // TraumtechPaasServicesV1BuildForm defines model for traumtech.paas_services.v1.BuildForm.
 type TraumtechPaasServicesV1BuildForm struct {
-	Buckets   *[]TraumtechPaasServicesV1BucketForm   `json:"buckets,omitempty"`
-	Databases *[]TraumtechPaasServicesV1DatabaseForm `json:"databases,omitempty"`
-	Processes *[]TraumtechPaasServicesV1ProcessForm  `json:"processes,omitempty"`
-	Replicas  *int32                                 `json:"replicas,omitempty"`
-	Variables *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
+	Access     *[]TraumtechPaasServicesV1RouteAccess  `json:"access,omitempty"`
+	Buckets    *[]TraumtechPaasServicesV1BucketForm   `json:"buckets,omitempty"`
+	Command    *[]string                              `json:"command,omitempty"`
+	Cors       *TraumtechPaasServicesV1RouteCORS      `json:"cors,omitempty"`
+	Cpu        *string                                `json:"cpu,omitempty"`
+	Databases  *[]TraumtechPaasServicesV1DatabaseForm `json:"databases,omitempty"`
+	ListenPort *int32                                 `json:"listen_port,omitempty"`
+	Memory     *string                                `json:"memory,omitempty"`
+	Ports      *map[string]int32                      `json:"ports,omitempty"`
+	Replicas   *int32                                 `json:"replicas,omitempty"`
+	Streaming  *bool                                  `json:"streaming,omitempty"`
+	Variables  *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
 }
 
 // TraumtechPaasServicesV1DatabaseForm defines model for traumtech.paas_services.v1.DatabaseForm.
@@ -393,19 +400,6 @@ type TraumtechPaasServicesV1ListVersionsPageResponse struct {
 // TraumtechPaasServicesV1ListVersionsResponse defines model for traumtech.paas_services.v1.ListVersionsResponse.
 type TraumtechPaasServicesV1ListVersionsResponse struct {
 	Versions *[]TraumtechPaasServicesV1Version `json:"versions,omitempty"`
-}
-
-// TraumtechPaasServicesV1ProcessForm defines model for traumtech.paas_services.v1.ProcessForm.
-type TraumtechPaasServicesV1ProcessForm struct {
-	Access     *[]TraumtechPaasServicesV1RouteAccess `json:"access,omitempty"`
-	Command    *[]string                             `json:"command,omitempty"`
-	Cors       *TraumtechPaasServicesV1RouteCORS     `json:"cors,omitempty"`
-	Cpu        *string                               `json:"cpu,omitempty"`
-	ListenPort *int32                                `json:"listen_port,omitempty"`
-	Memory     *string                               `json:"memory,omitempty"`
-	Name       *string                               `json:"name,omitempty"`
-	Ports      *map[string]int32                     `json:"ports,omitempty"`
-	Streaming  *bool                                 `json:"streaming,omitempty"`
 }
 
 // TraumtechPaasServicesV1PublishVersionResponse defines model for traumtech.paas_services.v1.PublishVersionResponse.
@@ -460,11 +454,18 @@ type TraumtechPaasServicesV1Version struct {
 
 // TraumtechPaasServicesV1VersionForm defines model for traumtech.paas_services.v1.VersionForm.
 type TraumtechPaasServicesV1VersionForm struct {
-	Buckets   *[]TraumtechPaasServicesV1BucketForm   `json:"buckets,omitempty"`
-	Databases *[]TraumtechPaasServicesV1DatabaseForm `json:"databases,omitempty"`
-	Processes *[]TraumtechPaasServicesV1ProcessForm  `json:"processes,omitempty"`
-	Replicas  *int32                                 `json:"replicas,omitempty"`
-	Variables *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
+	Access     *[]TraumtechPaasServicesV1RouteAccess  `json:"access,omitempty"`
+	Buckets    *[]TraumtechPaasServicesV1BucketForm   `json:"buckets,omitempty"`
+	Command    *[]string                              `json:"command,omitempty"`
+	Cors       *TraumtechPaasServicesV1RouteCORS      `json:"cors,omitempty"`
+	Cpu        *string                                `json:"cpu,omitempty"`
+	Databases  *[]TraumtechPaasServicesV1DatabaseForm `json:"databases,omitempty"`
+	ListenPort *int32                                 `json:"listen_port,omitempty"`
+	Memory     *string                                `json:"memory,omitempty"`
+	Ports      *map[string]int32                      `json:"ports,omitempty"`
+	Replicas   *int32                                 `json:"replicas,omitempty"`
+	Streaming  *bool                                  `json:"streaming,omitempty"`
+	Variables  *[]TraumtechPaasServicesV1FormVariable `json:"variables,omitempty"`
 }
 
 // TraumtechPaasWorkloadsV1Cluster defines model for traumtech.paas_workloads.v1.Cluster.

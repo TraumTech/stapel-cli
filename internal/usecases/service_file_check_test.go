@@ -61,7 +61,7 @@ var checkedManifest = &entities.Manifest{Service: &entities.ManifestService{Name
 func TestCheckServiceFile_NotSignedInSkipsPlatform(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "svc"}},
+		Listen: 8080,
 	})
 
 	result, err := f.run(false)
@@ -76,7 +76,7 @@ func TestCheckServiceFile_NotSignedInSkipsPlatform(t *testing.T) {
 func TestCheckServiceFile_AllReferencesExist(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "svc"}},
+		Listen:    8080,
 		Databases: []entities.DatabaseForm{{Name: "main", Server: "pg"}},
 	})
 	f.resolver.EXPECT().ResolveIDs(gomock.Any(), []string{"svc"}).Return(map[string]string{"svc": "id"}, nil)
@@ -93,7 +93,7 @@ func TestCheckServiceFile_AllReferencesExist(t *testing.T) {
 func TestCheckServiceFile_NamesEverythingMissing(t *testing.T) {
 	f := newCheckFixture(t)
 	f.file(checkedManifest, &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "svc"}},
+		Listen:    8080,
 		Databases: []entities.DatabaseForm{{Name: "main", Server: "pg"}},
 		Buckets:   []entities.BucketForm{{Name: "files", Server: "s3"}},
 	})

@@ -46,7 +46,7 @@ func TestPublishBuildCarriesDeclaredValues(t *testing.T) {
 	f := newBuildFixture(t)
 	f.expectResolved(nameManifest())
 	declaration := &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Listen:    8080,
 		Variables: map[string]string{"LOG_LEVEL": "info"},
 		Replicas:  2,
 	}
@@ -104,7 +104,7 @@ func TestPublishBuildRejectsFormWithoutImage(t *testing.T) {
 	f := newBuildFixture(t)
 	f.expectResolved(nameManifest())
 	f.forms.EXPECT().Read(gomock.Any(), gomock.Any()).Return(&entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Listen: 8080,
 	}, nil)
 
 	_, err := f.uc.Execute(context.Background(), PublishBuildInput{CommitRevision: "abc123"})

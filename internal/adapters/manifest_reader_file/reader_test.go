@@ -201,7 +201,7 @@ func TestRead_FallsBackToLegacyManifest(t *testing.T) {
 func TestRead_HalfMigratedIsExplicitError(t *testing.T) {
 	dir := t.TempDir()
 	t.Chdir(dir)
-	require.NoError(t, os.WriteFile("paas.toml", []byte("[[processes]]\nname = \"server\"\n"), 0o644))
+	require.NoError(t, os.WriteFile("paas.toml", []byte("listen = 8080\n"), 0o644))
 	require.NoError(t, os.WriteFile("protocols.toml", []byte("[service]\nname = \"svc-old\"\n"), 0o644))
 
 	_, err := manifestreaderfile.New().Read(context.Background(), "")

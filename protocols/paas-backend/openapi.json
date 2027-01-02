@@ -184,7 +184,7 @@
             "type": "string"
           },
           "variable_prefix": {
-            "description": "Prefix of the access variables, computed by the platform: S3_\u003cNAME\u003e, for the unnamed one — S3; the process receives \u003cprefix\u003e_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY, _REGION",
+            "description": "Prefix of the access variables, computed by the platform: S3_<NAME>, for the unnamed one — S3; the process receives <prefix>_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY, _REGION",
             "type": "string"
           }
         },
@@ -262,12 +262,34 @@
       "BuildFormBody": {
         "additionalProperties": false,
         "properties": {
+          "access": {
+            "description": "Access rules of the listening port (TRA-518)",
+            "items": {
+              "$ref": "#/components/schemas/RouteAccessBody"
+            },
+            "type": "array"
+          },
           "buckets": {
             "description": "Buckets the service needs (OBJ-06), as declared in the manifest",
             "items": {
               "$ref": "#/components/schemas/BucketFormBody"
             },
             "type": "array"
+          },
+          "command": {
+            "description": "Container start command; empty — what is set in the image is started",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cors": {
+            "$ref": "#/components/schemas/RouteCORSBody",
+            "description": "Sites from which the browser is allowed to use the public entry (TRA-524)"
+          },
+          "cpu": {
+            "description": "Default CPU allocation (for example 100m)",
+            "type": "string"
           },
           "databases": {
             "description": "Databases the service needs (DB-03), as declared in the manifest",
@@ -276,17 +298,31 @@
             },
             "type": "array"
           },
-          "processes": {
-            "description": "Service processes",
-            "items": {
-              "$ref": "#/components/schemas/ProcessFormBody"
+          "listen_port": {
+            "description": "Port the process listens on; absent — a worker",
+            "format": "int64",
+            "type": "integer"
+          },
+          "memory": {
+            "description": "Default memory allocation (for example 128Mi)",
+            "type": "string"
+          },
+          "ports": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
             },
-            "type": "array"
+            "description": "Internal named ports 'name → number' (DEP-24)",
+            "type": "object"
           },
           "replicas": {
             "description": "Number of replicas declared in the manifest; 0 — not declared",
             "format": "int64",
             "type": "integer"
+          },
+          "streaming": {
+            "description": "The public entry serves streaming responses (TRA-509)",
+            "type": "boolean"
           },
           "variables": {
             "description": "Variables declared in the manifest",
@@ -296,9 +332,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "processes"
-        ],
         "type": "object"
       },
       "BuildResponse": {
@@ -796,10 +829,11 @@
             "type": "string"
           },
           "template": {
-            "description": "Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline. Empty — go. Not applied to your own repository",
+            "description": "Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline; react — a React + TypeScript SPA built with Vite and served by nginx with client-side routing. Empty — go. Not applied to your own repository",
             "enum": [
               "go",
-              "minimal"
+              "minimal",
+              "react"
             ],
             "type": "string"
           }
@@ -828,7 +862,7 @@
             "type": "string"
           },
           "variable": {
-            "description": "Variable with the access; empty in the declaration — the default by the template POSTGRES_\u003cNAME\u003e_URL, for the unnamed database — POSTGRES_URL (DB-07)",
+            "description": "Variable with the access; empty in the declaration — the default by the template POSTGRES_<NAME>_URL, for the unnamed database — POSTGRES_URL (DB-07)",
             "type": "string"
           }
         },
@@ -1658,106 +1692,6 @@
         ],
         "type": "object"
       },
-      "ProcessFormBody": {
-        "additionalProperties": false,
-        "properties": {
-          "access": {
-            "description": "Access rules of the listening port (TRA-518): with rules, a token-checking proxy is placed in front of the process and paths outside the rules are unavailable; empty — the port is open",
-            "items": {
-              "$ref": "#/components/schemas/RouteAccessBody"
-            },
-            "type": "array"
-          },
-          "command": {
-            "description": "Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "cors": {
-            "$ref": "#/components/schemas/RouteCORSBody",
-            "description": "Sites from which the browser is allowed to use the public entry (TRA-524)"
-          },
-          "cpu": {
-            "description": "Default CPU allocation (Kubernetes notation, for example 100m)",
-            "type": "string"
-          },
-          "listen_port": {
-            "description": "Port the process listens on; absent — a worker",
-            "format": "int64",
-            "type": "integer"
-          },
-          "memory": {
-            "description": "Default memory allocation (for example 128Mi)",
-            "type": "string"
-          },
-          "name": {
-            "description": "Process name (kebab-case)",
-            "type": "string"
-          },
-          "ports": {
-            "additionalProperties": {
-              "format": "int64",
-              "type": "integer"
-            },
-            "description": "Internal named ports 'name → number' (DEP-24): available in the cluster under their names; the name listen is reserved for the listening port",
-            "type": "object"
-          },
-          "streaming": {
-            "description": "The public entry serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "type": "object"
-      },
-      "ProcessStatusResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "condition": {
-            "$ref": "#/components/schemas/ProcessConditionResponse"
-          },
-          "desired_replicas": {
-            "format": "int64",
-            "type": "integer"
-          },
-          "image": {
-            "type": "string"
-          },
-          "last_output": {
-            "description": "Latest output lines of the replica showing the problem: for the crashing and port_not_listening states",
-            "items": {
-              "$ref": "#/components/schemas/LogLineResponse"
-            },
-            "type": "array"
-          },
-          "name": {
-            "type": "string"
-          },
-          "pods": {
-            "items": {
-              "$ref": "#/components/schemas/PodStatusResponse"
-            },
-            "type": "array"
-          },
-          "ready_replicas": {
-            "format": "int64",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "name",
-          "image",
-          "desired_replicas",
-          "ready_replicas",
-          "pods",
-          "condition"
-        ],
-        "type": "object"
-      },
       "ProtocolAttributeResponse": {
         "additionalProperties": false,
         "properties": {
@@ -2319,7 +2253,7 @@
           },
           "form": {
             "$ref": "#/components/schemas/VersionFormBody",
-            "description": "Service spec: processes and their resource allocations"
+            "description": "Service spec: process and its resource allocations"
           },
           "image": {
             "description": "Image address of this version",
@@ -2705,12 +2639,34 @@
       "VersionFormBody": {
         "additionalProperties": false,
         "properties": {
+          "access": {
+            "description": "Access rules of the listening port (TRA-518): with rules, a token-checking proxy is placed in front of the process and paths outside the rules are unavailable; empty — the port is open",
+            "items": {
+              "$ref": "#/components/schemas/RouteAccessBody"
+            },
+            "type": "array"
+          },
           "buckets": {
             "description": "Buckets declared in the version manifest",
             "items": {
               "$ref": "#/components/schemas/BucketFormBody"
             },
             "type": "array"
+          },
+          "command": {
+            "description": "Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cors": {
+            "$ref": "#/components/schemas/RouteCORSBody",
+            "description": "Sites from which the browser is allowed to use the public entry (TRA-524)"
+          },
+          "cpu": {
+            "description": "Default CPU allocation (Kubernetes notation, for example 100m)",
+            "type": "string"
           },
           "databases": {
             "description": "Databases declared in the version manifest",
@@ -2719,17 +2675,31 @@
             },
             "type": "array"
           },
-          "processes": {
-            "description": "Service processes",
-            "items": {
-              "$ref": "#/components/schemas/ProcessFormBody"
+          "listen_port": {
+            "description": "Port the process listens on; absent — a worker",
+            "format": "int64",
+            "type": "integer"
+          },
+          "memory": {
+            "description": "Default memory allocation (for example 128Mi)",
+            "type": "string"
+          },
+          "ports": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
             },
-            "type": "array"
+            "description": "Internal named ports 'name → number' (DEP-24): available in the cluster under their names; the name listen is reserved for the listening port",
+            "type": "object"
           },
           "replicas": {
             "description": "Number of replicas declared in the version manifest; 0 — not declared",
             "format": "int64",
             "type": "integer"
+          },
+          "streaming": {
+            "description": "The public entry serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour",
+            "type": "boolean"
           },
           "variables": {
             "description": "Variables declared in the version manifest",
@@ -2739,9 +2709,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "processes"
-        ],
         "type": "object"
       },
       "VersionPageResponse": {
@@ -2881,6 +2848,10 @@
           "message": {
             "type": "string"
           },
+          "next_cursor": {
+            "description": "Opaque cursor of older lines; present in the first lines event when older lines exist",
+            "type": "string"
+          },
           "type": {
             "enum": [
               "lines",
@@ -2912,6 +2883,10 @@
               "$ref": "#/components/schemas/LogLineResponse"
             },
             "type": "array"
+          },
+          "next_cursor": {
+            "description": "Opaque cursor of older lines; absent when there are no older lines",
+            "type": "string"
           }
         },
         "required": [
@@ -2938,8 +2913,15 @@
             },
             "type": "array"
           },
+          "condition": {
+            "$ref": "#/components/schemas/ProcessConditionResponse"
+          },
           "deployed": {
             "type": "boolean"
+          },
+          "desired_replicas": {
+            "format": "int64",
+            "type": "integer"
           },
           "events": {
             "items": {
@@ -2947,16 +2929,34 @@
             },
             "type": "array"
           },
-          "processes": {
+          "image": {
+            "type": "string"
+          },
+          "last_output": {
+            "description": "Latest output lines of the replica showing the problem: for the crashing and port_not_listening states",
             "items": {
-              "$ref": "#/components/schemas/ProcessStatusResponse"
+              "$ref": "#/components/schemas/LogLineResponse"
             },
             "type": "array"
+          },
+          "pods": {
+            "items": {
+              "$ref": "#/components/schemas/PodStatusResponse"
+            },
+            "type": "array"
+          },
+          "ready_replicas": {
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
           "deployed",
-          "processes",
+          "image",
+          "desired_replicas",
+          "ready_replicas",
+          "pods",
+          "condition",
           "events",
           "addresses"
         ],
@@ -2966,7 +2966,7 @@
     "securitySchemes": {
       "serviceToken": {
         "bearerFormat": "JWT",
-        "description": "Platform sign-in JWT (`oauth.stapel.sh`) — the `Authorization: Bearer \u003cJWT\u003e` header. A person gets it by signing in (web UI, `stapel auth login`), CI — with the GitHub Actions run token, agents — by exchanging a personal token (`client_credentials`).",
+        "description": "Platform sign-in JWT (`oauth.stapel.sh`) — the `Authorization: Bearer <JWT>` header. A person gets it by signing in (web UI, `stapel auth login`), CI — with the GitHub Actions run token, agents — by exchanging a personal token (`client_credentials`).",
         "scheme": "bearer",
         "type": "http"
       }
@@ -3840,7 +3840,7 @@
     },
     "/services/{id}/logs": {
       "get": {
-        "description": "Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage.",
+        "description": "Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage. Pass next_cursor as cursor to load older lines; search filters lines by a case-sensitive substring in the storage before the limit is applied.",
         "operationId": "get-workload-logs",
         "parameters": [
           {
@@ -3867,17 +3867,39 @@
             }
           },
           {
-            "description": "How many latest output lines to return",
+            "description": "How many output lines to return",
             "explode": false,
             "in": "query",
             "name": "tail_lines",
             "schema": {
-              "default": 200,
-              "description": "How many latest output lines to return",
+              "default": 100,
+              "description": "How many output lines to return",
               "format": "int64",
               "maximum": 1000,
               "minimum": 1,
               "type": "integer"
+            }
+          },
+          {
+            "description": "Case-sensitive substring of an output line; empty — without filter",
+            "explode": false,
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "description": "Case-sensitive substring of an output line; empty — without filter",
+              "maxLength": 256,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque cursor of older lines: next_cursor of the previous page; empty — latest lines",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "Opaque cursor of older lines: next_cursor of the previous page; empty — latest lines",
+              "maxLength": 4096,
+              "type": "string"
             }
           }
         ],
@@ -3911,7 +3933,7 @@
     },
     "/services/{id}/logs/stream": {
       "get": {
-        "description": "Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.",
+        "description": "Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. search filters both the latest lines and new ones by a case-sensitive substring; the first lines event carries next_cursor for loading older lines. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.",
         "operationId": "follow-workload-logs",
         "parameters": [
           {
@@ -3938,17 +3960,28 @@
             }
           },
           {
-            "description": "How many latest output lines to return",
+            "description": "How many latest output lines to return before the stream",
             "explode": false,
             "in": "query",
             "name": "tail_lines",
             "schema": {
-              "default": 200,
-              "description": "How many latest output lines to return",
+              "default": 100,
+              "description": "How many latest output lines to return before the stream",
               "format": "int64",
               "maximum": 1000,
               "minimum": 1,
               "type": "integer"
+            }
+          },
+          {
+            "description": "Case-sensitive substring of an output line; empty — without filter",
+            "explode": false,
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "description": "Case-sensitive substring of an output line; empty — without filter",
+              "maxLength": 256,
+              "type": "string"
             }
           }
         ],

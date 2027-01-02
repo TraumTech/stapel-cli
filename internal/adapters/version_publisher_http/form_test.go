@@ -13,7 +13,7 @@ import (
 // Объявление баз (DB-03) уезжает как есть: переменная — только если объявлена.
 func TestBuildFormToAPI_Databases(t *testing.T) {
 	form := &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Listen: 8080,
 		Databases: []entities.DatabaseForm{
 			{Name: "main", Engine: "postgres", Server: "paas-postgres"},
 			{Name: "reports", Engine: "postgres", Server: "paas-postgres", Variable: "REPORTS_DSN"},
@@ -33,7 +33,7 @@ func TestBuildFormToAPI_Databases(t *testing.T) {
 // Объявление бакетов (OBJ-06): безымянный бакет остаётся с пустым именем.
 func TestBuildFormToAPI_Buckets(t *testing.T) {
 	form := &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Listen: 8080,
 		Buckets: []entities.BucketForm{
 			{Server: "prod-s3", Size: "20Gi"},
 			{Name: "media", Server: "prod-s3", Size: "5Gi"},
@@ -53,7 +53,7 @@ func TestBuildFormToAPI_Buckets(t *testing.T) {
 // детерминирован.
 func TestBuildFormToAPI_VariablesAndReplicas(t *testing.T) {
 	form := &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Listen:    8080,
 		Variables: map[string]string{"Z_VAR": "z", "A_VAR": "a"},
 		Replicas:  2,
 	}
@@ -70,7 +70,7 @@ func TestBuildFormToAPI_VariablesAndReplicas(t *testing.T) {
 }
 
 func TestBuildFormToAPI_WithoutDatabases(t *testing.T) {
-	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{{Name: "server"}}})
+	body := buildFormToAPI(&entities.FormDeclaration{Listen: 8080})
 
 	assert.Nil(t, body.Databases)
 	assert.Nil(t, body.Buckets)
@@ -80,55 +80,56 @@ func TestBuildFormToAPI_WithoutDatabases(t *testing.T) {
 
 // Потоковость и CORS публичного входа (TRA-509, TRA-524) едут как объявлены.
 func TestBuildFormToAPI_StreamingAndCORS(t *testing.T) {
-	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
-		{Name: "web", Listen: 8080, Streaming: true,
-			CORS: entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent"}}},
-		{Name: "worker"},
-	}})
+	body := buildFormToAPI(&entities.FormDeclaration{
+		Listen:    8080,
+		Streaming: true,
+		CORS:      entities.RouteCORS{Origins: []string{"https://app.example.com"}, Headers: []string{"traceparent"}},
+	})
 
-	require.NotNil(t, body.Processes[0].Streaming)
-	assert.True(t, *body.Processes[0].Streaming)
-	require.NotNil(t, body.Processes[0].Cors)
-	assert.Equal(t, []string{"https://app.example.com"}, body.Processes[0].Cors.Origins)
-	assert.Equal(t, []string{"traceparent"}, *body.Processes[0].Cors.Headers)
-	assert.Nil(t, body.Processes[1].Streaming)
-	assert.Nil(t, body.Processes[1].Cors)
+	require.NotNil(t, body.Streaming)
+	assert.True(t, *body.Streaming)
+	require.NotNil(t, body.Cors)
+	assert.Equal(t, []string{"https://app.example.com"}, body.Cors.Origins)
+	assert.Equal(t, []string{"traceparent"}, *body.Cors.Headers)
 }
 
 // Внутренние именованные порты (DEP-24) едут как есть; без них поле не
-// отправляется — старый edge принял бы лишнее поле за ошибку формы.
+// отправляется.
 func TestBuildFormToAPI_Ports(t *testing.T) {
-	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
-		{Name: "server", Listen: 8080, Ports: map[string]int{"admin": 4434, "metrics": 8003}},
-		{Name: "worker"},
-	}})
+	body := buildFormToAPI(&entities.FormDeclaration{
+		Listen: 8080,
+		Ports:  map[string]int{"admin": 4434, "metrics": 8003},
+	})
 
-	require.NotNil(t, body.Processes[0].Ports)
-	assert.Equal(t, map[string]int64{"admin": 4434, "metrics": 8003}, *body.Processes[0].Ports)
-	assert.Nil(t, body.Processes[1].Ports)
+	require.NotNil(t, body.Ports)
+	assert.Equal(t, map[string]int64{"admin": 4434, "metrics": 8003}, *body.Ports)
+
+	bare := buildFormToAPI(&entities.FormDeclaration{})
+	assert.Nil(t, bare.Ports)
+	assert.Nil(t, bare.ListenPort)
 }
 
 func TestBuildFormToAPI_Access(t *testing.T) {
-	body := buildFormToAPI(&entities.FormDeclaration{Processes: []entities.ProcessForm{
-		{Name: "web", Listen: 8080, Ports: map[string]int{"mcp": 8081},
-			Access: []entities.RouteAccess{
-				{Paths: []string{"/api/**"}, Methods: []string{"GET"}, Sources: []string{"paas"}},
-				{Paths: []string{"/registry/token"}, Passthrough: true},
-			}},
-		{Name: "worker"},
-	}})
+	body := buildFormToAPI(&entities.FormDeclaration{
+		Listen: 8080,
+		Ports:  map[string]int{"mcp": 8081},
+		Access: []entities.RouteAccess{
+			{Paths: []string{"/api/**"}, Methods: []string{"GET"}, Sources: []string{"paas"}},
+			{Paths: []string{"/registry/token"}, Passthrough: true},
+		},
+	})
 
-	require.NotNil(t, body.Processes[0].Access)
-	rule := (*body.Processes[0].Access)[0]
+	require.NotNil(t, body.Access)
+	rule := (*body.Access)[0]
 	assert.Equal(t, []string{"/api/**"}, rule.Paths)
 	assert.Equal(t, []string{"GET"}, *rule.Methods)
 	assert.Equal(t, []string{"paas"}, *rule.Sources)
 	assert.Nil(t, rule.Anonymous)
 	assert.Nil(t, rule.Passthrough, "not declared — the field is not sent")
 
-	passed := (*body.Processes[0].Access)[1]
+	passed := (*body.Access)[1]
 	assert.True(t, *passed.Passthrough)
 	assert.Nil(t, passed.Sources)
 	assert.Nil(t, passed.Anonymous)
-	assert.Nil(t, body.Processes[1].Access, "no rules — the field is not sent")
+	assert.Nil(t, body.Cors, "cors not declared — the field is not sent")
 }

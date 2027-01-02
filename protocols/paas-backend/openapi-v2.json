@@ -1558,11 +1558,29 @@
       "traumtech.paas_services.v1.BuildForm": {
         "type": "object",
         "properties": {
+          "access": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
+            }
+          },
           "buckets": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_services.v1.BucketForm"
             }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cors": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteCORS"
+          },
+          "cpu": {
+            "type": "string"
           },
           "databases": {
             "type": "array",
@@ -1570,15 +1588,26 @@
               "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseForm"
             }
           },
-          "processes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.ProcessForm"
+          "listen_port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "memory": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
             }
           },
           "replicas": {
             "type": "integer",
             "format": "int32"
+          },
+          "streaming": {
+            "type": "boolean"
           },
           "variables": {
             "type": "array",
@@ -1660,49 +1689,6 @@
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_services.v1.Version"
             }
-          }
-        }
-      },
-      "traumtech.paas_services.v1.ProcessForm": {
-        "type": "object",
-        "properties": {
-          "access": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
-            }
-          },
-          "command": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "cors": {
-            "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteCORS"
-          },
-          "cpu": {
-            "type": "string"
-          },
-          "listen_port": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "memory": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "ports": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          "streaming": {
-            "type": "boolean"
           }
         }
       },
@@ -1826,11 +1812,29 @@
       "traumtech.paas_services.v1.VersionForm": {
         "type": "object",
         "properties": {
+          "access": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteAccess"
+            }
+          },
           "buckets": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/traumtech.paas_services.v1.BucketForm"
             }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cors": {
+            "$ref": "#/components/schemas/traumtech.paas_services.v1.RouteCORS"
+          },
+          "cpu": {
+            "type": "string"
           },
           "databases": {
             "type": "array",
@@ -1838,15 +1842,26 @@
               "$ref": "#/components/schemas/traumtech.paas_services.v1.DatabaseForm"
             }
           },
-          "processes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/traumtech.paas_services.v1.ProcessForm"
+          "listen_port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "memory": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
             }
           },
           "replicas": {
             "type": "integer",
             "format": "int32"
+          },
+          "streaming": {
+            "type": "boolean"
           },
           "variables": {
             "type": "array",

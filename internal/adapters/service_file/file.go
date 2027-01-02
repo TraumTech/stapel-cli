@@ -11,7 +11,16 @@ type File struct {
 	Destination  string       `toml:"destination"`
 	Dependencies []Dependency `toml:"dependencies"`
 
-	Processes []Process `toml:"processes"`
+	// Единственный безымянный процесс: его поля лежат на верхнем уровне.
+	// Listen — порт, который слушает процесс; nil — ключ не объявлен (воркер).
+	Listen    *int           `toml:"listen"`
+	Command   []string       `toml:"command"`
+	CPU       string         `toml:"cpu"`
+	Memory    string         `toml:"memory"`
+	Ports     map[string]int `toml:"ports"`
+	Streaming bool           `toml:"streaming"`
+	Access    []Access       `toml:"access"`
+	CORS      CORS           `toml:"cors"`
 	// Databases — потребности в базах (DB-03): [[databases]].
 	Databases []Database `toml:"databases"`
 	// Buckets — потребности в бакетах (OBJ-06): [[buckets]].
@@ -57,24 +66,6 @@ type Database struct {
 	Variable string `toml:"variable"`
 }
 
-type Process struct {
-	Name string `toml:"name"`
-	// listen — порт, который слушает процесс; отсутствие — воркер.
-	Listen  int      `toml:"listen"`
-	Command []string `toml:"command"`
-	CPU     string   `toml:"cpu"`
-	Memory  string   `toml:"memory"`
-	// ports — внутренние именованные порты (DEP-24): [processes.ports]
-	// с парами «имя = номер»; снаружи недоступны, соседям по кластеру — по имени.
-	Ports map[string]int `toml:"ports"`
-	// streaming — публичный вход отдаёт потоковые ответы (TRA-509).
-	Streaming bool `toml:"streaming"`
-	// access — правила доступа слушающего порта (TRA-518).
-	Access []Access `toml:"access"`
-	// cors — сайты, с которых браузеру разрешён публичный вход (TRA-524).
-	CORS CORS `toml:"cors"`
-}
-
 type CORS struct {
 	Origins []string `toml:"origins"`
 	Headers []string `toml:"headers"`
@@ -87,4 +78,13 @@ type Access struct {
 	Anonymous bool     `toml:"anonymous"`
 	// passthrough — вход проверяет сам процесс (TRA-521).
 	Passthrough bool `toml:"passthrough"`
+}
+
+// HasForm — объявлена ли форма сервиса: любое поле процесса или объявленные
+// значения формы. Файл только с [service] и зависимостями — «формы нет».
+func (f *File) HasForm() bool {
+	return f.Listen != nil || len(f.Command) > 0 || f.CPU != "" || f.Memory != "" ||
+		len(f.Ports) > 0 || f.Streaming || len(f.Access) > 0 ||
+		len(f.CORS.Origins) > 0 || len(f.CORS.Headers) > 0 ||
+		len(f.Variables) > 0 || f.Replicas != 0 || len(f.Databases) > 0 || len(f.Buckets) > 0
 }

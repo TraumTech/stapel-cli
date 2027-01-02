@@ -64,7 +64,7 @@ func TestPublishVersionExecute_Success(t *testing.T) {
 // Форма из paas.toml едет с версией вместе с адресом образа (DEP-02).
 func TestPublishVersionExecute_WithForm(t *testing.T) {
 	f := newPublishFixture(t)
-	declaration := &entities.FormDeclaration{Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}}}
+	declaration := &entities.FormDeclaration{Listen: 8080}
 	version := &entities.Version{ID: "ver-1", Number: 8, CommitRevision: "abc123"}
 
 	f.expectResolved()
@@ -140,7 +140,7 @@ func TestPublishVersionExecute_SourceError(t *testing.T) {
 func TestPublishVersionExecute_CarriesDeclaredValues(t *testing.T) {
 	f := newPublishFixture(t)
 	declaration := &entities.FormDeclaration{
-		Processes: []entities.ProcessForm{{Name: "server", Listen: 8080}},
+		Listen:    8080,
 		Databases: []entities.DatabaseForm{{Name: "main", Engine: "postgres"}},
 		Buckets:   []entities.BucketForm{{Name: "media", Server: "s3", Size: "5Gi"}},
 		Variables: map[string]string{"LOG_LEVEL": "warn", "REGION": "ru"},

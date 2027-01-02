@@ -194,6 +194,7 @@ func (e BuildWatchResultStage) Valid() bool {
 const (
 	Go      CreateServiceInputBodyTemplate = "go"
 	Minimal CreateServiceInputBodyTemplate = "minimal"
+	React   CreateServiceInputBodyTemplate = "react"
 )
 
 // Valid indicates whether the value is a known member of the CreateServiceInputBodyTemplate enum.
@@ -202,6 +203,8 @@ func (e CreateServiceInputBodyTemplate) Valid() bool {
 	case Go:
 		return true
 	case Minimal:
+		return true
+	case React:
 		return true
 	default:
 		return false
@@ -643,17 +646,38 @@ type BuildDependencyResponse struct {
 
 // BuildFormBody defines model for BuildFormBody.
 type BuildFormBody struct {
+	// Access Access rules of the listening port (TRA-518)
+	Access *[]RouteAccessBody `json:"access,omitempty"`
+
 	// Buckets Buckets the service needs (OBJ-06), as declared in the manifest
 	Buckets *[]BucketFormBody `json:"buckets,omitempty"`
+
+	// Command Container start command; empty — what is set in the image is started
+	Command *[]string `json:"command,omitempty"`
+
+	// Cors Sites from which the browser is allowed to use the public entry (TRA-524)
+	Cors *RouteCORSBody `json:"cors,omitempty"`
+
+	// Cpu Default CPU allocation (for example 100m)
+	Cpu *string `json:"cpu,omitempty"`
 
 	// Databases Databases the service needs (DB-03), as declared in the manifest
 	Databases *[]DatabaseFormBody `json:"databases,omitempty"`
 
-	// Processes Service processes
-	Processes []ProcessFormBody `json:"processes"`
+	// ListenPort Port the process listens on; absent — a worker
+	ListenPort *int64 `json:"listen_port,omitempty"`
+
+	// Memory Default memory allocation (for example 128Mi)
+	Memory *string `json:"memory,omitempty"`
+
+	// Ports Internal named ports 'name → number' (DEP-24)
+	Ports *map[string]int64 `json:"ports,omitempty"`
 
 	// Replicas Number of replicas declared in the manifest; 0 — not declared
 	Replicas *int64 `json:"replicas,omitempty"`
+
+	// Streaming The public entry serves streaming responses (TRA-509)
+	Streaming *bool `json:"streaming,omitempty"`
 
 	// Variables Variables declared in the manifest
 	Variables *[]FormVariableBody `json:"variables,omitempty"`
@@ -890,11 +914,11 @@ type CreateServiceInputBody struct {
 	// ScmConnectionId Owner connection to the code hosting to create the repository in; empty — the only connection of the owner (required when there are several)
 	ScmConnectionId *openapi_types.UUID `json:"scm_connection_id,omitempty"`
 
-	// Template Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline. Empty — go. Not applied to your own repository
+	// Template Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline; react — a React + TypeScript SPA built with Vite and served by nginx with client-side routing. Empty — go. Not applied to your own repository
 	Template *CreateServiceInputBodyTemplate `json:"template,omitempty"`
 }
 
-// CreateServiceInputBodyTemplate Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline. Empty — go. Not applied to your own repository
+// CreateServiceInputBodyTemplate Template of the new repository: go — a Go service with go vet and go test in the pipeline; minimal — language-agnostic: a Dockerfile with a placeholder, a service file and a build pipeline; react — a React + TypeScript SPA built with Vite and served by nginx with client-side routing. Empty — go. Not applied to your own repository
 type CreateServiceInputBodyTemplate string
 
 // DatabaseFormBody defines model for DatabaseFormBody.
@@ -1306,49 +1330,6 @@ type ProcessConditionResponse struct {
 	State string `json:"state"`
 }
 
-// ProcessFormBody defines model for ProcessFormBody.
-type ProcessFormBody struct {
-	// Access Access rules of the listening port (TRA-518): with rules, a token-checking proxy is placed in front of the process and paths outside the rules are unavailable; empty — the port is open
-	Access *[]RouteAccessBody `json:"access,omitempty"`
-
-	// Command Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)
-	Command *[]string `json:"command,omitempty"`
-
-	// Cors Sites from which the browser is allowed to use the public entry (TRA-524)
-	Cors *RouteCORSBody `json:"cors,omitempty"`
-
-	// Cpu Default CPU allocation (Kubernetes notation, for example 100m)
-	Cpu *string `json:"cpu,omitempty"`
-
-	// ListenPort Port the process listens on; absent — a worker
-	ListenPort *int64 `json:"listen_port,omitempty"`
-
-	// Memory Default memory allocation (for example 128Mi)
-	Memory *string `json:"memory,omitempty"`
-
-	// Name Process name (kebab-case)
-	Name string `json:"name"`
-
-	// Ports Internal named ports 'name → number' (DEP-24): available in the cluster under their names; the name listen is reserved for the listening port
-	Ports *map[string]int64 `json:"ports,omitempty"`
-
-	// Streaming The public entry serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour
-	Streaming *bool `json:"streaming,omitempty"`
-}
-
-// ProcessStatusResponse defines model for ProcessStatusResponse.
-type ProcessStatusResponse struct {
-	Condition       ProcessConditionResponse `json:"condition"`
-	DesiredReplicas int64                    `json:"desired_replicas"`
-	Image           string                   `json:"image"`
-
-	// LastOutput Latest output lines of the replica showing the problem: for the crashing and port_not_listening states
-	LastOutput    *[]LogLineResponse  `json:"last_output,omitempty"`
-	Name          string              `json:"name"`
-	Pods          []PodStatusResponse `json:"pods"`
-	ReadyReplicas int64               `json:"ready_replicas"`
-}
-
 // ProtocolAttributeResponse defines model for ProtocolAttributeResponse.
 type ProtocolAttributeResponse struct {
 	Identity   string  `json:"identity"`
@@ -1543,7 +1524,7 @@ type PublishVersionInputBody struct {
 	// CommitRevision Commit identifier
 	CommitRevision string `json:"commit_revision"`
 
-	// Form Service spec: processes and their resource allocations
+	// Form Service spec: process and its resource allocations
 	Form *VersionFormBody `json:"form,omitempty"`
 
 	// Image Image address of this version
@@ -1712,17 +1693,38 @@ type SetRuleInputBody struct {
 
 // VersionFormBody defines model for VersionFormBody.
 type VersionFormBody struct {
+	// Access Access rules of the listening port (TRA-518): with rules, a token-checking proxy is placed in front of the process and paths outside the rules are unavailable; empty — the port is open
+	Access *[]RouteAccessBody `json:"access,omitempty"`
+
 	// Buckets Buckets declared in the version manifest
 	Buckets *[]BucketFormBody `json:"buckets,omitempty"`
+
+	// Command Container start command; empty — what is set in the image is started (ENTRYPOINT and CMD)
+	Command *[]string `json:"command,omitempty"`
+
+	// Cors Sites from which the browser is allowed to use the public entry (TRA-524)
+	Cors *RouteCORSBody `json:"cors,omitempty"`
+
+	// Cpu Default CPU allocation (Kubernetes notation, for example 100m)
+	Cpu *string `json:"cpu,omitempty"`
 
 	// Databases Databases declared in the version manifest
 	Databases *[]DatabaseFormBody `json:"databases,omitempty"`
 
-	// Processes Service processes
-	Processes []ProcessFormBody `json:"processes"`
+	// ListenPort Port the process listens on; absent — a worker
+	ListenPort *int64 `json:"listen_port,omitempty"`
+
+	// Memory Default memory allocation (for example 128Mi)
+	Memory *string `json:"memory,omitempty"`
+
+	// Ports Internal named ports 'name → number' (DEP-24): available in the cluster under their names; the name listen is reserved for the listening port
+	Ports *map[string]int64 `json:"ports,omitempty"`
 
 	// Replicas Number of replicas declared in the version manifest; 0 — not declared
 	Replicas *int64 `json:"replicas,omitempty"`
+
+	// Streaming The public entry serves streaming responses (TRA-509): the entry does not buffer them and keeps the connection for up to an hour
+	Streaming *bool `json:"streaming,omitempty"`
 
 	// Variables Variables declared in the version manifest
 	Variables *[]FormVariableBody `json:"variables,omitempty"`
@@ -1776,10 +1778,13 @@ type WorkloadLogsEvent struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Examples: https://api.stapel.sh/schemas/WorkloadLogsEvent.json
-	Schema  *string               `json:"$schema,omitempty"`
-	Lines   *[]LogLineResponse    `json:"lines,omitempty"`
-	Message *string               `json:"message,omitempty"`
-	Type    WorkloadLogsEventType `json:"type"`
+	Schema  *string            `json:"$schema,omitempty"`
+	Lines   *[]LogLineResponse `json:"lines,omitempty"`
+	Message *string            `json:"message,omitempty"`
+
+	// NextCursor Opaque cursor of older lines; present in the first lines event when older lines exist
+	NextCursor *string               `json:"next_cursor,omitempty"`
+	Type       WorkloadLogsEventType `json:"type"`
 }
 
 // WorkloadLogsEventType defines model for WorkloadLogsEvent.Type.
@@ -1792,6 +1797,9 @@ type WorkloadLogsResponse struct {
 	// Examples: https://api.stapel.sh/schemas/WorkloadLogsResponse.json
 	Schema *string           `json:"$schema,omitempty"`
 	Lines  []LogLineResponse `json:"lines"`
+
+	// NextCursor Opaque cursor of older lines; absent when there are no older lines
+	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
 // WorkloadStatusResponse defines model for WorkloadStatusResponse.
@@ -1802,10 +1810,17 @@ type WorkloadStatusResponse struct {
 	Schema *string `json:"$schema,omitempty"`
 
 	// Addresses Public addresses the service responds at
-	Addresses []WorkloadAddressResponse `json:"addresses"`
-	Deployed  bool                      `json:"deployed"`
-	Events    []WorkloadEventResponse   `json:"events"`
-	Processes []ProcessStatusResponse   `json:"processes"`
+	Addresses       []WorkloadAddressResponse `json:"addresses"`
+	Condition       ProcessConditionResponse  `json:"condition"`
+	Deployed        bool                      `json:"deployed"`
+	DesiredReplicas int64                     `json:"desired_replicas"`
+	Events          []WorkloadEventResponse   `json:"events"`
+	Image           string                    `json:"image"`
+
+	// LastOutput Latest output lines of the replica showing the problem: for the crashing and port_not_listening states
+	LastOutput    *[]LogLineResponse  `json:"last_output,omitempty"`
+	Pods          []PodStatusResponse `json:"pods"`
+	ReadyReplicas int64               `json:"ready_replicas"`
 }
 
 // DeleteServiceParams defines parameters for DeleteService.
@@ -1828,8 +1843,14 @@ type GetWorkloadLogsParams struct {
 	// Pod Service pod. Not set — all pods, including deleted ones
 	Pod *string `form:"pod,omitempty" json:"pod,omitempty"`
 
-	// TailLines How many latest output lines to return
+	// TailLines How many output lines to return
 	TailLines *int64 `form:"tail_lines,omitempty" json:"tail_lines,omitempty"`
+
+	// Search Case-sensitive substring of an output line; empty — without filter
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Cursor Opaque cursor of older lines: next_cursor of the previous page; empty — latest lines
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
 // FollowWorkloadLogsParams defines parameters for FollowWorkloadLogs.
@@ -1837,8 +1858,11 @@ type FollowWorkloadLogsParams struct {
 	// Pod Service pod. Not set — all pods, including deleted ones
 	Pod *string `form:"pod,omitempty" json:"pod,omitempty"`
 
-	// TailLines How many latest output lines to return
+	// TailLines How many latest output lines to return before the stream
 	TailLines *int64 `form:"tail_lines,omitempty" json:"tail_lines,omitempty"`
+
+	// Search Case-sensitive substring of an output line; empty — without filter
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
 }
 
 // GetProtocolParams defines parameters for GetProtocol.
@@ -2211,14 +2235,14 @@ type ClientInterface interface {
 
 	// GetWorkloadLogs Latest output lines of a service
 	//
-	// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage.
+	// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage. Pass next_cursor as cursor to load older lines; search filters lines by a case-sensitive substring in the storage before the limit is applied.
 	//
 	// Corresponds with GET /services/{id}/logs (the `GetWorkloadLogs` operationId).
 	GetWorkloadLogs(ctx context.Context, id openapi_types.UUID, params *GetWorkloadLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FollowWorkloadLogs Service output stream
 	//
-	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. search filters both the latest lines and new ones by a case-sensitive substring; the first lines event carries next_cursor for loading older lines. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 	//
 	// Corresponds with GET /services/{id}/logs/stream (the `FollowWorkloadLogs` operationId).
 	FollowWorkloadLogs(ctx context.Context, id openapi_types.UUID, params *FollowWorkloadLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2826,7 +2850,7 @@ func (c *Client) DeployVersion(ctx context.Context, id openapi_types.UUID, body 
 
 // GetWorkloadLogs Latest output lines of a service
 //
-// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage.
+// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage. Pass next_cursor as cursor to load older lines; search filters lines by a case-sensitive substring in the storage before the limit is applied.
 //
 // Corresponds with GET /services/{id}/logs (the `GetWorkloadLogs` operationId).
 func (c *Client) GetWorkloadLogs(ctx context.Context, id openapi_types.UUID, params *GetWorkloadLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2843,7 +2867,7 @@ func (c *Client) GetWorkloadLogs(ctx context.Context, id openapi_types.UUID, par
 
 // FollowWorkloadLogs Service output stream
 //
-// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. search filters both the latest lines and new ones by a case-sensitive substring; the first lines event carries next_cursor for loading older lines. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 //
 // Corresponds with GET /services/{id}/logs/stream (the `FollowWorkloadLogs` operationId).
 func (c *Client) FollowWorkloadLogs(ctx context.Context, id openapi_types.UUID, params *FollowWorkloadLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4119,6 +4143,30 @@ func NewGetWorkloadLogsRequest(server string, id openapi_types.UUID, params *Get
 
 		}
 
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -4183,6 +4231,18 @@ func NewFollowWorkloadLogsRequest(server string, id openapi_types.UUID, params *
 		if params.TailLines != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "tail_lines", *params.TailLines, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -5594,7 +5654,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWorkloadLogsWithResponse Latest output lines of a service
 	//
-	// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage.
+	// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage. Pass next_cursor as cursor to load older lines; search filters lines by a case-sensitive substring in the storage before the limit is applied.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -5603,7 +5663,7 @@ type ClientWithResponsesInterface interface {
 
 	// FollowWorkloadLogsWithResponse Service output stream
 	//
-	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+	// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. search filters both the latest lines and new ones by a case-sensitive substring; the first lines event carries next_cursor for loading older lines. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -8168,7 +8228,7 @@ func (c *ClientWithResponses) DeployVersionWithResponse(ctx context.Context, id 
 
 // GetWorkloadLogsWithResponse Latest output lines of a service
 //
-// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage.
+// Output (stdout and stderr) of the service pods from the platform log storage, in ascending time order. Lines survive pod deletion: the output of a run that crashed during deployment is visible too. The last 24 hours are searched. An empty list — the service wrote nothing in that time, or the output of its cluster is not collected into the storage. Pass next_cursor as cursor to load older lines; search filters lines by a case-sensitive substring in the storage before the limit is applied.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -8183,7 +8243,7 @@ func (c *ClientWithResponses) GetWorkloadLogsWithResponse(ctx context.Context, i
 
 // FollowWorkloadLogsWithResponse Service output stream
 //
-// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
+// Returns the service output as an event stream (NDJSON, one event per line): first the latest lines, then new ones as they appear, with a delay of a few seconds. search filters both the latest lines and new ones by a case-sensitive substring; the first lines event carries next_cursor for loading older lines. The stream does not end by itself: the client closes it. A precondition failure (no service, the owner is not placed in a cluster, storage unavailable) comes as a regular request error: the stream does not start in this case.
 //
 // Returns a wrapper object for the known response body format(s).
 //
